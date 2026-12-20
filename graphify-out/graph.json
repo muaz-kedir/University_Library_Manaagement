@@ -1,0 +1,2543 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "University Library Management System (ULMS)",
+      "file_type": "document",
+      "source_file": "GEMINI.md",
+      "source_location": "Haramaya University Baseline v2.0",
+      "id": "ulms",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "university library management system (ulms)"
+    },
+    {
+      "label": "Doc: System Architecture PDF",
+      "file_type": "paper",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "5 pages",
+      "id": "doc_arch",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "doc: system architecture pdf"
+    },
+    {
+      "label": "Doc: Mini-SRS PDF (v2.0)",
+      "file_type": "paper",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "13 pages, RACR v1.0",
+      "id": "doc_srs",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "doc: mini-srs pdf (v2.0)"
+    },
+    {
+      "label": "Doc: Logical Schema & Corrections Addendum",
+      "file_type": "paper",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "20 pages (pp.17-20 supersede)",
+      "id": "doc_schema",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "doc: logical schema & corrections addendum"
+    },
+    {
+      "label": "Doc: Figma UI/UX Prototype",
+      "file_type": "image",
+      "source_file": "https://www.figma.com/proto/sxS8jUavhYKDrnyyofzmsX/University-Library-Management-System",
+      "source_location": "Portal + 9 pages + 15 flows",
+      "id": "doc_figma",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "doc: figma ui/ux prototype"
+    },
+    {
+      "label": "Layer: React SPA (Vite + Router + Axios)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Public Catalog + Staff Platform, JWT header, keyboard barcode input",
+      "id": "layer_react",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "layer: react spa (vite + router + axios)"
+    },
+    {
+      "label": "Layer: ASP.NET Core Web API (.NET 8, Kestrel)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Modular monolith, JWT auth, role policies, Serilog, Swagger dev",
+      "id": "layer_api",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "layer: asp.net core web api (.net 8, kestrel)"
+    },
+    {
+      "label": "Layer: Application Services (C# + FluentValidation)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "BR-01..BR-37, 1 DB transaction per workflow",
+      "id": "layer_services",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "layer: application services (c# + fluentvalidation)"
+    },
+    {
+      "label": "Layer: Data Access (EF Core 8 + LibraryDbContext)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Fluent API, filtered unique indexes, migrations, seed data",
+      "id": "layer_data",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "layer: data access (ef core 8 + librarydbcontext)"
+    },
+    {
+      "label": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "TCP 1433 localhost, least-privilege login, nightly backup",
+      "id": "layer_db",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "db: sql server (universitylibrary, 18 tables, 3nf)"
+    },
+    {
+      "label": "Job: OverdueJob (Daily)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "BackgroundService + PeriodicTimer, Africa/Addis_Ababa, idempotent",
+      "id": "job_overdue",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "job: overduejob (daily)"
+    },
+    {
+      "label": "Job: ReservationExpiryJob (Hourly)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "BackgroundService + PeriodicTimer, Africa/Addis_Ababa, idempotent",
+      "id": "job_expiry",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "job: reservationexpiryjob (hourly)"
+    },
+    {
+      "label": "Integration: MailKit SMTP (Port 587 TLS)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "IEmailSender / SmtpEmailSender, max 3 retries",
+      "id": "svc_email",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "integration: mailkit smtp (port 587 tls)"
+    },
+    {
+      "label": "Infra: Web Server (IIS / Nginx, HTTPS 443)",
+      "file_type": "concept",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Serves React build; reverse proxy /api/* to Kestrel",
+      "id": "infra_proxy",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "infra: web server (iis / nginx, https 443)"
+    },
+    {
+      "label": "Security: JWT + BCrypt + Role Policies",
+      "file_type": "rationale",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Stateless auth, staff-only, HTTP 401/403, secrets in env/user-secrets",
+      "id": "infra_auth",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "security: jwt + bcrypt + role policies"
+    },
+    {
+      "label": "Infra: IClock (Africa/Addis_Ababa, EAT)",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "UTC stored (SYSUTCDATETIME); local TZ for due dates & jobs",
+      "id": "infra_clock",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "infra: iclock (africa/addis_ababa, eat)"
+    },
+    {
+      "label": "External: USB Barcode Scanner",
+      "file_type": "concept",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "Keyboard wedge input; no driver integration",
+      "id": "hw_scanner",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "external: usb barcode scanner"
+    },
+    {
+      "label": "Role: Public User (Unauthenticated)",
+      "file_type": "concept",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Browses public catalog; no login, no private data",
+      "id": "role_public",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "role: public user (unauthenticated)"
+    },
+    {
+      "label": "Stakeholder: Registered Library Member",
+      "file_type": "concept",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Not a system user; served at desk; receives receipts & emails",
+      "id": "role_member",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "stakeholder: registered library member"
+    },
+    {
+      "label": "Role: Library Assistant (DB: 'Assistant')",
+      "file_type": "concept",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Daily ops; sample: Hana Tadesse",
+      "id": "role_assistant",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "role: library assistant (db: 'assistant')"
+    },
+    {
+      "label": "Role: Library Manager (DB: 'Manager')",
+      "file_type": "concept",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Full admin, reports, resolutions; sample: Selamawit Bekele",
+      "id": "role_manager",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "role: library manager (db: 'manager')"
+    },
+    {
+      "label": "Module: Auth & Staff",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "/api/auth, /api/staff (Manager)",
+      "id": "mod_be_auth",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "module: auth & staff"
+    },
+    {
+      "label": "Module: Configuration",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "/api/resource-types, /api/subject-categories, /api/member-categories, /api/settings/collection-period",
+      "id": "mod_be_config",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "module: configuration"
+    },
+    {
+      "label": "Module: Public Catalog",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "GET /api/public/resources, /{id} (separate DTOs)",
+      "id": "mod_be_pubcat",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "module: public catalog"
+    },
+    {
+      "label": "Module: Resources & Copies",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "/api/resources, /{id}/copies, Archive (Staff), DELETE (Manager)",
+      "id": "mod_be_rescopy",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "module: resources & copies"
+    },
+    {
+      "label": "Module: Members",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "/api/members, PUT /{id}/status (Deact/React = Manager)",
+      "id": "mod_be_members",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "module: members"
+    },
+    {
+      "label": "Module: Circulation",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "POST /api/loans, /api/loans/{id}/renewals, /api/returns",
+      "id": "mod_be_circ",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "module: circulation"
+    },
+    {
+      "label": "Module: Resolutions",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "GET /api/resolutions/pending, POST /api/resolutions",
+      "id": "mod_be_resolutions",
+      "community": 7,
+      "community_name": "Module: Resolutions",
+      "norm_label": "module: resolutions"
+    },
+    {
+      "label": "Module: Reservations",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "POST /api/reservations, cancel, /{id}/collect",
+      "id": "mod_be_resv",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "module: reservations"
+    },
+    {
+      "label": "Module: Overdue & Notifications",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "GET /api/overdue, jobs, email sender",
+      "id": "mod_be_overdue",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "module: overdue & notifications"
+    },
+    {
+      "label": "Module: Reports",
+      "file_type": "code",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source_location": "GET /api/reports/{inventory,members,circulation,reservations,overdue,resolutions}",
+      "id": "mod_be_reports",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "module: reports"
+    },
+    {
+      "label": "Table: Roles",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "RoleId PK, RoleName UQ ('Manager','Assistant')",
+      "id": "tbl_roles",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "table: roles"
+    },
+    {
+      "label": "Table: StaffUsers",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "StaffId PK, Username UQ, PasswordHash, RoleId FK, AccountStatus",
+      "id": "tbl_staff",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "table: staffusers"
+    },
+    {
+      "label": "Table: LibrarySettings",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "SettingId=1 PK, CollectionPeriodHours>=1 (default 24), UpdatedBy FK",
+      "id": "tbl_settings",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "table: librarysettings"
+    },
+    {
+      "label": "Table: ResourceTypes",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "ResourceTypeId PK, TypeName UQ, IsActive",
+      "id": "tbl_restypes",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: resourcetypes"
+    },
+    {
+      "label": "Table: SubjectCategories",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "SubjectCategoryId PK, SubjectName UQ, IsActive",
+      "id": "tbl_subjects",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: subjectcategories"
+    },
+    {
+      "label": "Table: Authors",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "AuthorId PK, FullName",
+      "id": "tbl_authors",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: authors"
+    },
+    {
+      "label": "Table: Resources",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "ResourceId PK, Title, TypeId FK, SubjectId FK, ShelfLocation (staff-only), Status",
+      "id": "tbl_resources",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: resources"
+    },
+    {
+      "label": "Table: ResourceAuthors",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "ResourceId FK, AuthorId FK, AuthorOrder; UQ(Res,Auth) + UX(Res,Order)",
+      "id": "tbl_resauthors",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: resourceauthors"
+    },
+    {
+      "label": "Table: Copies",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "CopyId PK IDENTITY, ResourceId FK, Barcode UQ(filtered), Status(6), Notes",
+      "id": "tbl_copies",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "table: copies"
+    },
+    {
+      "label": "Table: MemberCategories",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "MemberCategoryId PK, CategoryName UQ, IdType, MaxLoans, LoanDays, MaxRenewals, RenewalAllowed",
+      "id": "tbl_memcats",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "table: membercategories"
+    },
+    {
+      "label": "Table: Members",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "MemberId PK, IdType, IdNumber (UX pair), CategoryId FK, Email NOT NULL, Phone NOT NULL, Status",
+      "id": "tbl_members",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "table: members"
+    },
+    {
+      "label": "Table: MemberStatusHistory",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "HistoryId PK, MemberId FK, OldStatus<>NewStatus, Reason, ChangedBy FK",
+      "id": "tbl_memhist",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "table: memberstatushistory"
+    },
+    {
+      "label": "Table: Loans",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "LoanId PK (receipt#), MemberId FK, CheckedOutBy FK, CheckoutAt",
+      "id": "tbl_loans",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "table: loans"
+    },
+    {
+      "label": "Table: LoanItems",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "LoanItemId PK, LoanId FK, CopyId FK (UX open), DueDate, RenewalCount, Status, OverdueDays, ReturnCondition",
+      "id": "tbl_loanitems",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "table: loanitems"
+    },
+    {
+      "label": "Table: RenewalRequests",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "RenewalId PK, LoanItemId FK, Decision, RejectionReason, OldDue, NewDue, ProcessedBy FK",
+      "id": "tbl_renewals",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "table: renewalrequests"
+    },
+    {
+      "label": "Table: Reservations",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "ReservationId PK, ResourceId FK, MemberId FK, Status(5), AllocatedCopyId UX, LoanItemId UX, Deadline",
+      "id": "tbl_reservations",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "table: reservations"
+    },
+    {
+      "label": "Table: CopyResolutions",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "ResolutionId PK, CopyId FK, CopyStatusBefore, Decision, Reason, ReplacementCopyId UX, ResolvedBy FK",
+      "id": "tbl_resolutions",
+      "community": 7,
+      "community_name": "Module: Resolutions",
+      "norm_label": "table: copyresolutions"
+    },
+    {
+      "label": "Table: EmailNotifications",
+      "file_type": "code",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "EmailId PK, MemberId FK, Type, LoanItemId/ReservationId XOR, ReminderDate, Status, AttemptCount 0..3",
+      "id": "tbl_emails",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "table: emailnotifications"
+    },
+    {
+      "label": "Correction 2.1: UX_Members_IdType_IdNumber",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum Replaces global unique IdNumber; adds Members.IdType",
+      "id": "corr_mem_id",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "correction 2.1: ux_members_idtype_idnumber"
+    },
+    {
+      "label": "Correction 2.2: UX_ResourceAuthors_Resource_AuthorOrder",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum Unique author order position per resource",
+      "id": "corr_author_order",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "correction 2.2: ux_resourceauthors_resource_authororder"
+    },
+    {
+      "label": "Correction 2.3: Reservations Filtered Unique Indexes",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum UX LoanItemId (1:0..1) + UX AllocatedCopyId (Status='Allocated')",
+      "id": "corr_resv_ux",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "correction 2.3: reservations filtered unique indexes"
+    },
+    {
+      "label": "Correction 2.4: UX_CopyResolutions_ReplacementCopyId",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum 1:0..1 replacement copy per Replace decision",
+      "id": "corr_replace_ux",
+      "community": 7,
+      "community_name": "Module: Resolutions",
+      "norm_label": "correction 2.4: ux_copyresolutions_replacementcopyid"
+    },
+    {
+      "label": "Correction 2.5: CK_EmailNotifications_Target + ReminderDate",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum Mutually exclusive LoanItem/Reservation + AttemptCount 0..3 + idempotent ReminderDate UX",
+      "id": "corr_email_check",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "correction 2.5: ck_emailnotifications_target + reminderdate"
+    },
+    {
+      "label": "Correction 2.6: CollectionPeriodHours Exact Name",
+      "file_type": "rationale",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source_location": "Addendum Fixes OCR split on p.16; INT NOT NULL DEFAULT 24 CHECK>=1",
+      "id": "corr_settings_col",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "correction 2.6: collectionperiodhours exact name"
+    },
+    {
+      "label": "US-01: Staff Login/Logout & RBAC",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_01",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "us-01: staff login/logout & rbac"
+    },
+    {
+      "label": "US-02: Manage Staff Accounts & Roles",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_02",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "us-02: manage staff accounts & roles"
+    },
+    {
+      "label": "US-03: Configure Resource Types & Subjects",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_03",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "us-03: configure resource types & subjects"
+    },
+    {
+      "label": "US-04: Configure Member Categories & Period",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_04",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "us-04: configure member categories & period"
+    },
+    {
+      "label": "US-05: Public Catalog Search & Details",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_05",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "us-05: public catalog search & details"
+    },
+    {
+      "label": "US-06: Register & Update Resources",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_06",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "us-06: register & update resources"
+    },
+    {
+      "label": "US-07: Manage Physical Copies & Barcodes",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_07",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "us-07: manage physical copies & barcodes"
+    },
+    {
+      "label": "US-08: Archive & Delete Resources",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_08",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "us-08: archive & delete resources"
+    },
+    {
+      "label": "US-09: Register & Update Members",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_09",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "us-09: register & update members"
+    },
+    {
+      "label": "US-10: Member Status & Audit History",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_10",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "us-10: member status & audit history"
+    },
+    {
+      "label": "US-11: Multi-Copy Borrowing",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_11",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "us-11: multi-copy borrowing"
+    },
+    {
+      "label": "US-12: Loan Renewals",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_12",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "us-12: loan renewals"
+    },
+    {
+      "label": "US-13: Returns & Physical Condition",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: High",
+      "id": "us_13",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "us-13: returns & physical condition"
+    },
+    {
+      "label": "US-14: Damaged & Lost Copy Resolution",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_14",
+      "community": 7,
+      "community_name": "Module: Resolutions",
+      "norm_label": "us-14: damaged & lost copy resolution"
+    },
+    {
+      "label": "US-15: Create & Cancel Reservations",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_15",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "us-15: create & cancel reservations"
+    },
+    {
+      "label": "US-16: Hold Allocation, Expiry & Collection",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_16",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "us-16: hold allocation, expiry & collection"
+    },
+    {
+      "label": "US-17: Overdue Tracking & Email Reminders",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_17",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "us-17: overdue tracking & email reminders"
+    },
+    {
+      "label": "US-18: Six Manager Oversight Reports",
+      "file_type": "document",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source_location": "Priority: Medium",
+      "id": "us_18",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "us-18: six manager oversight reports"
+    },
+    {
+      "label": "BR-01/02/03: Registered Member & Unique (IdType, IdNumber) + Email",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_id_pair",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "br-01/02/03: registered member & unique (idtype, idnumber) + email"
+    },
+    {
+      "label": "BR-04/36: Member Category & Config Validation (snapshot at txn)",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_cat_policy",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "br-04/36: member category & config validation (snapshot at txn)"
+    },
+    {
+      "label": "BR-05/06/07/08: Member Status, Unreturned Block & Audit History",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_mem_status",
+      "community": 2,
+      "community_name": "Members, Categories & Audit History",
+      "norm_label": "br-05/06/07/08: member status, unreturned block & audit history"
+    },
+    {
+      "label": "BR-09/10/11: Unique CopyId, Optional Unique Barcode, Available Only",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_copy_inv",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "br-09/10/11: unique copyid, optional unique barcode, available only"
+    },
+    {
+      "label": "BR-12/13/32: Loan Limit, DueDate Calc & Overdue Block (1 Txn)",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_borrow_txn",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "br-12/13/32: loan limit, duedate calc & overdue block (1 txn)"
+    },
+    {
+      "label": "BR-14/15: Renewal Eligibility & Pending Reservation Block",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_renewal",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "br-14/15: renewal eligibility & pending reservation block"
+    },
+    {
+      "label": "BR-16/17: No-Avail Check, 1 Active/Res, FIFO Skip Inactive",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_resv_queue",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "br-16/17: no-avail check, 1 active/res, fifo skip inactive"
+    },
+    {
+      "label": "BR-18/19/35: Collection Window (24h) & Hourly Expiry Job",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_hold_expiry",
+      "community": 6,
+      "community_name": "Background Jobs, Timezone & Email Delivery",
+      "norm_label": "br-18/19/35: collection window (24h) & hourly expiry job"
+    },
+    {
+      "label": "BR-20/21/22: Good->Avail/Reserved; Damaged/Lost->Manager Queue",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_return_cond",
+      "community": 4,
+      "community_name": "Circulation: Loans, Renewals & Returns",
+      "norm_label": "br-20/21/22: good->avail/reserved; damaged/lost->manager queue"
+    },
+    {
+      "label": "BR-23: Manager Resolution (Repair, Replace+Archive, Write-off)",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_resolution",
+      "community": 7,
+      "community_name": "Module: Resolutions",
+      "norm_label": "br-23: manager resolution (repair, replace+archive, write-off)"
+    },
+    {
+      "label": "BR-24/25: Daily Overdue (No Fines), Day 1 & q3d Email, Max 3 Retries",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_overdue_email",
+      "community": 1,
+      "community_name": "Reservations, Queue & Hold Emails",
+      "norm_label": "br-24/25: daily overdue (no fines), day 1 & q3d email, max 3 retries"
+    },
+    {
+      "label": "BR-26/27/31/37: BCrypt/JWT, Last Manager Guard, HTTP 403",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_staff_rbac",
+      "community": 3,
+      "community_name": "Auth, Staff RBAC & Reports",
+      "norm_label": "br-26/27/31/37: bcrypt/jwt, last manager guard, http 403"
+    },
+    {
+      "label": "BR-28/33: Archive w/ Zero Active; Delete Only No-History (Mgr)",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_archive_del",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "br-28/33: archive w/ zero active; delete only no-history (mgr)"
+    },
+    {
+      "label": "BR-29/30/34: Active Only, Hide Shelf/CopyId/Barcode, Derived Avail",
+      "file_type": "rationale",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "id": "rule_public_privacy",
+      "community": 0,
+      "community_name": "Catalog, Copies & Resolutions Schema",
+      "norm_label": "br-29/30/34: active only, hide shelf/copyid/barcode, derived avail"
+    },
+    {
+      "label": "Design System: Haramaya ULMS (Figma)",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Exact sampled tokens & shells",
+      "id": "ds_system",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "design system: haramaya ulms (figma)"
+    },
+    {
+      "label": "Token: Brand Green #174A38 / Sage #E4EFE9",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Sidebar, CTAs, active pills",
+      "id": "ds_primary",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "token: brand green #174a38 / sage #e4efe9"
+    },
+    {
+      "label": "Token: Gold #A67828 / Cream #F7EEDD / Bg #F4F6F4",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Hero bar, logo/bell badge, canvas",
+      "id": "ds_accents",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "token: gold #a67828 / cream #f7eedd / bg #f4f6f4"
+    },
+    {
+      "label": "Component: 5 Semantic Status Pill Palettes",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Green, Blue, Amber, Rose, Neutral",
+      "id": "ds_badges",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "component: 5 semantic status pill palettes"
+    },
+    {
+      "label": "Shell: Staff Workspace + Stepper Wizards",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Fixed sidebar + white topbar + 3/4-step wizards",
+      "id": "ds_shell_staff",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "shell: staff workspace + stepper wizards"
+    },
+    {
+      "label": "Cross-Doc Alignment Notes (7 Resolved)",
+      "file_type": "concept",
+      "source_file": "GEMINI.md",
+      "source_location": "Email/Phone NOT NULL; DB enums vs UI labels; composite IdType+IdNumber; 6 default categories",
+      "id": "align_notes",
+      "community": 5,
+      "community_name": "Architecture, React SPA & Design System",
+      "norm_label": "cross-doc alignment notes (7 resolved)"
+    }
+  ],
+  "links": [
+    {
+      "relation": "documented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ulms",
+      "target": "doc_arch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "documented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ulms",
+      "target": "doc_figma",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "documented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ulms",
+      "target": "doc_schema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "documented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ulms",
+      "target": "doc_srs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_with",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "ulms",
+      "target": "layer_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_author_order",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_email_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_mem_id",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_replace_ux",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_resv_ux",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "supersedes_via",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "doc_schema",
+      "target": "corr_settings_col",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "source_file": "https://www.figma.com/proto/sxS8jUavhYKDrnyyofzmsX/University-Library-Management-System",
+      "source": "doc_figma",
+      "target": "ds_system",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "sends_keyboard_barcode",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "hw_scanner",
+      "target": "layer_react",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "serves_static_build",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "infra_proxy",
+      "target": "layer_react",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "styled_by",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "layer_react",
+      "target": "ds_system",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls_https_json_jwt",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_react",
+      "target": "layer_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "reverse_proxies_api",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "infra_proxy",
+      "target": "layer_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "enforces",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "infra_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "delegates_to",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "layer_services",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_pubcat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_reports",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "hosts_module",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_api",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "persists_via",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_services",
+      "target": "layer_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "updates",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_expiry",
+      "target": "layer_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "updates",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_overdue",
+      "target": "layer_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "queries_tsql",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "layer_data",
+      "target": "layer_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_authors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_emails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_loans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_memcats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_memhist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_renewals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_resauthors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_restypes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_roles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains_table",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "layer_db",
+      "target": "tbl_subjects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "reads_all_tables",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_reports",
+      "target": "layer_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses_timezone",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_overdue",
+      "target": "infra_clock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "sends_reminders_via",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_overdue",
+      "target": "svc_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_overdue_email",
+      "target": "job_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses_timezone",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_expiry",
+      "target": "infra_clock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "sends_hold_emails_via",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "job_expiry",
+      "target": "svc_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_hold_expiry",
+      "target": "job_expiry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "receives_emails_from",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "role_member",
+      "target": "svc_email",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_staff_rbac",
+      "target": "infra_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_public",
+      "target": "mod_be_pubcat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "served_at_desk_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "role_member",
+      "target": "role_assistant",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "represented_as_record_in",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "role_member",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "blocked_http_403",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "blocked_http_403",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_reports",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "blocked_http_403",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_assistant",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "exclusively_accesses",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "exclusively_accesses",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_reports",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "exclusively_accesses",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "can_access",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "role_manager",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_auth",
+      "target": "tbl_roles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_auth",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_01",
+      "target": "mod_be_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_02",
+      "target": "mod_be_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_config",
+      "target": "tbl_memcats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_config",
+      "target": "tbl_restypes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_config",
+      "target": "tbl_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_config",
+      "target": "tbl_subjects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_03",
+      "target": "mod_be_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_04",
+      "target": "mod_be_config",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_pubcat",
+      "target": "tbl_authors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_pubcat",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_pubcat",
+      "target": "tbl_resauthors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_pubcat",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_public_privacy",
+      "target": "mod_be_pubcat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_05",
+      "target": "mod_be_pubcat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_rescopy",
+      "target": "tbl_authors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_rescopy",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_rescopy",
+      "target": "tbl_resauthors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_rescopy",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_06",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_07",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_08",
+      "target": "mod_be_rescopy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_members",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_members",
+      "target": "tbl_memhist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_09",
+      "target": "mod_be_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_10",
+      "target": "mod_be_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "triggers_pending_resolution",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "mod_be_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "allocates_good_return_to",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "tbl_loans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_circ",
+      "target": "tbl_renewals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_11",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_12",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_13",
+      "target": "mod_be_circ",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resolutions",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resolutions",
+      "target": "tbl_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_14",
+      "target": "mod_be_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "enqueues_hold_emails_in",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resv",
+      "target": "mod_be_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resv",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resv",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_resv",
+      "target": "tbl_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_15",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_16",
+      "target": "mod_be_resv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_overdue",
+      "target": "tbl_emails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_overdue",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "owns_or_reads",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "mod_be_overdue",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_17",
+      "target": "mod_be_overdue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "source_file": "Architecture-University-Library-Management-System.pdf",
+      "source": "us_18",
+      "target": "mod_be_reports",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_role",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_staff",
+      "target": "tbl_roles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_returned_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_loanitems",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_checked_out_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_loans",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_changed_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_memhist",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_processed_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_renewals",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_created_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_reservations",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_resolved_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resolutions",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_updated_by",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_settings",
+      "target": "tbl_staff",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_settings_col",
+      "target": "tbl_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_hold_expiry",
+      "target": "tbl_settings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_resource_type",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resources",
+      "target": "tbl_restypes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_subject_category",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resources",
+      "target": "tbl_subjects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_author",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resauthors",
+      "target": "tbl_authors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_archive_del",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_cascade_delete",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_copies",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_cascade_delete",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resauthors",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_resource",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_reservations",
+      "target": "tbl_resources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_author_order",
+      "target": "tbl_resauthors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_copy_inv",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_return_cond",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_copy_no_cascade",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_loanitems",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_allocated_copy",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_reservations",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_replacement_copy_1_to_0_1",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_resolutions",
+      "target": "tbl_copies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_cat_policy",
+      "target": "tbl_memcats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_member_category",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_members",
+      "target": "tbl_memcats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "resolves_email_phone_required",
+      "confidence": "INFERRED",
+      "source_file": "GEMINI.md",
+      "source": "align_notes",
+      "target": "tbl_members",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_mem_id",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_id_pair",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_member",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_emails",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_member",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_loans",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_member",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_memhist",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_member",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_reservations",
+      "target": "tbl_members",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_mem_status",
+      "target": "tbl_memhist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_borrow_txn",
+      "target": "tbl_loans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_loan",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_loanitems",
+      "target": "tbl_loans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "maps_lost_missing_condition",
+      "confidence": "INFERRED",
+      "source_file": "GEMINI.md",
+      "source": "align_notes",
+      "target": "tbl_loanitems",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_borrow_txn",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_return_cond",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_overdue_loan_item",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_emails",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_loan_item",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_renewals",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_collected_loan_item_1_to_0_1",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_reservations",
+      "target": "tbl_loanitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_renewal",
+      "target": "tbl_renewals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_resv_ux",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_resv_queue",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "fk_hold_reservation",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "tbl_emails",
+      "target": "tbl_reservations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_replace_ux",
+      "target": "tbl_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_resolution",
+      "target": "tbl_resolutions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "maps_db_enum_to_ui_label",
+      "confidence": "INFERRED",
+      "source_file": "GEMINI.md",
+      "source": "align_notes",
+      "target": "tbl_emails",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "constrains",
+      "confidence": "EXTRACTED",
+      "source_file": "University_Library_Logical_Schema_Revised_Final (1).pdf",
+      "source": "corr_email_check",
+      "target": "tbl_emails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_overdue_email",
+      "target": "tbl_emails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_staff_rbac",
+      "target": "us_01",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_staff_rbac",
+      "target": "us_02",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_cat_policy",
+      "target": "us_04",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_public_privacy",
+      "target": "us_05",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_copy_inv",
+      "target": "us_07",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_archive_del",
+      "target": "us_08",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_id_pair",
+      "target": "us_09",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_mem_status",
+      "target": "us_10",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_borrow_txn",
+      "target": "us_11",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_renewal",
+      "target": "us_12",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_return_cond",
+      "target": "us_13",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_resolution",
+      "target": "us_14",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_resv_queue",
+      "target": "us_15",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_hold_expiry",
+      "target": "us_16",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_overdue_email",
+      "target": "us_17",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "governs",
+      "confidence": "EXTRACTED",
+      "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
+      "source": "rule_staff_rbac",
+      "target": "us_18",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ds_system",
+      "target": "align_notes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ds_system",
+      "target": "ds_accents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ds_system",
+      "target": "ds_badges",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ds_system",
+      "target": "ds_primary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "GEMINI.md",
+      "source": "ds_system",
+      "target": "ds_shell_staff",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "9362a7a"
+}

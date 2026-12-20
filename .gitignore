@@ -1,0 +1,25 @@
+## .NET / C# build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+TestResults/
+coverage/
+
+## Secrets & local overrides
+appsettings.Local.json
+appsettings.*.Local.json
+.env
+*.pfx
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Baseline specification PDFs (local only)
+Architecture-University-Library-Management-System.pdf
+Mini-SRS-University-Library-Management-System-with-Cover.pdf
+University_Library_Logical_Schema_Revised_Final (1).pdf
