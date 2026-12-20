@@ -1,8 +1,9 @@
-using Library.Api.Entities;
+using Library.Domain.Constants;
+using Library.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Library.Api.Data.Configurations;
+namespace Library.Infrastructure.Data.Configurations;
 
 public class MemberCategoryConfiguration : IEntityTypeConfiguration<MemberCategory>
 {

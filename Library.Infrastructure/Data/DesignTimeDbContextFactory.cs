@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace Library.Api.Data;
+namespace Library.Infrastructure.Data;
 
 /// <summary>
 /// Allows EF Core CLI tools (dotnet ef migrations/database) to construct LibraryDbContext

@@ -1,12 +1,13 @@
-using Library.Api.Data;
-using Library.Api.Data.Seed;
-using Library.Api.Entities;
+using Library.Infrastructure.Data;
+using Library.Infrastructure.Data.Seed;
+using Library.Domain.Constants;
+using Library.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
 using Xunit;
 
-namespace Library.Tests;
+namespace Library.Tests.Integration;
 
 [Collection("PostgreSqlDatabase")]
 public class DatabaseSchemaIntegrationTests

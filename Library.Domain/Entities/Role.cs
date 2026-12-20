@@ -1,4 +1,6 @@
-namespace Library.Api.Entities;
+using Library.Domain.Constants;
+
+namespace Library.Domain.Entities;
 
 public class Role
 {

@@ -1,4 +1,4 @@
-namespace Library.Api.Entities;
+namespace Library.Domain.Constants;
 
 /// <summary>
 /// Authoritative string constants matching SQL Server CHECK constraints

@@ -1,23 +1,19 @@
-using Library.Api.Data;
-using Library.Api.Data.Seed;
-using Microsoft.EntityFrameworkCore;
+using Library.Application;
+using Library.Infrastructure;
+using Library.Infrastructure.Data;
+using Library.Infrastructure.Data.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (!string.IsNullOrWhiteSpace(connectionString))
-{
-    builder.Services.AddDbContext<LibraryDbContext>(options =>
-        options.UseNpgsql(connectionString, npgsql =>
-        {
-            npgsql.MigrationsAssembly(typeof(LibraryDbContext).Assembly.FullName);
-        }));
-}
+builder.Services.AddControllers();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
 var seedOnly = args.Contains("--seed-only", StringComparer.OrdinalIgnoreCase);
 var seedOnStartup = app.Configuration.GetValue<bool>("Database:SeedOnStartup");
+var connectionString = app.Configuration.GetConnectionString("DefaultConnection");
 
 if ((seedOnly || seedOnStartup) && !string.IsNullOrWhiteSpace(connectionString))
 {
@@ -32,6 +28,6 @@ if ((seedOnly || seedOnStartup) && !string.IsNullOrWhiteSpace(connectionString))
     }
 }
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok", database = "postgresql", phase = "database-foundation" }));
+app.MapControllers();
 
 app.Run();

@@ -1,9 +1,10 @@
-using Library.Api.Entities;
+using Library.Domain.Constants;
+using Library.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace Library.Api.Data.Seed;
+namespace Library.Infrastructure.Data.Seed;
 
 /// <summary>
 /// Idempotent database initializer for foundational lookup records and optional

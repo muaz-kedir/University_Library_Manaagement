@@ -1,9 +1,9 @@
-using Library.Api.Data;
+using Library.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Xunit;
 
-namespace Library.Tests;
+namespace Library.Tests.Integration;
 
 /// <summary>
 /// Provisions a fresh, isolated PostgreSQL database using EF Core migrations
