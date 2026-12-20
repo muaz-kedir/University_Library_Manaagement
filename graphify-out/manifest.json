@@ -1,0 +1,527 @@
+{
+  ".config/dotnet-tools.json": {
+    "mtime": 1797801586.42083,
+    "ast_hash": "60bb66e337bd94adff3ec7beea8df1cf",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/ApiControllerBase.cs": {
+    "mtime": 1797806851.2223322,
+    "ast_hash": "34c1320fb2acf718976e35830fdd41af",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/HealthController.cs": {
+    "mtime": 1797806851.3783324,
+    "ast_hash": "e3dd978ee4a784491367f9da601a0f73",
+    "semantic_hash": ""
+  },
+  "Library.Api/Extensions/AuthorizationPolicies.cs": {
+    "mtime": 1797806850.9263322,
+    "ast_hash": "e23a2976726892173401bb3cb1f12cd0",
+    "semantic_hash": ""
+  },
+  "Library.Api/Extensions/CorsOptions.cs": {
+    "mtime": 1797806850.7823324,
+    "ast_hash": "5b7b7ddc0e6214649cf66a111813df2e",
+    "semantic_hash": ""
+  },
+  "Library.Api/Extensions/JwtOptions.cs": {
+    "mtime": 1797806850.6703324,
+    "ast_hash": "ee8d6f62c7fa13302c67ea2bc42f6643",
+    "semantic_hash": ""
+  },
+  "Library.Api/Extensions/PresentationServiceCollectionExtensions.cs": {
+    "mtime": 1797806869.4543302,
+    "ast_hash": "a364eaf349b93dc0bc232fe89a47052c",
+    "semantic_hash": ""
+  },
+  "Library.Api/Filters/FluentValidationFilter.cs": {
+    "mtime": 1797806851.1423323,
+    "ast_hash": "3e0dd05522c5480adf0b187c3190ccc3",
+    "semantic_hash": ""
+  },
+  "Library.Api/Library.Api.csproj": {
+    "mtime": 1797806892.9273274,
+    "ast_hash": "39be35aefe0a0372984d9cf07b2ef05a",
+    "semantic_hash": ""
+  },
+  "Library.Api/Middleware/CorrelationIdMiddleware.cs": {
+    "mtime": 1797806850.9793324,
+    "ast_hash": "1dd8e0b241d133c31c5ae9011b87e422",
+    "semantic_hash": ""
+  },
+  "Library.Api/Middleware/GlobalExceptionHandler.cs": {
+    "mtime": 1797806977.0033174,
+    "ast_hash": "7629463d4ecaf89553f37f6c248cc838",
+    "semantic_hash": ""
+  },
+  "Library.Api/Program.cs": {
+    "mtime": 1797806869.5163302,
+    "ast_hash": "81ccfc02f33a53d98154597b367b2fd3",
+    "semantic_hash": ""
+  },
+  "Library.Api/Properties/launchSettings.json": {
+    "mtime": 1797806869.80933,
+    "ast_hash": "72c5466d3cf08fb36faf95a5a283c31e",
+    "semantic_hash": ""
+  },
+  "Library.Api/appsettings.Development.json": {
+    "mtime": 1797806869.6133301,
+    "ast_hash": "d6125fbda13abea0f320a01a6b926b3d",
+    "semantic_hash": ""
+  },
+  "Library.Api/appsettings.json": {
+    "mtime": 1797806869.56533,
+    "ast_hash": "ccfdd49593ed5d6ef0e090724490f7a9",
+    "semantic_hash": ""
+  },
+  "Library.Application/Common/PagedResult.cs": {
+    "mtime": 1797806834.0623343,
+    "ast_hash": "387fac21257d73338d541ff0ccd0c97c",
+    "semantic_hash": ""
+  },
+  "Library.Application/DependencyInjection.cs": {
+    "mtime": 1797806834.4723344,
+    "ast_hash": "fb0a607e3f183063a2d356b640f513e7",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/AppException.cs": {
+    "mtime": 1797805970.90343,
+    "ast_hash": "7f766ab5db122410bcfa9281673981e8",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/ConflictException.cs": {
+    "mtime": 1797806834.1673343,
+    "ast_hash": "fdbd5371f9b1f94ac1af05af7759794b",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/ForbiddenException.cs": {
+    "mtime": 1797806834.2273343,
+    "ast_hash": "79ad6d237fde6627780912a79fd7eaeb",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/NotFoundException.cs": {
+    "mtime": 1797806834.1113343,
+    "ast_hash": "c7e514358c1657d2dbd064eb8e256888",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/RequestValidationException.cs": {
+    "mtime": 1797806834.3383343,
+    "ast_hash": "63bfca1c3065d856c28869696212c4dd",
+    "semantic_hash": ""
+  },
+  "Library.Application/Exceptions/UnauthorizedAppException.cs": {
+    "mtime": 1797806834.2963343,
+    "ast_hash": "e7bcb5c3afb5f0f996ca8aa739c9aad5",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IClock.cs": {
+    "mtime": 1797805970.9474301,
+    "ast_hash": "d87d12626b10c9eafd07323dbc1b4b54",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IEmailSender.cs": {
+    "mtime": 1797806834.3793342,
+    "ast_hash": "fbf1526af651dda9fe97f9add738124a",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IPasswordHasher.cs": {
+    "mtime": 1797806834.4223342,
+    "ast_hash": "d2c9a2ddbcba88413ac9eabaf026ecc8",
+    "semantic_hash": ""
+  },
+  "Library.Application/Library.Application.csproj": {
+    "mtime": 1797806823.8513355,
+    "ast_hash": "cb3fc91f112e8175e708178845b8c821",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Constants/DomainConstants.cs": {
+    "mtime": 1797805970.7624183,
+    "ast_hash": "e9e17c3d7a6dc4096ecd28dbde109aa6",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Author.cs": {
+    "mtime": 1797805970.7636194,
+    "ast_hash": "ddf42f0c0a488694bd7ace2ddd8eadba",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Copy.cs": {
+    "mtime": 1797805970.764043,
+    "ast_hash": "9f74452b17ed1e13b6a0fc4b147b7c1b",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/CopyResolution.cs": {
+    "mtime": 1797805970.7642505,
+    "ast_hash": "fed79d5ab519d897ecb02ddb66c336f4",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/EmailNotification.cs": {
+    "mtime": 1797805970.7644405,
+    "ast_hash": "34a31534840207f98cce47e9205b96e8",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/LibrarySettings.cs": {
+    "mtime": 1797805970.764624,
+    "ast_hash": "66620cbceaa20e40e7a64f32a87c2318",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Loan.cs": {
+    "mtime": 1797805970.7648344,
+    "ast_hash": "1fb36941248645844fda177418b972b7",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/LoanItem.cs": {
+    "mtime": 1797805970.7654624,
+    "ast_hash": "0b1157fdc7c4d19c362b00976b9bd722",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Member.cs": {
+    "mtime": 1797805970.765864,
+    "ast_hash": "b6230ffe7616190f6968df5ff3b08c1c",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/MemberCategory.cs": {
+    "mtime": 1797805970.7662148,
+    "ast_hash": "330f02ad50892068b1aae44df2646a67",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/MemberStatusHistory.cs": {
+    "mtime": 1797805970.7665548,
+    "ast_hash": "d3521f8fb6501c7446444c94a83281f1",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/RenewalRequest.cs": {
+    "mtime": 1797805970.7669187,
+    "ast_hash": "343620e2d5e645458164d6de3a3f86f4",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Reservation.cs": {
+    "mtime": 1797805970.7672737,
+    "ast_hash": "5e7365dfbe1a3a8a813490248d7b83b6",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Resource.cs": {
+    "mtime": 1797805970.7676249,
+    "ast_hash": "b5cb6d801f41aadbf1ee41a1cc0ede09",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/ResourceAuthor.cs": {
+    "mtime": 1797805970.767988,
+    "ast_hash": "c494d8b7084ba789145fc783a4d17698",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/ResourceType.cs": {
+    "mtime": 1797805970.7683036,
+    "ast_hash": "faf39ee5bba17d972df4d12551608f8e",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/Role.cs": {
+    "mtime": 1797805970.768483,
+    "ast_hash": "51e0ef6cc02ef9daf0da1ae955b4855c",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/StaffUser.cs": {
+    "mtime": 1797805970.7686791,
+    "ast_hash": "60138896d5d50e5bde2e4ba1f5172951",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Entities/SubjectCategory.cs": {
+    "mtime": 1797805970.7688568,
+    "ast_hash": "10ecc57c883391e054050972f74e331a",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Exceptions/DomainException.cs": {
+    "mtime": 1797805970.8584301,
+    "ast_hash": "5e678fd808637bd9583cdc75ca25afda",
+    "semantic_hash": ""
+  },
+  "Library.Domain/Library.Domain.csproj": {
+    "mtime": 1797805946.2884326,
+    "ast_hash": "fe0f93c7f56991505c5ebcc3673f87d8",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/AuthorConfiguration.cs": {
+    "mtime": 1797805970.7721803,
+    "ast_hash": "bba9564b344ea16a42a632a2eb264be3",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/CopyConfiguration.cs": {
+    "mtime": 1797805970.7724237,
+    "ast_hash": "f57a587e86fba6fdad83c801d44ef390",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/CopyResolutionConfiguration.cs": {
+    "mtime": 1797805970.7726321,
+    "ast_hash": "db34a3f2784b7ee089bf07ce562420dc",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/EmailNotificationConfiguration.cs": {
+    "mtime": 1797805970.7731109,
+    "ast_hash": "8c1f6dd65e9cb8daee7e2103b40dfd7d",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/LibrarySettingsConfiguration.cs": {
+    "mtime": 1797805970.7733173,
+    "ast_hash": "233bac69b307dd67c8ccd0b9c6cd8663",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/LoanConfiguration.cs": {
+    "mtime": 1797805970.773508,
+    "ast_hash": "027b002b5a78c7f5ef530d2d2fba18c6",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/LoanItemConfiguration.cs": {
+    "mtime": 1797805970.7737145,
+    "ast_hash": "5f65cc0940c5885d7eb202deb636cf9c",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/MemberCategoryConfiguration.cs": {
+    "mtime": 1797805970.7739024,
+    "ast_hash": "c1d09fbcbac179a9ea9a2a1cbe987dfd",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/MemberConfiguration.cs": {
+    "mtime": 1797805970.7740808,
+    "ast_hash": "960c912b4a22e8f43a9d3bbb13cb8b07",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/MemberStatusHistoryConfiguration.cs": {
+    "mtime": 1797805970.7742693,
+    "ast_hash": "3d0b00ce7da1ec81df2d0bb37aa231e2",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/RenewalRequestConfiguration.cs": {
+    "mtime": 1797805970.774438,
+    "ast_hash": "70221798db4f8fa81a6f6d4d434a57f4",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/ReservationConfiguration.cs": {
+    "mtime": 1797805970.7746193,
+    "ast_hash": "c91aeaa8194e969d013225e6ace26668",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/ResourceAuthorConfiguration.cs": {
+    "mtime": 1797805970.7748282,
+    "ast_hash": "d3b7cae047418584efbfdb49db24eadb",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/ResourceConfiguration.cs": {
+    "mtime": 1797805970.7750013,
+    "ast_hash": "148e2d9da66462b33c2719c5d734831f",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/ResourceTypeConfiguration.cs": {
+    "mtime": 1797805970.775167,
+    "ast_hash": "280dd24922f2f00c23b7f20937cc1c7c",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/RoleConfiguration.cs": {
+    "mtime": 1797805970.7753286,
+    "ast_hash": "1e968df2193376b35a446a8ff9f96c51",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/StaffUserConfiguration.cs": {
+    "mtime": 1797805970.775495,
+    "ast_hash": "6f175fe55b0493a04932100b3c51167c",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Configurations/SubjectCategoryConfiguration.cs": {
+    "mtime": 1797805970.7756584,
+    "ast_hash": "e9580adc33c42fb00f8eed3a83240804",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/DesignTimeDbContextFactory.cs": {
+    "mtime": 1797805970.7764745,
+    "ast_hash": "2535b292e542bed9ec571cec9390feaf",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/LibraryDbContext.cs": {
+    "mtime": 1797805970.7760572,
+    "ast_hash": "2f2123855a1b5ab152c96d77001fb126",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Migrations/20261220213406_InitialCreate.Designer.cs": {
+    "mtime": 1797805970.77833,
+    "ast_hash": "83d96fffaf2cbe9577b8ce6dfa8086ac",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Migrations/20261220213406_InitialCreate.cs": {
+    "mtime": 1797805970.7792416,
+    "ast_hash": "dc9d9dbffe6034cbc41a8de75e8abef1",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Migrations/LibraryDbContextModelSnapshot.cs": {
+    "mtime": 1797805970.7802258,
+    "ast_hash": "2611b8b468ea6ba63a4ba472e693ff42",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Data/Seed/DatabaseSeeder.cs": {
+    "mtime": 1797805970.7769735,
+    "ast_hash": "d0c0c5bdd2ad2f38a386b70aebeb9aa7",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/DependencyInjection.cs": {
+    "mtime": 1797806834.5523343,
+    "ast_hash": "965d5e1a70b2737e8d2f5d4954acf79a",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Library.Infrastructure.csproj": {
+    "mtime": 1797806868.7463303,
+    "ast_hash": "4f1c5b5eb3a8be46470637706a3f596d",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/BCryptPasswordHasher.cs": {
+    "mtime": 1797806834.5133343,
+    "ast_hash": "1cd1b743d7e35ed2e69b2fba877ec10a",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/SystemClock.cs": {
+    "mtime": 1797805971.03843,
+    "ast_hash": "671105b1e1a5370cc0249d41be9797b4",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Fixtures/ApiFoundationFactory.cs": {
+    "mtime": 1797806887.6670282,
+    "ast_hash": "7bf24eb98630d4408490b0987013da22",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/ApiFoundationIntegrationTests.cs": {
+    "mtime": 1797806887.8181636,
+    "ast_hash": "48a938ea02428605132d29b01ce8613c",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/DatabaseSchemaIntegrationTests.cs": {
+    "mtime": 1797805970.7810292,
+    "ast_hash": "7feed6ebe1842966cf063ffbc251e8c0",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/PostgreSqlTestFixture.cs": {
+    "mtime": 1797805970.7813928,
+    "ast_hash": "e19dd638ce689595aaaf16a79007cbbf",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Library.Tests.csproj": {
+    "mtime": 1797806902.2753263,
+    "ast_hash": "c342892d37a6114d8894cc6f55a91ed0",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/ArchitectureDependencyTests.cs": {
+    "mtime": 1797806104.2824163,
+    "ast_hash": "d90c6f6fb4ff6e1b15b1f156ef53d5be",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/FoundationUnitTests.cs": {
+    "mtime": 1797806887.7371917,
+    "ast_hash": "612850b82f75907d54a727e10bb5e008",
+    "semantic_hash": ""
+  },
+  "UniversityLibrary.sln": {
+    "mtime": 1797805990.685428,
+    "ast_hash": "cc9750db408c0304f5cfe53bd2cc0ced",
+    "semantic_hash": ""
+  },
+  "GEMINI.md": {
+    "mtime": 1797808207.5839796,
+    "ast_hash": "efccf981aecb4c7f327450a349302795",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797798552.5250764,
+    "ast_hash": "59d98c3137f03ba426681bb4393591b1",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1797802346.9518206,
+    "ast_hash": "d18573a19977711ae978d5b3999c3d9c",
+    "semantic_hash": ""
+  },
+  "docs/architecture/api-conventions.md": {
+    "mtime": 1797806902.9935157,
+    "ast_hash": "5531f0da4e71b41a0b23cf6d8fe12079",
+    "semantic_hash": ""
+  },
+  "docs/architecture/architecture-overview.md": {
+    "mtime": 1797805995.9074275,
+    "ast_hash": "8ff6762886b7e8231731097723135791",
+    "semantic_hash": ""
+  },
+  "docs/architecture/backend-foundation.md": {
+    "mtime": 1797806902.8723261,
+    "ast_hash": "b3bd16ca651cffdd1c996fd161497f8d",
+    "semantic_hash": ""
+  },
+  "docs/architecture/configuration.md": {
+    "mtime": 1797806903.2149622,
+    "ast_hash": "6ece506a76455b10375969c43d491911",
+    "semantic_hash": ""
+  },
+  "docs/architecture/dependency-injection.md": {
+    "mtime": 1797806902.9403262,
+    "ast_hash": "f7204c9e2bc33529463ce9f5daea433d",
+    "semantic_hash": ""
+  },
+  "docs/architecture/dependency-rules.md": {
+    "mtime": 1797805996.0964274,
+    "ast_hash": "664f714680a0d523a981297ee22f8a50",
+    "semantic_hash": ""
+  },
+  "docs/architecture/error-handling.md": {
+    "mtime": 1797806903.0853262,
+    "ast_hash": "a7d3b3601415008ea9d8ef17a91232cf",
+    "semantic_hash": ""
+  },
+  "docs/architecture/mvc-responsibilities.md": {
+    "mtime": 1797805995.9644275,
+    "ast_hash": "753ef6decbd74e2619a6ec1378424c96",
+    "semantic_hash": ""
+  },
+  "docs/architecture/project-structure.md": {
+    "mtime": 1797805996.0094275,
+    "ast_hash": "1a758498e67f8ac041cb5c4a16f1dd89",
+    "semantic_hash": ""
+  },
+  "docs/architecture/request-flow.md": {
+    "mtime": 1797805996.0584276,
+    "ast_hash": "7278bed2c3f3227cab271cdf044ace1a",
+    "semantic_hash": ""
+  },
+  "docs/architecture/security-foundation.md": {
+    "mtime": 1797806903.1443262,
+    "ast_hash": "71035eb1f6577e6201f7f6bc39d5d789",
+    "semantic_hash": ""
+  },
+  "docs/database/database-constraints-and-indexes.md": {
+    "mtime": 1797802577.6295714,
+    "ast_hash": "244cbdedc2badd44f9a4df42f90a8690",
+    "semantic_hash": ""
+  },
+  "docs/database/database-implementation-overview.md": {
+    "mtime": 1797802637.5587282,
+    "ast_hash": "df634f1b1147803c90c66d6745064008",
+    "semantic_hash": ""
+  },
+  "docs/database/database-migration-guide.md": {
+    "mtime": 1797802637.6877282,
+    "ast_hash": "71a304285486adbd1b36839fafe0b739",
+    "semantic_hash": ""
+  },
+  "docs/database/database-relationships.md": {
+    "mtime": 1797802577.631272,
+    "ast_hash": "3b04ea952819dbd045e293ee361e3669",
+    "semantic_hash": ""
+  },
+  "docs/database/database-schema-reference.md": {
+    "mtime": 1797802637.4287283,
+    "ast_hash": "a64bf27335db18e9837fc04400c81403",
+    "semantic_hash": ""
+  },
+  "docs/database/database-seed-data.md": {
+    "mtime": 1797802577.6303968,
+    "ast_hash": "baef7cdab85cf87669eb553d5ef6fc7a",
+    "semantic_hash": ""
+  },
+  "frontend/README.md": {
+    "mtime": 1797805971.48143,
+    "ast_hash": "cc56815ca6c4b8137073132f1bc66fa4",
+    "semantic_hash": ""
+  }
+}

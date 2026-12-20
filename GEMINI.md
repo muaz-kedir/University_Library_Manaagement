@@ -27,20 +27,44 @@ Persistent, authoritative project memory synthesizing **all four baseline artifa
 | **Background Jobs** | `BackgroundService`, `PeriodicTimer` (inside API host) | Daily overdue check (`OverdueJob`), hourly hold expiry (`ReservationExpiryJob`), email retries (idempotent, concurrency-safe) | `BR-19`, `BR-24`, `BR-25`, `BR-35` |
 | **Integration** | MailKit (SMTP port `587`, TLS) | Sends `OverdueReminder`, `HoldAvailable`, `HoldExpired`; logs delivery status; max 3 retries | `BR-25` |
 
-### Project Structure (`Library.Api/`)
+### Implemented Solution Structure (4-Project Layered MVC)
 ```text
-Library.Api/
-  Program.cs                  # DI, JWT, CORS, Swagger (dev), Serilog, hosted services
-  Entities/                   # 18 classes, one per SQL Server table
-  Data/                       # LibraryDbContext, Configurations/, Seed/, Migrations/
-  Dtos/Requests/ Responses/ Public/   # Public DTOs separate to prevent BR-30 leaks
-  Services/                   # Auth, Catalog, Resources, Copies, Members,
-                              # Circulation, Reservations, Resolutions, Overdue, Reports
-  Controllers/                # PublicCatalog, Auth, Staff, Resources, Copies, Members,
-                              # Loans, Reservations, Resolutions, Overdue, Reports, Settings
-  Jobs/                       # OverdueJob (daily), ReservationExpiryJob (hourly)
-  Email/                      # IEmailSender, SmtpEmailSender (MailKit)
-Library.Tests/                # Service and business-rule unit/integration tests
+UniversityLibrary.sln
+Library.Domain/                 # Core Model (zero project dependencies)
+  Constants/DomainConstants.cs  # Check-constraint-aligned string constants
+  Entities/                     # 18 classes, one per PostgreSQL table
+  Enums/
+  Exceptions/DomainException.cs
+Library.Application/            # Workflows, contracts, DTOs, validators (deps: Domain)
+  Common/PagedResult.cs         # Reusable pagination envelope
+  DTOs/                         # Request / Response / Public DTOs (future modules)
+  Exceptions/                   # AppException, NotFound, Conflict, Forbidden, UnauthorizedApp, RequestValidation
+  Interfaces/                   # IClock, IEmailSender, IPasswordHasher
+  Services/ Validators/
+  DependencyInjection.cs        # AddApplication() -> FluentValidation assembly scan
+Library.Infrastructure/         # EF Core 8 + Npgsql + external services (deps: Application, Domain)
+  BackgroundJobs/               # Reserved for OverdueJob & ReservationExpiryJob
+  Data/                         # LibraryDbContext (schema: public), DesignTimeDbContextFactory,
+                                # Configurations/ (18), Seed/DatabaseSeeder, Migrations/ (InitialCreate)
+  Repositories/
+  Services/                     # SystemClock (Africa/Addis_Ababa), BCryptPasswordHasher
+  DependencyInjection.cs        # AddInfrastructure(config) -> Npgsql + HealthChecks
+Library.Api/                    # HTTP host & Controller layer (deps: Application, Infrastructure)
+  Controllers/                  # ApiControllerBase (/api/v1/[controller]), HealthController (/health)
+  Extensions/                   # JwtOptions, CorsOptions, AuthorizationPolicies, PresentationServiceCollectionExtensions
+  Filters/                      # FluentValidationFilter (auto 400 ValidationProblemDetails)
+  Middleware/                   # CorrelationIdMiddleware (X-Correlation-Id), GlobalExceptionHandler (IExceptionHandler)
+  Properties/launchSettings.json
+  Program.cs                    # Serilog bootstrap + AddApplication/AddInfrastructure/AddPresentation
+  appsettings.json / appsettings.Development.json
+Library.Tests/                  # xUnit (37 passing tests)
+  Fixtures/ApiFoundationFactory.cs
+  Unit/                         # ArchitectureDependencyTests (4), FoundationUnitTests (11)
+  Integration/                  # PostgreSqlTestFixture, DatabaseSchemaIntegrationTests (16), ApiFoundationIntegrationTests (6)
+frontend/                       # React View layer placeholder (components, pages, services, hooks, contexts)
+docs/architecture/ & docs/database/
+docker-compose.yml              # postgres:16-alpine (host port 5434 -> 5432, env-driven password)
+.env.example                    # Safe configuration template (zero real secrets)
 ```
 
 ### Deployment View (Single-Server)
@@ -267,11 +291,31 @@ All PKs are `INT IDENTITY` unless noted (`LibrarySettings.SettingId = 1`). All t
 
 ---
 
+## 8. Implemented Backend Foundation & Current Status
+
+> **Current git baseline**: `45b969c` (PostgreSQL 18-table DB) → `add98cf` (4-project layered MVC split) → `3bac88c` (Backend Foundation).
+
+- **Database (Verified Live on PostgreSQL 16, `localhost:5434`)**: 18 tables (`public` schema), 18 PKs, 28 FKs (`2` `CASCADE` + `26` `NO ACTION`), 8 partial unique indexes, 41 CHECK constraints (incl. `CK_ResourceAuthors_AuthorOrder 0..255`), migration `20261220213406_InitialCreate` (zero model drift), idempotent `DatabaseSeeder` (`Roles=2`, `ResourceTypes=4`, `SubjectCategories=8`, `MemberCategories=6`, `LibrarySettings=1`, `StaffUsers=0`).
+- **Dependency Injection**: `AddApplication()`, `AddInfrastructure(configuration)`, `AddPresentation(configuration, environment)` wired in `Library.Api/Program.cs`.
+- **Exception Handling & Correlation**: `CorrelationIdMiddleware` (`X-Correlation-Id` → Serilog `LogContext`) + `GlobalExceptionHandler` (`IExceptionHandler`, explicit `application/problem+json`, maps `400`/`401`/`403`/`404`/`409`/`500` + PostgreSQL `23505`/`23503`/`23514`/`23502` without leaking SQL, passwords, or stack traces).
+- **Validation**: `FluentValidation 11.11.0` auto-registered in `AddApplication()`, executed globally by `FluentValidationFilter`; model-binding errors normalized to `400 ValidationProblemDetails`.
+- **Logging**: `Serilog.AspNetCore 8.0.3` structured console + request logging with `CorrelationId`.
+- **Swagger / OpenAPI**: `Swashbuckle.AspNetCore 6.9.0`, title `University Library Management System API` (`v1`), XML docs enabled, JWT Bearer scheme defined, **disabled in Production** by default (`Swagger:Enabled=false`).
+- **JWT & Authorization Foundation**: `JwtOptions` (`Issuer`, `Audience`, `SecretKey` ≥ 32 chars, `ExpirationMinutes`), strict `TokenValidationParameters`, policies `StaffOnly` (`Manager`, `Assistant`) and `ManagerOnly` (`Manager`). *Full login/token issuance deferred to Auth module phase.*
+- **CORS**: Named policy `UlmsFrontend` driven by `Cors:AllowedOrigins` (dev: `http://localhost:5173`, `https://localhost:5173`); denies unknown origins; no `AllowAnyOrigin` + credentials.
+- **Health Checks**: `GET /health` (liveness), `GET /health/live` (process), `GET /health/ready` (`AddDbContextCheck<LibraryDbContext>` against PostgreSQL).
+- **Core Abstractions**: `IClock` (`SystemClock` in `Africa/Addis_Ababa`), `IEmailSender` (contract only), `IPasswordHasher` (`BCryptPasswordHasher`), `PagedResult<T>`, `ApiControllerBase` (`/api/v1/[controller]`).
+- **Tests (`37 / 37 Passed`, `0` warnings, `0` errors)**: 16 live PostgreSQL integration tests, 6 live `WebApplicationFactory` API integration tests, 11 foundation unit tests, 4 architecture boundary unit tests.
+- **Cleanliness**: Zero SQL Server or Prisma dependencies anywhere in the solution; `.env.example` provided; 3 baseline PDFs gitignored locally.
+
+---
+
 ## graphify
 
-This project has a knowledge graph at `graphify-out/` with god nodes, community structure, and cross-artifact relationships covering the **Architecture PDF**, **Mini-SRS PDF (`US-01`–`US-18`, `F-01`–`F-16`, `BR-01`–`BR-37`)**, **Logical Schema PDF (18 SQL tables + Technical Corrections Addendum)**, and **Figma UI/UX prototype (9 modules, 24 flows, design tokens)**.
+This project has a knowledge graph at `graphify-out/` with god nodes, community structure, and cross-artifact relationships covering the **Architecture PDF**, **Mini-SRS PDF (`US-01`–`US-18`, `F-01`–`F-16`, `BR-01`–`BR-37`)**, **Logical Schema PDF (18 SQL tables + Technical Corrections Addendum)**, **Figma UI/UX prototype (9 modules, 24 flows, design tokens)**, and **implemented C# source code** (`Library.Domain`, `Library.Application`, `Library.Infrastructure`, `Library.Api`, `Library.Tests`).
 
 Rules:
+- **Always sync before pushing**: On every meaningful code, schema, architecture, or config change—and **always before pushing to GitHub**—update [GEMINI.md](file:///home/muazkedir/Desktop/University_Library_Manaagement/GEMINI.md) and rebuild `graphify-out/` so memory stays accurate.
 - For architecture, database schema, API endpoint, business-rule, UI/UX, or codebase questions, first run `graphify query "<question>"` when `graphify-out/graph.json` exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than `GRAPH_REPORT.md` or raw grep output.
 - Dirty `graphify-out/` files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
 - If `graphify-out/wiki/index.md` exists, use it for broad navigation instead of raw source browsing.
