@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "Library.Api/Extensions/PresentationServiceCollectionExtensions.cs": {
-    "mtime": 1797806869.4543302,
-    "ast_hash": "a364eaf349b93dc0bc232fe89a47052c",
+    "mtime": 1797808701.9488118,
+    "ast_hash": "50182b6841f4c49a5651a6af175a08dc",
     "semantic_hash": ""
   },
   "Library.Api/Filters/FluentValidationFilter.cs": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "Library.Api/Program.cs": {
-    "mtime": 1797806869.5163302,
-    "ast_hash": "81ccfc02f33a53d98154597b367b2fd3",
+    "mtime": 1797808603.238841,
+    "ast_hash": "c19f504af41155f845dfe748a4094287",
     "semantic_hash": ""
   },
   "Library.Api/Properties/launchSettings.json": {
@@ -360,13 +360,13 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797806834.5523343,
-    "ast_hash": "965d5e1a70b2737e8d2f5d4954acf79a",
+    "mtime": 1797808451.8158886,
+    "ast_hash": "dbb69f56a83465c19a76207a0cb0ea96",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
-    "mtime": 1797806868.7463303,
-    "ast_hash": "4f1c5b5eb3a8be46470637706a3f596d",
+    "mtime": 1797808473.2378805,
+    "ast_hash": "d40b8070bc7b2fc122918c74edbd3e8b",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/BCryptPasswordHasher.cs": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "Library.Tests/Fixtures/ApiFoundationFactory.cs": {
-    "mtime": 1797806887.6670282,
-    "ast_hash": "7bf24eb98630d4408490b0987013da22",
+    "mtime": 1797808603.334841,
+    "ast_hash": "b2fd3a17b6d898538b53b292f687e2f3",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/ApiFoundationIntegrationTests.cs": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797808207.5839796,
-    "ast_hash": "efccf981aecb4c7f327450a349302795",
+    "mtime": 1797808702.0098119,
+    "ast_hash": "29435995011316937d9ec72041c0d5f3",
     "semantic_hash": ""
   },
   "README.md": {
@@ -522,6 +522,86 @@
   "frontend/README.md": {
     "mtime": 1797805971.48143,
     "ast_hash": "cc56815ca6c4b8137073132f1bc66fa4",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/AuthController.cs": {
+    "mtime": 1797808473.4910843,
+    "ast_hash": "0e0ff4b9e04ec30da81a4a21eb661892",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/StaffController.cs": {
+    "mtime": 1797808473.7288804,
+    "ast_hash": "a37a9706dcaa289d037688c706ecf807",
+    "semantic_hash": ""
+  },
+  "Library.Api/Extensions/AuthorizeOperationFilter.cs": {
+    "mtime": 1797808473.8218803,
+    "ast_hash": "1f5d898c64b40ac45eb243c62e4bfcba",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Auth/AuthDtos.cs": {
+    "mtime": 1797808416.2519019,
+    "ast_hash": "f5564353f818a52fcd5bbdedc16ba46b",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Staff/StaffDtos.cs": {
+    "mtime": 1797808416.3909018,
+    "ast_hash": "71153f3e05051961b508f321f972cbb5",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IAuthenticationService.cs": {
+    "mtime": 1797808416.5299017,
+    "ast_hash": "521e5681beac96bda72ad7795e7058a9",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IJwtTokenService.cs": {
+    "mtime": 1797808416.7879016,
+    "ast_hash": "1c7ee8553adae0b26d43a43b98fcd454",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IStaffManagementService.cs": {
+    "mtime": 1797808416.6689017,
+    "ast_hash": "a935a49ca40998cc133afb28fc5d2fbc",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/LoginRequestValidator.cs": {
+    "mtime": 1797808416.8329015,
+    "ast_hash": "3310af4b6a782dad36831e7cf81f6743",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/StaffValidators.cs": {
+    "mtime": 1797808416.9019015,
+    "ast_hash": "7c1a6798ef70e035487a0e207a2dcd4e",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/AuthenticationService.cs": {
+    "mtime": 1797808451.6798885,
+    "ast_hash": "650c31f9391b36d4bbfc27d93f5877cd",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/JwtTokenService.cs": {
+    "mtime": 1797808451.5748887,
+    "ast_hash": "a09713988eff131d7f7ec7997d4018e6",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/StaffManagementService.cs": {
+    "mtime": 1797808451.7568886,
+    "ast_hash": "69b9837ed89e6831e65e57d4e0880e36",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/AuthAndStaffIntegrationTests.cs": {
+    "mtime": 1797808510.3248687,
+    "ast_hash": "cf07b54a7906e9bf7af2fa106d01c619",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/AuthAndStaffUnitTests.cs": {
+    "mtime": 1797808510.1588686,
+    "ast_hash": "56f561edb4b81ba30b8b9d4d0c452114",
+    "semantic_hash": ""
+  },
+  "docs/architecture/staff-auth-and-accounts.md": {
+    "mtime": 1797808510.4538686,
+    "ast_hash": "7de9b6179aa91b5f65aac5849ce8b963",
     "semantic_hash": ""
   }
 }

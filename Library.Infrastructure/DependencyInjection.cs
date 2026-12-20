@@ -9,7 +9,7 @@ namespace Library.Infrastructure;
 
 /// <summary>
 /// Registers PostgreSQL persistence (EF Core 8 + Npgsql), database health checks,
-/// and core infrastructure services.
+/// JWT token generation, authentication, staff management, and core infrastructure services.
 /// </summary>
 public static class DependencyInjection
 {
@@ -19,6 +19,11 @@ public static class DependencyInjection
     {
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+
+        services.Configure<JwtTokenSettings>(configuration.GetSection(JwtTokenSettings.SectionName));
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
+        services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddScoped<IStaffManagementService, StaffManagementService>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))

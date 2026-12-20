@@ -2,11 +2,13 @@ using System.Reflection;
 using System.Text;
 using Library.Api.Filters;
 using Library.Api.Middleware;
+using Library.Application.Interfaces;
 using Library.Domain.Constants;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Security.Claims;
 
 namespace Library.Api.Extensions;
 
@@ -22,6 +24,11 @@ public static class PresentationServiceCollectionExtensions
         IConfiguration configuration,
         IHostEnvironment environment)
     {
+        services.Configure<RouteOptions>(options =>
+        {
+            options.LowercaseUrls = true;
+        });
+
         services.AddControllers(options =>
         {
             options.Filters.Add<FluentValidationFilter>();
@@ -103,9 +110,10 @@ public static class PresentationServiceCollectionExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
                     ValidateLifetime = true,
                     ClockSkew = TimeSpan.FromMinutes(1),
-                    RoleClaimType = System.Security.Claims.ClaimTypes.Role,
-                    NameClaimType = System.Security.Claims.ClaimTypes.Name
+                    RoleClaimType = ClaimTypes.Role,
+                    NameClaimType = ClaimTypes.Name
                 };
+                options.Events = BuildActiveStaffJwtEvents();
             });
         }
         else
@@ -122,6 +130,7 @@ public static class PresentationServiceCollectionExtensions
                     ValidateLifetime = true,
                     ClockSkew = TimeSpan.FromMinutes(1)
                 };
+                options.Events = BuildActiveStaffJwtEvents();
             });
         }
     }
@@ -205,6 +214,40 @@ public static class PresentationServiceCollectionExtensions
             };
 
             options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, bearerScheme);
+            options.OperationFilter<AuthorizeOperationFilter>();
         });
+    }
+
+    /// <summary>
+    /// Validates on every authenticated request that the token's staff account still exists,
+    /// remains Active, and holds the same role (enforcing deactivation/demotion immediately).
+    /// </summary>
+    private static JwtBearerEvents BuildActiveStaffJwtEvents()
+    {
+        return new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                var staffIdClaim = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                var roleClaim = context.Principal?.FindFirstValue(ClaimTypes.Role);
+
+                if (!int.TryParse(staffIdClaim, out var staffId) || string.IsNullOrWhiteSpace(roleClaim))
+                {
+                    context.Fail("Invalid authentication token claims.");
+                    return;
+                }
+
+                var authService = context.HttpContext.RequestServices.GetRequiredService<IAuthenticationService>();
+                var check = await authService.ValidateActiveTokenAsync(
+                    staffId,
+                    roleClaim,
+                    context.HttpContext.RequestAborted);
+
+                if (!check.IsValid)
+                {
+                    context.Fail(check.Reason ?? "Staff account is inactive or unauthorized.");
+                }
+            }
+        };
     }
 }

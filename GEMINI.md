@@ -293,19 +293,24 @@ All PKs are `INT IDENTITY` unless noted (`LibrarySettings.SettingId = 1`). All t
 
 ## 8. Implemented Backend Foundation & Current Status
 
-> **Current git baseline**: `45b969c` (PostgreSQL 18-table DB) → `add98cf` (4-project layered MVC split) → `3bac88c` (Backend Foundation).
+> **Current git baseline**: `45b969c` (PostgreSQL 18-table DB) → `add98cf` (4-project layered MVC split) → `3bac88c` (Backend Foundation) → `e2cc5e9` (Memory sync) → **Prompt 3 implemented (Staff Authentication & Account Management, ready for commit/push)**.
 
-- **Database (Verified Live on PostgreSQL 16, `localhost:5434`)**: 18 tables (`public` schema), 18 PKs, 28 FKs (`2` `CASCADE` + `26` `NO ACTION`), 8 partial unique indexes, 41 CHECK constraints (incl. `CK_ResourceAuthors_AuthorOrder 0..255`), migration `20261220213406_InitialCreate` (zero model drift), idempotent `DatabaseSeeder` (`Roles=2`, `ResourceTypes=4`, `SubjectCategories=8`, `MemberCategories=6`, `LibrarySettings=1`, `StaffUsers=0`).
-- **Dependency Injection**: `AddApplication()`, `AddInfrastructure(configuration)`, `AddPresentation(configuration, environment)` wired in `Library.Api/Program.cs`.
+- **Database (Verified Live on PostgreSQL 16, `localhost:5434`)**: 18 tables (`public` schema), 18 PKs, 28 FKs (`2` `CASCADE` + `26` `NO ACTION`), 8 partial unique indexes, 41 CHECK constraints (incl. `CK_ResourceAuthors_AuthorOrder 0..255`), migration `20261220213406_InitialCreate` (zero model drift — **no migration needed for Prompt 3**), idempotent `DatabaseSeeder` (`Roles=2`, `ResourceTypes=4`, `SubjectCategories=8`, `MemberCategories=6`, `LibrarySettings=1`, `StaffUsers=0`).
+- **Dependency Injection**: `AddApplication()`, `AddInfrastructure(configuration)`, `AddPresentation(configuration, environment)` wired in `Library.Api/Program.cs` (with `RouteOptions.LowercaseUrls = true` and Serilog `preserveStaticLogger: true`).
 - **Exception Handling & Correlation**: `CorrelationIdMiddleware` (`X-Correlation-Id` → Serilog `LogContext`) + `GlobalExceptionHandler` (`IExceptionHandler`, explicit `application/problem+json`, maps `400`/`401`/`403`/`404`/`409`/`500` + PostgreSQL `23505`/`23503`/`23514`/`23502` without leaking SQL, passwords, or stack traces).
 - **Validation**: `FluentValidation 11.11.0` auto-registered in `AddApplication()`, executed globally by `FluentValidationFilter`; model-binding errors normalized to `400 ValidationProblemDetails`.
 - **Logging**: `Serilog.AspNetCore 8.0.3` structured console + request logging with `CorrelationId`.
-- **Swagger / OpenAPI**: `Swashbuckle.AspNetCore 6.9.0`, title `University Library Management System API` (`v1`), XML docs enabled, JWT Bearer scheme defined, **disabled in Production** by default (`Swagger:Enabled=false`).
-- **JWT & Authorization Foundation**: `JwtOptions` (`Issuer`, `Audience`, `SecretKey` ≥ 32 chars, `ExpirationMinutes`), strict `TokenValidationParameters`, policies `StaffOnly` (`Manager`, `Assistant`) and `ManagerOnly` (`Manager`). *Full login/token issuance deferred to Auth module phase.*
+- **Swagger / OpenAPI**: `Swashbuckle.AspNetCore 6.9.0`, title `University Library Management System API` (`v1`), XML docs enabled, JWT Bearer scheme defined via `AuthorizeOperationFilter` (lock icon only on `[Authorize]` endpoints; login stays anonymous), **disabled in Production** by default (`Swagger:Enabled=false`).
+- **JWT & Authorization**: `JwtOptions` / `JwtTokenSettings` (`Issuer`, `Audience`, `SecretKey` ≥ 32 chars, `ExpirationMinutes`), `JwtTokenService` (HS256, minimal claims: `sub`/`NameIdentifier`, `Name`, `Role`, `jti`), strict `TokenValidationParameters`, `OnTokenValidated` DB active/role check (immediately revokes deactivated accounts & demoted stale tokens with `401`), policies `StaffOnly` (`Manager`, `Assistant`) and `ManagerOnly` (`Manager`).
+- **Staff Authentication & Account Management (`US-01`, `US-02`, `BR-26`, `BR-31`)**:
+  - `POST /api/v1/auth/login` (`AllowAnonymous`) — BCrypt verify + timing equalizer + generic `401` (`"Invalid username or password."`), returns `LoginResponseDto` (no `PasswordHash`).
+  - `GET /api/v1/auth/me` (`StaffOnly`) — returns safe `StaffResponseDto` from DB.
+  - `POST /api/v1/staff`, `GET /api/v1/staff`, `GET /api/v1/staff/{id}`, `PUT /api/v1/staff/{id}`, `PUT /api/v1/staff/{id}/role`, `PUT /api/v1/staff/{id}/activate`, `PUT /api/v1/staff/{id}/deactivate` (all `ManagerOnly`, `403` for Assistants).
+  - **Last-active-Manager protection**: PostgreSQL transaction + `SELECT "RoleId" FROM public."Roles" WHERE "RoleName" = 'Manager' FOR UPDATE` row lock serializes concurrent deactivation/demotion requests (`409 Conflict` when count would drop to 0).
 - **CORS**: Named policy `UlmsFrontend` driven by `Cors:AllowedOrigins` (dev: `http://localhost:5173`, `https://localhost:5173`); denies unknown origins; no `AllowAnyOrigin` + credentials.
 - **Health Checks**: `GET /health` (liveness), `GET /health/live` (process), `GET /health/ready` (`AddDbContextCheck<LibraryDbContext>` against PostgreSQL).
-- **Core Abstractions**: `IClock` (`SystemClock` in `Africa/Addis_Ababa`), `IEmailSender` (contract only), `IPasswordHasher` (`BCryptPasswordHasher`), `PagedResult<T>`, `ApiControllerBase` (`/api/v1/[controller]`).
-- **Tests (`37 / 37 Passed`, `0` warnings, `0` errors)**: 16 live PostgreSQL integration tests, 6 live `WebApplicationFactory` API integration tests, 11 foundation unit tests, 4 architecture boundary unit tests.
+- **Core Abstractions**: `IClock` (`SystemClock` in `Africa/Addis_Ababa`), `IEmailSender` (contract only), `IPasswordHasher` (`BCryptPasswordHasher`), `IJwtTokenService`, `IAuthenticationService`, `IStaffManagementService`, `PagedResult<T>`, `ApiControllerBase` (`/api/v1/[controller]`).
+- **Tests (`52 / 52 Passed`, `0` warnings, `0` errors)**: 16 PostgreSQL schema/concurrency tests + 6 API foundation tests + 7 Auth/Staff/RBAC/concurrency integration tests + 11 foundation unit tests + 8 auth/staff unit tests + 4 architecture boundary unit tests.
 - **Cleanliness**: Zero SQL Server or Prisma dependencies anywhere in the solution; `.env.example` provided; 3 baseline PDFs gitignored locally.
 
 ---

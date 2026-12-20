@@ -58,5 +58,15 @@
   "56": "Exception",
   "57": "ULMS Frontend (`View` Layer — Placeholder)",
   "58": "DependencyInjection",
-  "59": "README.md"
+  "59": "README.md",
+  "60": "DB: PostgreSQL 16 (UniversityLibraryDB, 18 tables, 3NF)",
+  "61": "Table: Members",
+  "62": "Doc: Logical Schema & Corrections Addendum",
+  "63": "Staff Authentication and Account Management",
+  "64": "Member",
+  "65": "Module: Auth & Staff",
+  "66": "AuthorizeOperationFilter",
+  "67": ".SendAsync",
+  "68": "ArchitectureDependencyTests",
+  "69": "JwtTokenService.cs"
 }
