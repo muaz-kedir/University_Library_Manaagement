@@ -8,7 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Library.Infrastructure;
 
 /// <summary>
-/// Registers PostgreSQL persistence (EF Core 8 + Npgsql) and external infrastructure services.
+/// Registers PostgreSQL persistence (EF Core 8 + Npgsql), database health checks,
+/// and core infrastructure services.
 /// </summary>
 public static class DependencyInjection
 {
@@ -17,6 +18,7 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))
@@ -26,6 +28,15 @@ public static class DependencyInjection
                 {
                     npgsql.MigrationsAssembly(typeof(LibraryDbContext).Assembly.FullName);
                 }));
+
+            services.AddHealthChecks()
+                .AddDbContextCheck<LibraryDbContext>(
+                    name: "postgresql",
+                    tags: ["ready"]);
+        }
+        else
+        {
+            services.AddHealthChecks();
         }
 
         return services;

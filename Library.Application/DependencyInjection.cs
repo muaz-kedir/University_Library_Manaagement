@@ -1,15 +1,16 @@
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Application;
 
 /// <summary>
-/// Registers application-layer services and validators.
-/// Business module services will be registered here in subsequent phases.
+/// Registers application-layer services and FluentValidation validators.
 /// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: false);
         return services;
     }
 }
