@@ -78,9 +78,9 @@ public sealed class ConfigurationValidatorsUnitTests
     [InlineData("ZeroLoans", "University", 0, 21, 1, true, false)]
     [InlineData("ZeroDays", "University", 3, 0, 1, true, false)]
     [InlineData("NegativeRenewals", "University", 3, 14, -1, false, false)]
-    [InlineData("DisallowedWithRenewals", "National", 3, 14, 1, false, false)]
-    [InlineData("AllowedWithZeroRenewals", "University", 3, 14, 0, true, false)]
-    public void MemberCategoryValidators_ValidateLimitsIdTypeAndRenewalConsistency(
+    [InlineData("DisallowedWithRenewals", "National", 3, 14, 1, false, true)]
+    [InlineData("AllowedWithZeroRenewals", "University", 3, 14, 0, true, true)]
+    public void MemberCategoryValidators_ValidateLimitsAndIdType(
         string name,
         string idType,
         int maxLoans,

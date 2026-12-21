@@ -12879,13 +12879,6 @@
       "id": "feat_idtype_guard"
     },
     {
-      "label": "Guard: FluentValidation RenewalAllowed vs MaxRenewals Consistency",
-      "file_type": "concept",
-      "source_file": "Library.Application/Validators/ConfigurationValidators.cs",
-      "community": 0,
-      "id": "feat_renewal_consistency"
-    },
-    {
       "label": "Tests: 82/82 Passing xUnit Suite",
       "file_type": "concept",
       "source_file": "Library.Tests/",
@@ -44578,15 +44571,6 @@
       "_tgt": "feat_config_module",
       "source": "feat_config_module",
       "target": "feat_idtype_guard"
-    },
-    {
-      "relation": "validates",
-      "confidence": "EXTRACTED",
-      "source_file": "Library.Application/Validators/ConfigurationValidators.cs",
-      "_src": "feat_renewal_consistency",
-      "_tgt": "feat_config_module",
-      "source": "feat_config_module",
-      "target": "feat_renewal_consistency"
     },
     {
       "relation": "verifies",

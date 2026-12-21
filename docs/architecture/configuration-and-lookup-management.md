@@ -39,9 +39,7 @@ Implements Prompt 4 (`US-03`, `US-04`, `BR-04`, `BR-18`, `BR-36`) for the four f
 ## Key Validation & Data Integrity Rules
 
 1. **Case-insensitive uniqueness**: Application services check `ToLower()` before insert/update (excluding self on update) and also translate PostgreSQL `23505` unique violations to `409 Conflict`.
-2. **Member category renewal consistency** (application-level FluentValidation; schema unchanged):
-   - When `RenewalAllowed == false`, `MaxRenewals` must be `0`.
-   - When `RenewalAllowed == true`, `MaxRenewals` must be `>= 1`.
+2. **Member category renewal fields (`BR-04`, `BR-14`, `BR-36`)**: The approved Mini-SRS and Revised Logical Schema (§3.9) validate `MaxLoans >= 1`, `LoanDurationDays >= 1`, `MaxRenewals >= 0`, and `CollectionPeriodHours >= 1` only. `RenewalAllowed` and `MaxRenewals` are intentionally validated independently—neither `RenewalAllowed = false` with `MaxRenewals > 0` nor `RenewalAllowed = true` with `MaxRenewals = 0` is rejected, since the renewal service checks both flags on renewal requests (`BR-14`).
 3. **Member category `IdType` protection**: Changing `MemberCategories.IdType` is rejected with `409 Conflict` if any `Members` record already references that category, preventing silent mismatch with immutable `Members.IdType`.
 4. **Non-destructive lookup management**: No `DELETE` endpoints exist for lookup tables. `ResourceTypes` and `SubjectCategories` support deactivation; `MemberCategories` omits activate/deactivate because no `IsActive` column exists in the approved schema.
 5. **Idempotent seeding preserved**: `DatabaseSeeder.SeedAsync` skips existing records and never overwrites administrator-updated `LibrarySettings` or `MemberCategories` values.

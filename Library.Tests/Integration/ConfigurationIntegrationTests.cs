@@ -448,12 +448,38 @@ public sealed class ConfigurationIntegrationTests : IAsyncLifetime
             RenewalAllowed = true
         })).StatusCode);
 
-        // Invalid limits & contradictory renewal settings return 400
+        // Invalid limits return 400
         Assert.Equal(HttpStatusCode.BadRequest, (await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with { MaxLoans = 0 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with { LoanDurationDays = 0 })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with { MaxRenewals = -1 })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with { RenewalAllowed = false, MaxRenewals = 1 })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with { RenewalAllowed = true, MaxRenewals = 0 })).StatusCode);
+
+        // Approved schema/SRS allow RenewalAllowed and MaxRenewals independently (BR-04, BR-14, BR-36)
+        var pausedResp = await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload with
+        {
+            CategoryName = "Paused Renewal Category",
+            RenewalAllowed = false,
+            MaxRenewals = 2
+        });
+        Assert.Equal(HttpStatusCode.Created, pausedResp.StatusCode);
+        var paused = await pausedResp.Content.ReadFromJsonAsync<MemberCategoryResponseDto>(JsonOptions);
+        Assert.NotNull(paused);
+        Assert.False(paused.RenewalAllowed);
+        Assert.Equal(2, paused.MaxRenewals);
+
+        var zeroLimitResp = await managerClient.PutAsJsonAsync($"/api/v1/member-categories/{paused.MemberCategoryId}", new UpdateMemberCategoryRequestDto
+        {
+            CategoryName = paused.CategoryName,
+            IdType = paused.IdType,
+            MaxLoans = paused.MaxLoans,
+            LoanDurationDays = paused.LoanDurationDays,
+            MaxRenewals = 0,
+            RenewalAllowed = true
+        });
+        Assert.Equal(HttpStatusCode.OK, zeroLimitResp.StatusCode);
+        var zeroLimit = await zeroLimitResp.Content.ReadFromJsonAsync<MemberCategoryResponseDto>(JsonOptions);
+        Assert.NotNull(zeroLimit);
+        Assert.True(zeroLimit.RenewalAllowed);
+        Assert.Equal(0, zeroLimit.MaxRenewals);
 
         // Valid create
         var createResp = await managerClient.PostAsJsonAsync("/api/v1/member-categories", createPayload);

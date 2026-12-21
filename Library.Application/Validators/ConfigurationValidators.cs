@@ -81,16 +81,6 @@ public sealed class CreateMemberCategoryRequestValidator : AbstractValidator<Cre
 
         RuleFor(x => x.MaxRenewals)
             .GreaterThanOrEqualTo(0).WithMessage("Maximum renewals cannot be negative.");
-
-        RuleFor(x => x)
-            .Must(x => x.RenewalAllowed || x.MaxRenewals == 0)
-            .WithName(nameof(CreateMemberCategoryRequestDto.MaxRenewals))
-            .WithMessage("Maximum renewals must be 0 when renewals are not allowed.");
-
-        RuleFor(x => x)
-            .Must(x => !x.RenewalAllowed || x.MaxRenewals >= 1)
-            .WithName(nameof(CreateMemberCategoryRequestDto.MaxRenewals))
-            .WithMessage("Maximum renewals must be at least 1 when renewals are allowed.");
     }
 }
 
@@ -121,15 +111,5 @@ public sealed class UpdateMemberCategoryRequestValidator : AbstractValidator<Upd
 
         RuleFor(x => x.MaxRenewals)
             .GreaterThanOrEqualTo(0).WithMessage("Maximum renewals cannot be negative.");
-
-        RuleFor(x => x)
-            .Must(x => x.RenewalAllowed || x.MaxRenewals == 0)
-            .WithName(nameof(UpdateMemberCategoryRequestDto.MaxRenewals))
-            .WithMessage("Maximum renewals must be 0 when renewals are not allowed.");
-
-        RuleFor(x => x)
-            .Must(x => !x.RenewalAllowed || x.MaxRenewals >= 1)
-            .WithName(nameof(UpdateMemberCategoryRequestDto.MaxRenewals))
-            .WithMessage("Maximum renewals must be at least 1 when renewals are allowed.");
     }
 }
