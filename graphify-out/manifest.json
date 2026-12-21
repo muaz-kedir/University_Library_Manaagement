@@ -360,7 +360,7 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797861812.9194922,
+    "mtime": 1797864264.2378151,
     "ast_hash": "8a1c6ec556ea602bc5b61bccf62dbb7f",
     "semantic_hash": ""
   },
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "Library.Tests/Fixtures/ApiFoundationFactory.cs": {
-    "mtime": 1797808603.334841,
-    "ast_hash": "b2fd3a17b6d898538b53b292f687e2f3",
+    "mtime": 1797866297.093947,
+    "ast_hash": "8ce219dd53430f6c0015165dc4d7bec1",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/ApiFoundationIntegrationTests.cs": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797861968.4459128,
-    "ast_hash": "da26ecbcd7613188ea4491ac24e14872",
+    "mtime": 1797880317.8872092,
+    "ast_hash": "f4bd5fea4b49dc67e3c65e97dbb191eb",
     "semantic_hash": ""
   },
   "README.md": {
@@ -715,7 +715,7 @@
     "semantic_hash": ""
   },
   "Library.Api/Controllers/ResourcesController.cs": {
-    "mtime": 1797860632.9809473,
+    "mtime": 1797864264.2363017,
     "ast_hash": "083e6c3ce75a3bb6e1e6651f270d2646",
     "semantic_hash": ""
   },
@@ -745,7 +745,7 @@
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/IResourceService.cs": {
-    "mtime": 1797860605.939893,
+    "mtime": 1797864264.237256,
     "ast_hash": "f7f68fd0c1fb2ac1769e258d5bcc9a05",
     "semantic_hash": ""
   },
@@ -765,7 +765,7 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/ResourceService.cs": {
-    "mtime": 1797860623.4979281,
+    "mtime": 1797864264.2387443,
     "ast_hash": "715531ceb4ccd37afbc69bae12e16356",
     "semantic_hash": ""
   },
@@ -785,82 +785,82 @@
     "semantic_hash": ""
   },
   "Library.Api/Controllers/CopiesController.cs": {
-    "mtime": 1797860632.9479473,
+    "mtime": 1797864264.2359588,
     "ast_hash": "c5855c14812378e30d0361abd66e1646",
     "semantic_hash": ""
   },
   "Library.Application/DTOs/Copies/CopyDtos.cs": {
-    "mtime": 1797860605.8168926,
+    "mtime": 1797864264.2363017,
     "ast_hash": "27f21b8f896ac3db1f2193e69a32501e",
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/ICopyService.cs": {
-    "mtime": 1797860605.8528929,
+    "mtime": 1797864264.2369418,
     "ast_hash": "18a894d31f8162efe54b3e786c453085",
     "semantic_hash": ""
   },
   "Library.Application/Validators/CopyValidators.cs": {
-    "mtime": 1797860605.900893,
+    "mtime": 1797864264.2374306,
     "ast_hash": "3aaece6a70cd6d6430134e3f38f3be8f",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/CopyService.cs": {
-    "mtime": 1797860623.445928,
+    "mtime": 1797864264.2380698,
     "ast_hash": "710012f3d61d270496c3527df30107df",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/CopyManagementIntegrationTests.cs": {
-    "mtime": 1797860659.11,
+    "mtime": 1797864264.2390466,
     "ast_hash": "b09ee883278b61b9257e8c239e1b7dc9",
     "semantic_hash": ""
   },
   "Library.Tests/Unit/CopyValidatorsUnitTests.cs": {
-    "mtime": 1797860658.9959996,
+    "mtime": 1797864264.2395816,
     "ast_hash": "b8b6352cd38dcb2fa8416abf88ed5e63",
     "semantic_hash": ""
   },
   "docs/architecture/physical-copy-management-and-archiving.md": {
-    "mtime": 1797860765.3642905,
+    "mtime": 1797864264.2400434,
     "ast_hash": "8e9febdb394ea3c89ea7868b7c8afa79",
     "semantic_hash": ""
   },
   "Library.Api/Controllers/MembersController.cs": {
-    "mtime": 1797861823.579496,
+    "mtime": 1797864264.2361019,
     "ast_hash": "983ed521edd3634ec7984c57f88db311",
     "semantic_hash": ""
   },
   "Library.Application/DTOs/Members/MemberDtos.cs": {
-    "mtime": 1797861796.3334866,
+    "mtime": 1797864264.2363017,
     "ast_hash": "45168ece4d65618b1d5347f4b412c46a",
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/IMemberService.cs": {
-    "mtime": 1797861796.3714867,
+    "mtime": 1797864264.2370896,
     "ast_hash": "e50296d6adcbf13a0fed2ba8d6f329b9",
     "semantic_hash": ""
   },
   "Library.Application/Validators/MemberValidators.cs": {
-    "mtime": 1797861796.4044867,
+    "mtime": 1797864264.2375872,
     "ast_hash": "95bef7bf5d92bd64074bf49b0ed481fd",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/MemberService.cs": {
-    "mtime": 1797861812.8684924,
+    "mtime": 1797864264.2382996,
     "ast_hash": "36412e691536244e0136238097a2f235",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/MemberManagementIntegrationTests.cs": {
-    "mtime": 1797861851.5434825,
+    "mtime": 1797864264.2394342,
     "ast_hash": "249cf04df7cdcd0eec32de01cf2c5cc1",
     "semantic_hash": ""
   },
   "Library.Tests/Unit/MemberValidatorsUnitTests.cs": {
-    "mtime": 1797861851.5034826,
+    "mtime": 1797864264.2397163,
     "ast_hash": "b170284ba3e9589210dad7afe82a5a19",
     "semantic_hash": ""
   },
   "docs/architecture/member-management-and-status-administration.md": {
-    "mtime": 1797861968.3384,
+    "mtime": 1797864264.2399058,
     "ast_hash": "9a416c5888db6fdf4f69f63eabc2a920",
     "semantic_hash": ""
   }

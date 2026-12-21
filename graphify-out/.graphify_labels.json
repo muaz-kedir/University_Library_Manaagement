@@ -80,8 +80,10 @@
   "78": "Project: Library.Api",
   "79": "Job: ReservationExpiryJob (Hourly)",
   "80": "CatalogValidatorsUnitTests",
+  "81": "ResourceType",
   "82": "JwtTokenService",
   "83": "Public Catalog, Resources, and Authors Management",
   "84": "AuthAndStaffUnitTests",
-  "85": "ResourceValidationRules"
+  "85": "ResourceValidationRules",
+  "86": "IActionResult"
 }

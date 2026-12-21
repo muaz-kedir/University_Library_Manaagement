@@ -33,7 +33,6 @@ public sealed class ApiFoundationFactory : WebApplicationFactory<Program>
 
         var settings = new Dictionary<string, string?>
         {
-            ["ConnectionStrings:DefaultConnection"] = baseConn,
             ["Database:SeedOnStartup"] = "false",
             ["Jwt:Issuer"] = "HaramayaULMS.Test",
             ["Jwt:Audience"] = "HaramayaULMS.Test.Staff",
@@ -42,6 +41,13 @@ public sealed class ApiFoundationFactory : WebApplicationFactory<Program>
             ["Cors:AllowedOrigins:0"] = "http://localhost:5173",
             ["Swagger:Enabled"] = _environmentName == "Development" ? "true" : "false"
         };
+
+        // Only override DefaultConnection when explicitly supplied via env var or test overrides,
+        // so user-secrets / appsettings.Development.json are not clobbered with an empty string.
+        if (!string.IsNullOrWhiteSpace(baseConn))
+        {
+            settings["ConnectionStrings:DefaultConnection"] = baseConn;
+        }
 
         foreach (var kv in _overrides)
         {
@@ -63,8 +69,8 @@ public sealed class ApiFoundationFactory : WebApplicationFactory<Program>
         });
 
         // Explicitly rebind LibraryDbContext so each isolated test factory always targets its own DB.
-        var effectiveConn = settings["ConnectionStrings:DefaultConnection"];
-        if (!string.IsNullOrWhiteSpace(effectiveConn))
+        if (settings.TryGetValue("ConnectionStrings:DefaultConnection", out var effectiveConn) &&
+            !string.IsNullOrWhiteSpace(effectiveConn))
         {
             builder.ConfigureServices(services =>
             {

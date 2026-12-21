@@ -5,7 +5,7 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1421 nodes · 3222 edges · 87 communities (80 shown, 7 thin omitted)
+- 1415 nodes · 3217 edges · 84 communities (74 shown, 10 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 84 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
@@ -94,9 +94,6 @@
 - Community 81
 - Community 82
 - Community 83
-- Community 84
-- Community 85
-- Community 86
 
 ## God Nodes (most connected - your core abstractions)
 1. `Library.Domain.Constants` - 58 edges
@@ -113,359 +110,335 @@
 ## Surprising Connections (you probably didn't know these)
 - `Foundation: Health Checks (/health, /health/live, /health/ready)` --checks_readiness_of--> `DB: PostgreSQL 16 (UniversityLibraryDB, 18 tables, 3NF)`  [EXTRACTED]
   Library.Api/Controllers/HealthController.cs → Architecture-University-Library-Management-System.pdf
+- `Cross-Doc Alignment Notes (7 Resolved)` --resolves_email_phone_required--> `Table: Members`  [INFERRED]
+  GEMINI.md → University_Library_Logical_Schema_Revised_Final (1).pdf
 - `Cross-Doc Alignment Notes (7 Resolved)` --maps_lost_missing_condition--> `Table: LoanItems`  [INFERRED]
+  GEMINI.md → University_Library_Logical_Schema_Revised_Final (1).pdf
+- `Cross-Doc Alignment Notes (7 Resolved)` --maps_db_enum_to_ui_label--> `Table: EmailNotifications`  [INFERRED]
   GEMINI.md → University_Library_Logical_Schema_Revised_Final (1).pdf
 - `University Library Management System (ULMS)` --documented_by--> `Doc: System Architecture PDF`  [EXTRACTED]
   GEMINI.md → Architecture-University-Library-Management-System.pdf
-- `University Library Management System (ULMS)` --documented_by--> `Doc: Logical Schema & Corrections Addendum`  [EXTRACTED]
-  GEMINI.md → University_Library_Logical_Schema_Revised_Final (1).pdf
-- `University Library Management System (ULMS)` --documented_by--> `Doc: Mini-SRS PDF (v2.0)`  [EXTRACTED]
-  GEMINI.md → Mini-SRS-University-Library-Management-System-with-Cover.pdf
 
 ## Import Cycles
 - None detected.
 
-## Communities (87 total, 7 thin omitted)
+## Communities (84 total, 10 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.10
-Nodes (33): HttpDelete, ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IActionResult (+25 more)
+Cohesion: 0.09
+Nodes (37): HttpDelete, ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IActionResult (+29 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.12
 Nodes (28): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+20 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.11
-Nodes (27): ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task, CopiesController (+19 more)
+Cohesion: 0.08
+Nodes (41): AbstractValidator, ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task (+33 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.13
-Nodes (24): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+16 more)
+Cohesion: 0.07
+Nodes (33): AllowAnonymous, Authorize, HttpClient, ActionResult, Authorize, CancellationToken, HttpGet, HttpPost (+25 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.15
-Nodes (18): Copy1, Copy2, IAsyncLifetime, ICollectionFixture, Fact, string, Task, DatabaseSchemaIntegrationTests (+10 more)
+Cohesion: 0.11
+Nodes (28): HttpPut, ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task (+20 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.14
-Nodes (22): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+14 more)
+Cohesion: 0.07
+Nodes (28): IAsyncLifetime, IWebHostBuilder, Program, IDictionary, string, ApiFoundationFactory, Fact, HttpClient (+20 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.11
-Nodes (3): Library.Domain.Constants, Library.Domain.Entities, Library.Infrastructure.Data.Configurations
+Nodes (27): ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task, CopiesController (+19 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.07
-Nodes (37): Library.Api, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.11), Library.Application, net8.0, Microsoft.NET.Sdk, Library.Domain, net8.0 (+29 more)
+Cohesion: 0.15
+Nodes (17): Copy1, Copy2, ICollectionFixture, Fact, string, Task, DatabaseSchemaIntegrationTests, SeedGraph (+9 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.08
-Nodes (26): DbUpdateException, IExceptionHandler, IFileProvider, IHostEnvironment, InlineData, int, IReadOnlyList, string (+18 more)
+Cohesion: 0.14
+Nodes (22): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+14 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (22): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+14 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.09
-Nodes (29): AbstractValidator, GeneratedRegex, string, AddResourceAuthorRequestValidator, AuthorListQueryValidator, CreateAuthorRequestValidator, CreateResourceRequestValidator, PublicCatalogQueryValidator (+21 more)
+Cohesion: 0.11
+Nodes (3): Library.Domain.Constants, Library.Domain.Entities, Library.Infrastructure.Data.Configurations
 
 ### Community 11 - "Community 11"
-Cohesion: 0.10
-Nodes (20): IWebHostBuilder, Program, IDictionary, string, ApiFoundationFactory, Fact, HttpClient, int (+12 more)
+Cohesion: 0.07
+Nodes (37): Library.Api, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.11), Library.Application, net8.0, Microsoft.NET.Sdk, Library.Domain, net8.0 (+29 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.14
-Nodes (22): ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task, AuthorsController (+14 more)
+Cohesion: 0.08
+Nodes (27): ControllerBase, HttpGet, IActionResult, ApiControllerBase, ActionResult, CancellationToken, HttpGet, ProducesResponseType (+19 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.12
-Nodes (13): Library.Application.Interfaces, Library.Api.Extensions, Library.Application.DTOs.Configuration, Library.Api.Controllers, Library.Application.DTOs.Staff, SettingsController, string, AuthorizationPolicies (+5 more)
+Cohesion: 0.08
+Nodes (26): DbUpdateException, IExceptionHandler, IFileProvider, IHostEnvironment, InlineData, int, IReadOnlyList, string (+18 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.07
-Nodes (21): DateOnly, DateTime, TimeZoneInfo, IClock, BCryptPasswordHasher, int, string, JwtTokenService (+13 more)
+Cohesion: 0.13
+Nodes (22): ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, HttpPut, IReadOnlyList, ProducesResponseType (+14 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.16
 Nodes (15): JsonSerializerOptions, CancellationToken, IConfiguration, ILogger, LibraryDbContext, string, Task, DatabaseSeeder (+7 more)
 
 ### Community 16 - "Community 16"
-Cohesion: 0.13
-Nodes (11): Library.Application.Exceptions, Library.Api.Filters, Library.Infrastructure.Services, Library.Infrastructure.Data, AppException, ConflictException, ForbiddenException, NotFoundException (+3 more)
+Cohesion: 0.17
+Nodes (7): Library.Application.Interfaces, Library.Application.Exceptions, Library.Api.Extensions, Library.Infrastructure.Services, Library.Application.DTOs.Configuration, Library.Api.Controllers, Library.Application.DTOs.Staff
 
 ### Community 17 - "Community 17"
-Cohesion: 0.11
-Nodes (20): AllowAnonymous, Authorize, ActionResult, Authorize, CancellationToken, HttpGet, HttpPost, ProducesResponseType (+12 more)
+Cohesion: 0.08
+Nodes (21): DateOnly, DateTime, TimeZoneInfo, IClock, BCryptPasswordHasher, int, string, JwtTokenService (+13 more)
 
 ### Community 18 - "Community 18"
+Cohesion: 0.12
+Nodes (8): Library.Application.DTOs.Public, Library.Application.DTOs.Authors, Library.Application.DTOs.Copies, Library.Tests.Unit, Library.Application.Common, Library.Application.DTOs.Members, Library.Application.Validators, Library.Application.DTOs.Resources
+
+### Community 19 - "Community 19"
+Cohesion: 0.13
+Nodes (19): ActionResult, Authorize, CancellationToken, HttpGet, HttpPut, ProducesResponseType, Task, SettingsController (+11 more)
+
+### Community 20 - "Community 20"
 Cohesion: 0.08
 Nodes (23): 10. `public.MemberCategories`, 11. `public.Members`, 12. `public.MemberStatusHistory`, 13. `public.Loans`, 14. `public.LoanItems`, 15. `public.RenewalRequests`, 16. `public.Reservations`, 17. `public.CopyResolutions` (+15 more)
 
-### Community 19 - "Community 19"
-Cohesion: 0.16
-Nodes (17): ActionResult, CancellationToken, HttpGet, ProducesResponseType, Task, CatalogController, IReadOnlyList, PublicCatalogDetailDto (+9 more)
-
-### Community 20 - "Community 20"
-Cohesion: 0.13
-Nodes (16): ActionResult, Authorize, CancellationToken, HttpGet, HttpPut, ProducesResponseType, Task, DateTime (+8 more)
-
 ### Community 21 - "Community 21"
-Cohesion: 0.18
-Nodes (23): Module: Circulation, Module: Overdue & Notifications, Module: Reports, Module: Resolutions, Module: Reservations, Role: Library Assistant (DB: 'Assistant'), Role: Library Manager (DB: 'Manager'), BR-12/13/32: Loan Limit, DueDate Calc & Overdue Block (1 Txn) (+15 more)
-
-### Community 22 - "Community 22"
-Cohesion: 0.20
-Nodes (8): Library.Application.DTOs.Public, Library.Application.DTOs.Authors, Library.Infrastructure.Data.Seed, Library.Application.DTOs.Auth, Library.Tests.Fixtures, Library.Application.Common, Library.Tests.Integration, Library.Application.DTOs.Resources
-
-### Community 23 - "Community 23"
 Cohesion: 0.16
 Nodes (20): Guard: Exact SRS Duplicate Barcode Error + Concurrent 23505 Recovery (BR-10), Module Implemented: Public Catalog, Resources, Authors & Archive (US-05, US-06, US-08, BR-28..30, BR-34), Module Implemented: Physical Copy Management & Permanent Delete (US-07, US-08, BR-09..11, BR-21, BR-27, BR-33), Guard: Public Catalog DTO Projection Hides Private Copy/Shelf/Member/Staff Data (BR-30), Guard: Transactional ResourceAuthors Replace & Contiguous Compaction (Addendum 2.2), Guard: Manager-Only Row-Locked Permanent Delete Requiring Archived & Zero History (BR-27, BR-33), Tests: 161/161 Passing xUnit Suite, Module: Public Catalog (+12 more)
 
-### Community 24 - "Community 24"
-Cohesion: 0.15
-Nodes (19): Cross-Doc Alignment Notes (7 Resolved), Correction 2.2: UX_ResourceAuthors_Resource_AuthorOrder, Correction 2.5: CK_EmailNotifications_Target + ReminderDate, Correction 2.1: UX_Members_IdType_IdNumber, Correction 2.4: UX_CopyResolutions_ReplacementCopyId, Correction 2.3: Reservations Filtered Unique Indexes, Correction 2.6: CollectionPeriodHours Exact Name, Doc: Logical Schema & Corrections Addendum (+11 more)
-
-### Community 25 - "Community 25"
+### Community 22 - "Community 22"
 Cohesion: 0.20
 Nodes (17): int, string, AccountStatuses, CopyStatuses, DomainConstants, EmailStatuses, EmailTypes, IdTypes (+9 more)
 
-### Community 26 - "Community 26"
-Cohesion: 0.30
-Nodes (6): HttpClient, Fact, HttpClient, string, Task, AuthAndStaffIntegrationTests
+### Community 23 - "Community 23"
+Cohesion: 0.26
+Nodes (5): Library.Infrastructure.Data.Seed, Library.Application.DTOs.Auth, Library.Tests.Fixtures, Library.Tests.Integration, Library.Infrastructure.Data
 
-### Community 27 - "Community 27"
-Cohesion: 0.28
-Nodes (9): DateTime, ChangeStaffRoleRequestDto, CreateStaffRequestDto, StaffListQueryDto, StaffResponseDto, UpdateStaffRequestDto, CancellationToken, Task (+1 more)
-
-### Community 28 - "Community 28"
+### Community 24 - "Community 24"
 Cohesion: 0.13
 Nodes (9): Library.Infrastructure.Data.Migrations, ModelBuilder, InitialCreate, InitialCreate, ModelBuilder, LibraryDbContextModelSnapshot, Migration, MigrationBuilder (+1 more)
 
-### Community 29 - "Community 29"
-Cohesion: 0.38
-Nodes (9): HttpPut, ActionResult, CancellationToken, HttpGet, HttpPost, HttpPut, ProducesResponseType, Task (+1 more)
+### Community 25 - "Community 25"
+Cohesion: 0.12
+Nodes (9): Exception, AppException, ConflictException, ForbiddenException, NotFoundException, IDictionary, RequestValidationException, UnauthorizedAppException (+1 more)
 
-### Community 30 - "Community 30"
+### Community 26 - "Community 26"
 Cohesion: 0.17
 Nodes (15): ASPNETCORE_ENVIRONMENT, applicationUrl, commandName, dotnetRunMessages, environmentVariables, launchBrowser, applicationUrl, commandName (+7 more)
 
-### Community 31 - "Community 31"
-Cohesion: 0.35
-Nodes (5): CancellationToken, ILogger, string, Task, StaffManagementService
+### Community 27 - "Community 27"
+Cohesion: 0.15
+Nodes (15): Cross-Doc Alignment Notes (7 Resolved), Doc: System Architecture PDF, Doc: Figma UI/UX Prototype, Doc: Mini-SRS PDF (v2.0), Token: Gold #A67828 / Cream #F7EEDD / Bg #F4F6F4, Component: 5 Semantic Status Pill Palettes, Token: Brand Green #174A38 / Sage #E4EFE9, Shell: Staff Workspace + Stepper Wizards (+7 more)
 
-### Community 32 - "Community 32"
-Cohesion: 0.19
-Nodes (7): IJwtTokenService, IPasswordHasher, CancellationToken, ILogger, string, Task, AuthenticationService
-
-### Community 33 - "Community 33"
-Cohesion: 0.27
-Nodes (7): Fact, HttpClient, int, JsonSerializerOptions, string, Task, CatalogAndResourceIntegrationTests
-
-### Community 34 - "Community 34"
+### Community 28 - "Community 28"
 Cohesion: 0.18
-Nodes (8): Library.Domain.Exceptions, Library.Infrastructure, Library.Api.Middleware, Library.Application, Exception, IServiceCollection, DependencyInjection, DomainException
+Nodes (15): Correction 2.2: UX_ResourceAuthors_Resource_AuthorOrder, Correction 2.5: CK_EmailNotifications_Target + ReminderDate, Correction 2.1: UX_Members_IdType_IdNumber, Correction 2.4: UX_CopyResolutions_ReplacementCopyId, Correction 2.3: Reservations Filtered Unique Indexes, Correction 2.6: CollectionPeriodHours Exact Name, Doc: Logical Schema & Corrections Addendum, Module: Overdue & Notifications (+7 more)
 
-### Community 35 - "Community 35"
-Cohesion: 0.18
-Nodes (13): Doc: System Architecture PDF, Doc: Figma UI/UX Prototype, Doc: Mini-SRS PDF (v2.0), Token: Gold #A67828 / Cream #F7EEDD / Bg #F4F6F4, Component: 5 Semantic Status Pill Palettes, Token: Brand Green #174A38 / Sage #E4EFE9, Shell: Staff Workspace + Stepper Wizards, Design System: Haramaya ULMS (Figma) (+5 more)
+### Community 29 - "Community 29"
+Cohesion: 0.24
+Nodes (15): Module: Circulation, Module: Resolutions, BR-12/13/32: Loan Limit, DueDate Calc & Overdue Block (1 Txn), BR-14/15: Renewal Eligibility & Pending Reservation Block, BR-23: Manager Resolution (Repair, Replace+Archive, Write-off), BR-20/21/22: Good->Avail/Reserved; Damaged/Lost->Manager Queue, Table: Copies, Table: LoanItems (+7 more)
 
-### Community 36 - "Community 36"
+### Community 30 - "Community 30"
 Cohesion: 0.18
 Nodes (13): Foundation: CorrelationIdMiddleware (X-Correlation-Id), Foundation: CORS Policy (UlmsFrontend), Foundation: GlobalExceptionHandler (IExceptionHandler), Foundation: Health Checks (/health, /health/live, /health/ready), Foundation: JWT Options + StaffOnly/ManagerOnly Policies, Foundation: Serilog Structured Logging, Foundation: Swagger / OpenAPI v1 (Dev Only), Foundation: FluentValidationFilter (Auto 400) (+5 more)
 
-### Community 37 - "Community 37"
-Cohesion: 0.17
-Nodes (9): ControllerBase, HttpGet, IActionResult, ApiControllerBase, HttpGet, IActionResult, ProducesResponseType, HealthController (+1 more)
-
-### Community 38 - "Community 38"
+### Community 31 - "Community 31"
 Cohesion: 0.17
 Nodes (11): 1. Prerequisites, 2. Start Local PostgreSQL (Docker Compose), 3. Configure Connection String (Never Commit Secrets), 4. Apply Migrations, 5. Run Idempotent Seed Data, 6. Generate Idempotent SQL Script (Production Review), 7. Reset Development Database Safely, 8. Run PostgreSQL Integration Tests (+3 more)
 
-### Community 39 - "Community 39"
+### Community 32 - "Community 32"
+Cohesion: 0.24
+Nodes (12): Module Implemented: Staff Auth & Accounts (US-01, US-02, BR-26, BR-31), Guard: Last Active Manager Row Lock (FOR UPDATE), Guard: OnTokenValidated Active Account & Role Check, Module: Auth & Staff, Module: Reports, Role: Library Manager (DB: 'Manager'), BR-26/27/31/37: BCrypt/JWT, Last Manager Guard, HTTP 403, Table: Roles (+4 more)
+
+### Community 33 - "Community 33"
+Cohesion: 0.26
+Nodes (12): Guard: Composite (IdType, IdNumber) Uniqueness & Immutable Identity (Addendum 2.1), Module Implemented: Member Management & Status Administration (US-09, US-10, BR-01..03, BR-05, BR-07, BR-08), Guard: Members Row Lock (FOR UPDATE) + Open-Loan Check + Atomic MemberStatusHistory (BR-07, BR-08), Module: Members, Role: Library Assistant (DB: 'Assistant'), Stakeholder: Registered Library Member, BR-01/02/03: Registered Member & Unique (IdType, IdNumber) + Email, BR-05/06/07/08: Member Status, Unreturned Block & Audit History (+4 more)
+
+### Community 34 - "Community 34"
 Cohesion: 0.21
 Nodes (10): IEntityTypeConfiguration, DateTime, ICollection, Copy, DateTime, CopyResolution, EntityTypeBuilder, CopyConfiguration (+2 more)
 
-### Community 40 - "Community 40"
+### Community 35 - "Community 35"
 Cohesion: 0.20
 Nodes (10): DateOnly, DateTime, EmailNotification, DateTime, ICollection, Reservation, EntityTypeBuilder, EmailNotificationConfiguration (+2 more)
 
-### Community 41 - "Community 41"
+### Community 36 - "Community 36"
 Cohesion: 0.20
 Nodes (10): DateTime, ICollection, Loan, DateTime, ICollection, Member, EntityTypeBuilder, LoanConfiguration (+2 more)
 
-### Community 42 - "Community 42"
-Cohesion: 0.25
-Nodes (4): Library.Application.DTOs.Copies, Library.Tests.Unit, Library.Application.DTOs.Members, Library.Application.Validators
-
-### Community 43 - "Community 43"
+### Community 37 - "Community 37"
 Cohesion: 0.33
 Nodes (11): Module Implemented: Configuration & Lookup Data (US-03, US-04, BR-04, BR-18, BR-36), Guard: Block MemberCategory IdType Change With Existing Members, DB: PostgreSQL 16 (UniversityLibraryDB, 18 tables, 3NF), Module: Configuration, BR-04/36: Member Category & Config Validation (snapshot at txn), Table: MemberCategories, Table: ResourceTypes, Table: LibrarySettings (+3 more)
 
-### Community 44 - "Community 44"
-Cohesion: 0.22
-Nodes (11): Infra: IClock (Africa/Addis_Ababa, EAT), Job: ReservationExpiryJob (Hourly), Job: OverdueJob (Daily), Layer: Data Access (EF Core 8 + Npgsql + LibraryDbContext), Layer: Application Services (C# + FluentValidation), Stakeholder: Registered Library Member, BR-18/19/35: Collection Window (24h) & Hourly Expiry Job, BR-24/25: Daily Overdue (No Fines), Day 1 & q3d Email, Max 3 Retries (+3 more)
-
-### Community 45 - "Community 45"
+### Community 38 - "Community 38"
 Cohesion: 0.40
 Nodes (5): JwtBearerEvents, IConfiguration, IHostEnvironment, IServiceCollection, PresentationServiceCollectionExtensions
 
-### Community 46 - "Community 46"
+### Community 39 - "Community 39"
 Cohesion: 0.22
 Nodes (9): DateTime, ICollection, Resource, ICollection, SubjectCategory, EntityTypeBuilder, ResourceConfiguration, EntityTypeBuilder (+1 more)
 
-### Community 47 - "Community 47"
+### Community 40 - "Community 40"
 Cohesion: 0.22
 Nodes (9): ICollection, Role, DateTime, ICollection, StaffUser, EntityTypeBuilder, RoleConfiguration, EntityTypeBuilder (+1 more)
 
-### Community 48 - "Community 48"
+### Community 41 - "Community 41"
 Cohesion: 0.33
 Nodes (4): Fact, InlineData, Theory, CatalogValidatorsUnitTests
 
-### Community 49 - "Community 49"
+### Community 42 - "Community 42"
 Cohesion: 0.33
 Nodes (4): Fact, InlineData, Theory, ConfigurationValidatorsUnitTests
 
-### Community 50 - "Community 50"
-Cohesion: 0.29
-Nodes (10): Module Implemented: Staff Auth & Accounts (US-01, US-02, BR-26, BR-31), Guard: Last Active Manager Row Lock (FOR UPDATE), Guard: OnTokenValidated Active Account & Role Check, Module: Auth & Staff, BR-26/27/31/37: BCrypt/JWT, Last Manager Guard, HTTP 403, Table: Roles, Table: StaffUsers, US-01: Staff Login/Logout & RBAC (+2 more)
+### Community 43 - "Community 43"
+Cohesion: 0.27
+Nodes (5): Library.Api.Filters, Library.Domain.Exceptions, Library.Infrastructure, Library.Api.Middleware, Library.Application
 
-### Community 51 - "Community 51"
+### Community 44 - "Community 44"
 Cohesion: 0.33
 Nodes (4): Fact, InlineData, Theory, MemberValidatorsUnitTests
 
-### Community 52 - "Community 52"
+### Community 45 - "Community 45"
 Cohesion: 0.25
 Nodes (6): DbContext, DbSet, IDesignTimeDbContextFactory, DesignTimeDbContextFactory, ModelBuilder, LibraryDbContext
 
-### Community 53 - "Community 53"
+### Community 46 - "Community 46"
 Cohesion: 0.22
 Nodes (8): 1. Architecture & Components, 2. JWT Generation & Active-Account Validation, 3. Password Security, 4. Roles & Permissions, 5. REST API Endpoints, 6. Concurrency-Safe Last Active Manager Protection, 7. Testing Coverage, Staff Authentication and Account Management
 
-### Community 54 - "Community 54"
+### Community 47 - "Community 47"
 Cohesion: 0.28
 Nodes (7): ICollection, Author, ResourceAuthor, EntityTypeBuilder, AuthorConfiguration, EntityTypeBuilder, ResourceAuthorConfiguration
 
-### Community 55 - "Community 55"
+### Community 48 - "Community 48"
 Cohesion: 0.50
 Nodes (3): Fact, Task, ApiFoundationIntegrationTests
 
-### Community 56 - "Community 56"
+### Community 49 - "Community 49"
 Cohesion: 0.25
 Nodes (7): 1. Roles (`public.Roles`), 2. Resource Types (`public.ResourceTypes`), 3. Subject Categories (`public.SubjectCategories`), 4. Member Categories (`public.MemberCategories`), 5. Library Settings (`public.LibrarySettings`), 6. Initial Manager Account (Controlled Bootstrap — No Hardcoded Password), Database Seed Data Specification
 
-### Community 57 - "Community 57"
+### Community 50 - "Community 50"
 Cohesion: 0.39
 Nodes (4): Fact, InlineData, Theory, CopyValidatorsUnitTests
 
-### Community 58 - "Community 58"
+### Community 51 - "Community 51"
 Cohesion: 0.29
 Nodes (6): Authorization Policies, CORS Protection, JWT Bearer Authentication (Preparation Only), Logging Hygiene, Password Hashing, Security Foundation
 
-### Community 59 - "Community 59"
+### Community 52 - "Community 52"
 Cohesion: 0.29
 Nodes (6): 1. Technology Stack, 2. SQL Server → PostgreSQL Type & Syntax Mapping, 3. Project Layout, 4. Technical Corrections Addendum Preserved, 5. Concurrency & Integrity Patterns, Database Implementation Overview (PostgreSQL)
 
-### Community 60 - "Community 60"
+### Community 53 - "Community 53"
+Cohesion: 0.38
+Nodes (7): Infra: IClock (Africa/Addis_Ababa, EAT), Job: ReservationExpiryJob (Hourly), Job: OverdueJob (Daily), Layer: Data Access (EF Core 8 + Npgsql + LibraryDbContext), BR-18/19/35: Collection Window (24h) & Hourly Expiry Job, Integration: MailKit SMTP (Port 587 TLS), US-16: Hold Allocation, Expiry & Collection
+
+### Community 54 - "Community 54"
 Cohesion: 0.29
 Nodes (5): HttpContext, string, Task, CorrelationIdMiddleware, RequestDelegate
 
-### Community 61 - "Community 61"
+### Community 55 - "Community 55"
 Cohesion: 0.33
 Nodes (6): DateOnly, DateTime, ICollection, LoanItem, EntityTypeBuilder, LoanItemConfiguration
 
-### Community 62 - "Community 62"
+### Community 56 - "Community 56"
 Cohesion: 0.33
 Nodes (5): ActionExecutingContext, ActionExecutionDelegate, IAsyncActionFilter, Task, FluentValidationFilter
 
-### Community 63 - "Community 63"
-Cohesion: 0.33
-Nodes (5): API Endpoints (`/api/v1/members`), Database Entities & Relationships, Key Invariants & Concurrency, Member Management and Status Administration, Verification
+### Community 57 - "Community 57"
+Cohesion: 0.40
+Nodes (3): GeneratedRegex, ResourceValidationRules, Regex
 
-### Community 64 - "Community 64"
+### Community 58 - "Community 58"
 Cohesion: 0.33
 Nodes (4): IOperationFilter, AuthorizeOperationFilter, OpenApiOperation, OperationFilterContext
 
-### Community 65 - "Community 65"
+### Community 59 - "Community 59"
 Cohesion: 0.40
 Nodes (4): CancellationToken, Task, EmailMessage, IEmailSender
 
-### Community 66 - "Community 66"
+### Community 60 - "Community 60"
 Cohesion: 0.40
 Nodes (5): DateOnly, DateTime, RenewalRequest, EntityTypeBuilder, RenewalRequestConfiguration
 
-### Community 68 - "Community 68"
+### Community 62 - "Community 62"
 Cohesion: 0.40
 Nodes (4): API Conventions, Response & Privacy Conventions, Routing, Swagger / OpenAPI
 
-### Community 69 - "Community 69"
+### Community 63 - "Community 63"
 Cohesion: 0.40
 Nodes (4): Architecture Overview — University Library Management System, Four Backend Projects, System Architecture Diagram, Technology Stack (Locked)
 
-### Community 70 - "Community 70"
+### Community 64 - "Community 64"
 Cohesion: 0.40
 Nodes (4): Allowed Project References, Automated Enforcement, Dependency Rules, Forbidden Dependencies
 
-### Community 71 - "Community 71"
+### Community 65 - "Community 65"
 Cohesion: 0.50
 Nodes (4): DateTime, LibrarySettings, EntityTypeBuilder, LibrarySettingsConfiguration
 
-### Community 72 - "Community 72"
+### Community 66 - "Community 66"
 Cohesion: 0.50
 Nodes (4): ICollection, MemberCategory, EntityTypeBuilder, MemberCategoryConfiguration
 
-### Community 73 - "Community 73"
+### Community 67 - "Community 67"
 Cohesion: 0.50
 Nodes (4): DateTime, MemberStatusHistory, EntityTypeBuilder, MemberStatusHistoryConfiguration
 
-### Community 74 - "Community 74"
+### Community 68 - "Community 68"
 Cohesion: 0.50
 Nodes (4): ICollection, ResourceType, EntityTypeBuilder, ResourceTypeConfiguration
 
-### Community 75 - "Community 75"
+### Community 69 - "Community 69"
 Cohesion: 0.50
 Nodes (3): Backend Foundation Overview, Deliberately Deferred to Business-Module Phases, Foundation Capabilities Delivered
 
-### Community 76 - "Community 76"
+### Community 70 - "Community 70"
 Cohesion: 0.50
 Nodes (3): Dependency Injection Strategy, Health Checks Registration, Service Lifetimes
 
-### Community 77 - "Community 77"
+### Community 71 - "Community 71"
 Cohesion: 0.50
 Nodes (3): Centralized Error Handling, Exception → HTTP Status Mapping, Safety Rules
 
-### Community 78 - "Community 78"
+### Community 72 - "Community 72"
 Cohesion: 0.50
 Nodes (3): 1. Unique Constraints & Unique Indexes, 2. CHECK Constraints, Database Constraints and Indexes
 
-### Community 79 - "Community 79"
+### Community 73 - "Community 73"
 Cohesion: 0.50
 Nodes (3): Database Relationships & ER Diagram, Entity-Relationship Diagram (All 18 Tables), Foreign Key Catalog (28 Total)
 
-### Community 80 - "Community 80"
+### Community 75 - "Community 75"
 Cohesion: 0.50
 Nodes (3): IConfiguration, IServiceCollection, DependencyInjection
 
 ## Knowledge Gaps
-- **140 isolated node(s):** `net8.0`, `Microsoft.AspNetCore.Authentication.JwtBearer (8.0.11)`, `Microsoft.EntityFrameworkCore.Design (8.0.11)`, `Serilog.AspNetCore (8.0.3)`, `Swashbuckle.AspNetCore (6.9.0)` (+135 more)
+- **136 isolated node(s):** `net8.0`, `Microsoft.AspNetCore.Authentication.JwtBearer (8.0.11)`, `Microsoft.EntityFrameworkCore.Design (8.0.11)`, `Serilog.AspNetCore (8.0.3)`, `Swashbuckle.AspNetCore (6.9.0)` (+131 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Library.Domain.Constants` connect `Community 6` to `Community 2`, `Community 10`, `Community 13`, `Community 16`, `Community 22`, `Community 25`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
-- **Why does `Library.Application.Interfaces` connect `Community 13` to `Community 32`, `Community 65`, `Community 34`, `Community 42`, `Community 14`, `Community 16`, `Community 22`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
-- **Why does `LibraryDbContext` connect `Community 52` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 9`, `Community 12`, `Community 13`, `Community 19`, `Community 31`, `Community 32`, `Community 39`, `Community 40`, `Community 41`, `Community 46`, `Community 47`, `Community 54`, `Community 61`, `Community 66`, `Community 71`, `Community 72`, `Community 73`, `Community 74`?**
+- **Why does `Library.Application.Interfaces` connect `Community 16` to `Community 3`, `Community 43`, `Community 17`, `Community 18`, `Community 23`, `Community 59`?**
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+- **Why does `Library.Domain.Constants` connect `Community 10` to `Community 2`, `Community 43`, `Community 16`, `Community 18`, `Community 22`, `Community 23`?**
+  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `LibraryDbContext` connect `Community 45` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 12`, `Community 14`, `Community 19`, `Community 34`, `Community 35`, `Community 36`, `Community 39`, `Community 40`, `Community 47`, `Community 55`, `Community 60`, `Community 65`, `Community 66`, `Community 67`, `Community 68`?**
   _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **What connects `net8.0`, `Microsoft.AspNetCore.Authentication.JwtBearer (8.0.11)`, `Microsoft.EntityFrameworkCore.Design (8.0.11)` to the rest of the system?**
-  _140 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _136 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.09974424552429667 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09194053208137715 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.11805961426066627 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.11193339500462535 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07581453634085213 - nodes in this community are weakly interconnected._

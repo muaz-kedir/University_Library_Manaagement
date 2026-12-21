@@ -7,8 +7,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_api_controllers_apicontrollerbase",
-      "community": 76,
-      "community_name": ".Login",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "apicontrollerbase.cs"
     },
     {
@@ -31,8 +31,8 @@
       },
       "_origin": "ast",
       "id": "library_api_controllers_apicontrollerbase_library_api_controllers_apicontrollerbase",
-      "community": 76,
-      "community_name": ".Login",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "apicontrollerbase"
     },
     {
@@ -65,8 +65,8 @@
       },
       "_origin": "ast",
       "id": "library_api_controllers_authcontroller_library_api_controllers_authcontroller",
-      "community": 76,
-      "community_name": ".Login",
+      "community": 1,
+      "community_name": "Table: Reservations",
       "norm_label": "authcontroller"
     },
     {
@@ -673,8 +673,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "healthcontroller.cs"
     },
     {
@@ -690,8 +690,8 @@
       },
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller_library_api_controllers_healthcontroller",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "healthcontroller"
     },
     {
@@ -707,8 +707,8 @@
       },
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller_library_api_controllers_healthcontroller_get",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": ".get()"
     },
     {
@@ -718,8 +718,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller_cs_iactionresult",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "iactionresult"
     },
     {
@@ -729,8 +729,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller_cs_httpget",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "httpget"
     },
     {
@@ -740,8 +740,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_api_controllers_healthcontroller_cs_producesresponsetype",
-      "community": 71,
-      "community_name": "CorsOptions.cs",
+      "community": 19,
+      "community_name": ".SeedAsync",
       "norm_label": "producesresponsetype"
     },
     {
@@ -1791,8 +1791,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_api_controllers_settingscontroller",
-      "community": 7,
-      "community_name": "Library.Domain.Constants",
+      "community": 23,
+      "community_name": "Resource",
       "norm_label": "settingscontroller.cs"
     },
     {
@@ -2778,8 +2778,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_api_filters_fluentvalidationfilter",
-      "community": 49,
-      "community_name": "Centralized Error Handling",
+      "community": 74,
+      "community_name": "MemberCategory",
       "norm_label": "fluentvalidationfilter.cs"
     },
     {
@@ -3419,8 +3419,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_common_pagedresult",
-      "community": 15,
-      "community_name": "DomainConstants",
+      "community": 0,
+      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
       "norm_label": "pagedresult.cs"
     },
     {
@@ -3443,8 +3443,8 @@
       },
       "_origin": "ast",
       "id": "library_application_common_pagedresult_library_application_common_pagedresult",
-      "community": 15,
-      "community_name": "DomainConstants",
+      "community": 0,
+      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
       "norm_label": "pagedresult"
     },
     {
@@ -3454,8 +3454,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_application_common_pagedresult_cs_ireadonlylist",
-      "community": 15,
-      "community_name": "DomainConstants",
+      "community": 0,
+      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
       "norm_label": "ireadonlylist"
     },
     {
@@ -4650,8 +4650,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_dependencyinjection",
-      "community": 75,
-      "community_name": "Library.Application/DependencyInjection.cs",
+      "community": 74,
+      "community_name": "MemberCategory",
       "norm_label": "library.application/dependencyinjection.cs"
     },
     {
@@ -4674,8 +4674,8 @@
       },
       "_origin": "ast",
       "id": "library_application_dependencyinjection_library_application_dependencyinjection",
-      "community": 75,
-      "community_name": "Library.Application/DependencyInjection.cs",
+      "community": 74,
+      "community_name": "MemberCategory",
       "norm_label": "dependencyinjection"
     },
     {
@@ -4691,8 +4691,8 @@
       },
       "_origin": "ast",
       "id": "library_application_dependencyinjection_library_application_dependencyinjection_addapplication",
-      "community": 75,
-      "community_name": "Library.Application/DependencyInjection.cs",
+      "community": 74,
+      "community_name": "MemberCategory",
       "norm_label": ".addapplication()"
     },
     {
@@ -4702,8 +4702,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_application_dependencyinjection_cs_iservicecollection",
-      "community": 75,
-      "community_name": "Library.Application/DependencyInjection.cs",
+      "community": 74,
+      "community_name": "MemberCategory",
       "norm_label": "iservicecollection"
     },
     {
@@ -4905,8 +4905,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_iauthenticationservice",
-      "community": 7,
-      "community_name": "Library.Domain.Constants",
+      "community": 23,
+      "community_name": "Resource",
       "norm_label": "iauthenticationservice.cs"
     },
     {
@@ -5192,8 +5192,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_icopyservice",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 23,
+      "community_name": "Resource",
       "norm_label": "icopyservice.cs"
     },
     {
@@ -5411,8 +5411,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_ijwttokenservice",
-      "community": 32,
-      "community_name": "Security Foundation",
+      "community": 82,
+      "community_name": "JwtTokenService",
       "norm_label": "ijwttokenservice.cs"
     },
     {
@@ -5445,8 +5445,8 @@
       },
       "_origin": "ast",
       "id": "library_application_interfaces_ijwttokenservice_library_application_interfaces_ijwttokenservice_generatetoken",
-      "community": 64,
-      "community_name": "Member",
+      "community": 82,
+      "community_name": "JwtTokenService",
       "norm_label": ".generatetoken()"
     },
     {
@@ -5669,8 +5669,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_imemberservice",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 23,
+      "community_name": "Resource",
       "norm_label": "imemberservice.cs"
     },
     {
@@ -5945,8 +5945,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_ipubliccatalogservice",
-      "community": 23,
-      "community_name": "Resource",
+      "community": 73,
+      "community_name": "Configuration and Lookup Data Management",
       "norm_label": "ipubliccatalogservice.cs"
     },
     {
@@ -6029,8 +6029,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_iresourceservice",
-      "community": 23,
-      "community_name": "Resource",
+      "community": 32,
+      "community_name": "Security Foundation",
       "norm_label": "iresourceservice.cs"
     },
     {
@@ -6423,8 +6423,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_interfaces_istaffmanagementservice",
-      "community": 7,
-      "community_name": "Library.Domain.Constants",
+      "community": 23,
+      "community_name": "Resource",
       "norm_label": "istaffmanagementservice.cs"
     },
     {
@@ -7101,8 +7101,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_configurationvalidators_library_application_validators_updatelibrarysettingsrequestvalidator",
-      "community": 85,
-      "community_name": "ResourceValidationRules",
+      "community": 47,
+      "community_name": "Backend Foundation Overview",
       "norm_label": "updatelibrarysettingsrequestvalidator"
     },
     {
@@ -7118,8 +7118,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_configurationvalidators_library_application_validators_createresourcetyperequestvalidator",
-      "community": 85,
-      "community_name": "ResourceValidationRules",
+      "community": 38,
+      "community_name": "RenewalRequest",
       "norm_label": "createresourcetyperequestvalidator"
     },
     {
@@ -7135,8 +7135,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_configurationvalidators_library_application_validators_updateresourcetyperequestvalidator",
-      "community": 85,
-      "community_name": "ResourceValidationRules",
+      "community": 38,
+      "community_name": "RenewalRequest",
       "norm_label": "updateresourcetyperequestvalidator"
     },
     {
@@ -7152,8 +7152,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_configurationvalidators_library_application_validators_createsubjectcategoryrequestvalidator",
-      "community": 85,
-      "community_name": "ResourceValidationRules",
+      "community": 43,
+      "community_name": "LibrarySettings",
       "norm_label": "createsubjectcategoryrequestvalidator"
     },
     {
@@ -7169,8 +7169,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_configurationvalidators_library_application_validators_updatesubjectcategoryrequestvalidator",
-      "community": 85,
-      "community_name": "ResourceValidationRules",
+      "community": 43,
+      "community_name": "LibrarySettings",
       "norm_label": "updatesubjectcategoryrequestvalidator"
     },
     {
@@ -7298,8 +7298,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_validators_loginrequestvalidator",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 1,
+      "community_name": "Table: Reservations",
       "norm_label": "loginrequestvalidator.cs"
     },
     {
@@ -7326,8 +7326,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_validators_membervalidators",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "membervalidators.cs"
     },
     {
@@ -7416,8 +7416,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "staffvalidators.cs"
     },
     {
@@ -7433,8 +7433,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators_library_application_validators_createstaffrequestvalidator",
-      "community": 0,
-      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "createstaffrequestvalidator"
     },
     {
@@ -7444,8 +7444,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators_cs_string",
-      "community": 0,
-      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "string"
     },
     {
@@ -7461,8 +7461,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators_library_application_validators_updatestaffrequestvalidator",
-      "community": 0,
-      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "updatestaffrequestvalidator"
     },
     {
@@ -7478,8 +7478,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators_library_application_validators_changestaffrolerequestvalidator",
-      "community": 0,
-      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "changestaffrolerequestvalidator"
     },
     {
@@ -7495,8 +7495,8 @@
       },
       "_origin": "ast",
       "id": "library_application_validators_staffvalidators_library_application_validators_stafflistqueryvalidator",
-      "community": 0,
-      "community_name": "DB: SQL Server (UniversityLibrary, 18 tables, 3NF)",
+      "community": 85,
+      "community_name": "ResourceValidationRules",
       "norm_label": "stafflistqueryvalidator"
     },
     {
@@ -8017,8 +8017,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_librarysettings_library_domain_entities_librarysettings",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 77,
+      "community_name": "ApiControllerBase",
       "norm_label": "librarysettings"
     },
     {
@@ -8028,8 +8028,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_librarysettings_cs_datetime",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 77,
+      "community_name": "ApiControllerBase",
       "norm_label": "datetime"
     },
     {
@@ -8167,8 +8167,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_member_library_domain_entities_member",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": "member"
     },
     {
@@ -8178,8 +8178,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_member_cs_datetime",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": "datetime"
     },
     {
@@ -8189,8 +8189,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_member_cs_icollection",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": "icollection"
     },
     {
@@ -8217,8 +8217,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_membercategory_library_domain_entities_membercategory",
-      "community": 27,
-      "community_name": "ApiFoundationFactory",
+      "community": 78,
+      "community_name": "Project: Library.Api",
       "norm_label": "membercategory"
     },
     {
@@ -8228,8 +8228,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_membercategory_cs_icollection",
-      "community": 27,
-      "community_name": "ApiFoundationFactory",
+      "community": 78,
+      "community_name": "Project: Library.Api",
       "norm_label": "icollection"
     },
     {
@@ -8256,8 +8256,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_memberstatushistory_library_domain_entities_memberstatushistory",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 79,
+      "community_name": "Job: ReservationExpiryJob (Hourly)",
       "norm_label": "memberstatushistory"
     },
     {
@@ -8267,8 +8267,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_memberstatushistory_cs_datetime",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 79,
+      "community_name": "Job: ReservationExpiryJob (Hourly)",
       "norm_label": "datetime"
     },
     {
@@ -8295,8 +8295,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_renewalrequest_library_domain_entities_renewalrequest",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": "renewalrequest"
     },
     {
@@ -8306,8 +8306,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_renewalrequest_cs_datetime",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": "datetime"
     },
     {
@@ -8317,8 +8317,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_renewalrequest_cs_dateonly",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": "dateonly"
     },
     {
@@ -8395,8 +8395,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_resource_library_domain_entities_resource",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "resource"
     },
     {
@@ -8406,8 +8406,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_resource_cs_datetime",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "datetime"
     },
     {
@@ -8417,8 +8417,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_resource_cs_icollection",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "icollection"
     },
     {
@@ -8473,8 +8473,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_resourcetype_library_domain_entities_resourcetype",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 81,
+      "community_name": "ResourceType",
       "norm_label": "resourcetype"
     },
     {
@@ -8484,8 +8484,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_resourcetype_cs_icollection",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 81,
+      "community_name": "ResourceType",
       "norm_label": "icollection"
     },
     {
@@ -8512,8 +8512,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_role_library_domain_entities_role",
-      "community": 78,
-      "community_name": "Project: Library.Api",
+      "community": 40,
+      "community_name": "API Conventions",
       "norm_label": "role"
     },
     {
@@ -8523,8 +8523,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_role_cs_icollection",
-      "community": 78,
-      "community_name": "Project: Library.Api",
+      "community": 40,
+      "community_name": "API Conventions",
       "norm_label": "icollection"
     },
     {
@@ -8601,8 +8601,8 @@
       },
       "_origin": "ast",
       "id": "library_domain_entities_subjectcategory_library_domain_entities_subjectcategory",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "subjectcategory"
     },
     {
@@ -8612,8 +8612,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_domain_entities_subjectcategory_cs_icollection",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "icollection"
     },
     {
@@ -8934,8 +8934,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_librarysettingsconfiguration_library_infrastructure_data_configurations_librarysettingsconfiguration",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 77,
+      "community_name": "ApiControllerBase",
       "norm_label": "librarysettingsconfiguration"
     },
     {
@@ -8951,8 +8951,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_librarysettingsconfiguration_library_infrastructure_data_configurations_librarysettingsconfiguration_configure",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 77,
+      "community_name": "ApiControllerBase",
       "norm_label": ".configure()"
     },
     {
@@ -8962,8 +8962,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_librarysettingsconfiguration_cs_entitytypebuilder",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 77,
+      "community_name": "ApiControllerBase",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9102,8 +9102,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_membercategoryconfiguration_library_infrastructure_data_configurations_membercategoryconfiguration",
-      "community": 27,
-      "community_name": "ApiFoundationFactory",
+      "community": 78,
+      "community_name": "Project: Library.Api",
       "norm_label": "membercategoryconfiguration"
     },
     {
@@ -9119,8 +9119,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_membercategoryconfiguration_library_infrastructure_data_configurations_membercategoryconfiguration_configure",
-      "community": 27,
-      "community_name": "ApiFoundationFactory",
+      "community": 78,
+      "community_name": "Project: Library.Api",
       "norm_label": ".configure()"
     },
     {
@@ -9130,8 +9130,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_membercategoryconfiguration_cs_entitytypebuilder",
-      "community": 27,
-      "community_name": "ApiFoundationFactory",
+      "community": 78,
+      "community_name": "Project: Library.Api",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9158,8 +9158,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberconfiguration_library_infrastructure_data_configurations_memberconfiguration",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": "memberconfiguration"
     },
     {
@@ -9175,8 +9175,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberconfiguration_library_infrastructure_data_configurations_memberconfiguration_configure",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": ".configure()"
     },
     {
@@ -9186,8 +9186,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberconfiguration_cs_entitytypebuilder",
-      "community": 35,
-      "community_name": "CorrelationIdMiddleware",
+      "community": 12,
+      "community_name": "Group 2: Resource Catalog (6 Tables)",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9214,8 +9214,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberstatushistoryconfiguration_library_infrastructure_data_configurations_memberstatushistoryconfiguration",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 79,
+      "community_name": "Job: ReservationExpiryJob (Hourly)",
       "norm_label": "memberstatushistoryconfiguration"
     },
     {
@@ -9231,8 +9231,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberstatushistoryconfiguration_library_infrastructure_data_configurations_memberstatushistoryconfiguration_configure",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 79,
+      "community_name": "Job: ReservationExpiryJob (Hourly)",
       "norm_label": ".configure()"
     },
     {
@@ -9242,8 +9242,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_memberstatushistoryconfiguration_cs_entitytypebuilder",
-      "community": 40,
-      "community_name": "API Conventions",
+      "community": 79,
+      "community_name": "Job: ReservationExpiryJob (Hourly)",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9270,8 +9270,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_renewalrequestconfiguration_library_infrastructure_data_configurations_renewalrequestconfiguration",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": "renewalrequestconfiguration"
     },
     {
@@ -9287,8 +9287,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_renewalrequestconfiguration_library_infrastructure_data_configurations_renewalrequestconfiguration_configure",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": ".configure()"
     },
     {
@@ -9298,8 +9298,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_renewalrequestconfiguration_cs_entitytypebuilder",
-      "community": 29,
-      "community_name": "ApiFoundationIntegrationTests",
+      "community": 75,
+      "community_name": "Library.Application/DependencyInjection.cs",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9438,8 +9438,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourceconfiguration_library_infrastructure_data_configurations_resourceconfiguration",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "resourceconfiguration"
     },
     {
@@ -9455,8 +9455,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourceconfiguration_library_infrastructure_data_configurations_resourceconfiguration_configure",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": ".configure()"
     },
     {
@@ -9466,8 +9466,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourceconfiguration_cs_entitytypebuilder",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9494,8 +9494,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourcetypeconfiguration_library_infrastructure_data_configurations_resourcetypeconfiguration",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 81,
+      "community_name": "ResourceType",
       "norm_label": "resourcetypeconfiguration"
     },
     {
@@ -9511,8 +9511,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourcetypeconfiguration_library_infrastructure_data_configurations_resourcetypeconfiguration_configure",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 81,
+      "community_name": "ResourceType",
       "norm_label": ".configure()"
     },
     {
@@ -9522,8 +9522,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_resourcetypeconfiguration_cs_entitytypebuilder",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 81,
+      "community_name": "ResourceType",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9550,8 +9550,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_roleconfiguration_library_infrastructure_data_configurations_roleconfiguration",
-      "community": 78,
-      "community_name": "Project: Library.Api",
+      "community": 40,
+      "community_name": "API Conventions",
       "norm_label": "roleconfiguration"
     },
     {
@@ -9567,8 +9567,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_roleconfiguration_library_infrastructure_data_configurations_roleconfiguration_configure",
-      "community": 78,
-      "community_name": "Project: Library.Api",
+      "community": 40,
+      "community_name": "API Conventions",
       "norm_label": ".configure()"
     },
     {
@@ -9578,8 +9578,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_roleconfiguration_cs_entitytypebuilder",
-      "community": 78,
-      "community_name": "Project: Library.Api",
+      "community": 40,
+      "community_name": "API Conventions",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9662,8 +9662,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_subjectcategoryconfiguration_library_infrastructure_data_configurations_subjectcategoryconfiguration",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "subjectcategoryconfiguration"
     },
     {
@@ -9679,8 +9679,8 @@
       },
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_subjectcategoryconfiguration_library_infrastructure_data_configurations_subjectcategoryconfiguration_configure",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": ".configure()"
     },
     {
@@ -9690,8 +9690,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_infrastructure_data_configurations_subjectcategoryconfiguration_cs_entitytypebuilder",
-      "community": 14,
-      "community_name": ".AddPresentation",
+      "community": 54,
+      "community_name": "Project Structure",
       "norm_label": "entitytypebuilder"
     },
     {
@@ -9759,8 +9759,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_infrastructure_data_librarydbcontext",
-      "community": 32,
-      "community_name": "Security Foundation",
+      "community": 27,
+      "community_name": "ApiFoundationFactory",
       "norm_label": "librarydbcontext.cs"
     },
     {
@@ -10554,8 +10554,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_infrastructure_services_authorservice",
-      "community": 23,
-      "community_name": "Resource",
+      "community": 7,
+      "community_name": "Library.Domain.Constants",
       "norm_label": "authorservice.cs"
     },
     {
@@ -10745,8 +10745,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_infrastructure_services_copyservice",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 7,
+      "community_name": "Library.Domain.Constants",
       "norm_label": "copyservice.cs"
     },
     {
@@ -11334,8 +11334,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_infrastructure_services_memberservice",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 7,
+      "community_name": "Library.Domain.Constants",
       "norm_label": "memberservice.cs"
     },
     {
@@ -11699,8 +11699,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_infrastructure_services_resourceservice",
-      "community": 23,
-      "community_name": "Resource",
+      "community": 7,
+      "community_name": "Library.Domain.Constants",
       "norm_label": "resourceservice.cs"
     },
     {
@@ -12711,8 +12711,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_tests_fixtures_apifoundationfactory",
-      "community": 32,
-      "community_name": "Security Foundation",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "apifoundationfactory.cs"
     },
     {
@@ -13238,8 +13238,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "catalogandresourceintegrationtests"
     },
     {
@@ -13249,8 +13249,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_jsonserializeroptions",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "jsonserializeroptions"
     },
     {
@@ -13260,8 +13260,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_string",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "string"
     },
     {
@@ -13271,8 +13271,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_int",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "int"
     },
     {
@@ -13288,8 +13288,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_initializeasync",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".initializeasync()"
     },
     {
@@ -13299,8 +13299,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_task",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "task"
     },
     {
@@ -13316,8 +13316,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_disposeasync",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".disposeasync()"
     },
     {
@@ -13333,8 +13333,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_loginasync",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".loginasync()"
     },
     {
@@ -13344,8 +13344,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_httpclient",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "httpclient"
     },
     {
@@ -13361,8 +13361,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_createauthclient",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".createauthclient()"
     },
     {
@@ -13378,8 +13378,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_anonymoususerscanbrowsecatalogbutreceive401onstaffroutes",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".anonymoususerscanbrowsecatalogbutreceive401onstaffroutes()"
     },
     {
@@ -13389,8 +13389,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_cs_fact",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": "fact"
     },
     {
@@ -13406,8 +13406,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_authors_crudsearchandnonuniquenamesworkasspecified",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".authors_crudsearchandnonuniquenamesworkasspecified()"
     },
     {
@@ -13423,8 +13423,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_resourcesandauthors_enforcelookupvalidationorderingandatomicrollback",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".resourcesandauthors_enforcelookupvalidationorderingandatomicrollback()"
     },
     {
@@ -13440,8 +13440,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_catalogandresourceintegrationtests_library_tests_integration_catalogandresourceintegrationtests_publiccatalog_hidesprivatefieldsandarchivedresourcesandenforcesarchiverules",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 34,
+      "community_name": "IEntityTypeConfiguration",
       "norm_label": ".publiccatalog_hidesprivatefieldsandarchivedresourcesandenforcesarchiverules()"
     },
     {
@@ -14451,8 +14451,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "membermanagementintegrationtests"
     },
     {
@@ -14462,8 +14462,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_jsonserializeroptions",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "jsonserializeroptions"
     },
     {
@@ -14473,8 +14473,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_string",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "string"
     },
     {
@@ -14484,8 +14484,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_int",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "int"
     },
     {
@@ -14501,8 +14501,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_initializeasync",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".initializeasync()"
     },
     {
@@ -14512,8 +14512,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_task",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "task"
     },
     {
@@ -14529,8 +14529,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_disposeasync",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".disposeasync()"
     },
     {
@@ -14546,8 +14546,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_loginasync",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".loginasync()"
     },
     {
@@ -14557,8 +14557,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_httpclient",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "httpclient"
     },
     {
@@ -14574,8 +14574,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_createauthclient",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".createauthclient()"
     },
     {
@@ -14591,8 +14591,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_anonymoususersreceive401andcatalogremainspublic",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".anonymoususersreceive401andcatalogremainspublic()"
     },
     {
@@ -14602,8 +14602,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_cs_fact",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": "fact"
     },
     {
@@ -14619,8 +14619,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_registration_enforcescompositeidentitycompatibilityimmutabilityandconcurrency",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".registration_enforcescompositeidentitycompatibilityimmutabilityandconcurrency()"
     },
     {
@@ -14636,8 +14636,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_membermanagementintegrationtests_library_tests_integration_membermanagementintegrationtests_statustransitions_enforcerbacunreturnedloansatomichistoryandrollback",
-      "community": 37,
-      "community_name": "Loan",
+      "community": 13,
+      "community_name": "Library.Infrastructure.Data",
       "norm_label": ".statustransitions_enforcerbacunreturnedloansatomichistoryandrollback()"
     },
     {
@@ -14647,8 +14647,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture",
-      "community": 32,
-      "community_name": "Security Foundation",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": "postgresqltestfixture.cs"
     },
     {
@@ -14664,8 +14664,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_library_tests_integration_postgresqltestfixture",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": "postgresqltestfixture"
     },
     {
@@ -14675,8 +14675,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_cs_string",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": "string"
     },
     {
@@ -14692,8 +14692,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_library_tests_integration_postgresqltestfixture_initializeasync",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": ".initializeasync()"
     },
     {
@@ -14703,8 +14703,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_cs_task",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": "task"
     },
     {
@@ -14737,8 +14737,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_library_tests_integration_postgresqltestfixture_disposeasync",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": ".disposeasync()"
     },
     {
@@ -14754,8 +14754,8 @@
       },
       "_origin": "ast",
       "id": "library_tests_integration_postgresqltestfixture_library_tests_integration_postgresqldatabasecollection",
-      "community": 13,
-      "community_name": "Library.Infrastructure.Data",
+      "community": 2,
+      "community_name": "Table: Members",
       "norm_label": "postgresqldatabasecollection"
     },
     {
@@ -14834,8 +14834,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_tests_unit_architecturedependencytests",
-      "community": 73,
-      "community_name": "Configuration and Lookup Data Management",
+      "community": 7,
+      "community_name": "Library.Domain.Constants",
       "norm_label": "architecturedependencytests.cs"
     },
     {
@@ -15145,8 +15145,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "library_tests_unit_catalogvalidatorsunittests",
-      "community": 23,
-      "community_name": "Resource",
+      "community": 73,
+      "community_name": "Configuration and Lookup Data Management",
       "norm_label": "catalogvalidatorsunittests.cs"
     },
     {
@@ -15987,72 +15987,6 @@
       "community": 3,
       "community_name": "Module: Auth & Staff",
       "norm_label": "universitylibrary.sln"
-    },
-    {
-      "label": "member-management-and-status-administration.md",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "member-management-and-status-administration.md"
-    },
-    {
-      "label": "Member Management and Status Administration",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "member management and status administration"
-    },
-    {
-      "label": "Database Entities & Relationships",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L5",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration_database_entities_relationships",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "database entities & relationships"
-    },
-    {
-      "label": "API Endpoints (`/api/v1/members`)",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L11",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration_api_endpoints_api_v1_members",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "api endpoints (`/api/v1/members`)"
-    },
-    {
-      "label": "Key Invariants & Concurrency",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L25",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration_key_invariants_concurrency",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "key invariants & concurrency"
-    },
-    {
-      "label": "Verification",
-      "file_type": "document",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L32",
-      "_origin": "ast",
-      "id": "docs_architecture_member_management_and_status_administration_verification",
-      "community": 77,
-      "community_name": "ApiControllerBase",
-      "norm_label": "verification"
     },
     {
       "id": "seedgraph",
@@ -18097,17 +18031,6 @@
       "community": 0
     },
     {
-      "label": "JsonSerializerOptions",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast",
-      "id": "jsonserializeroptions",
-      "community": 17,
-      "community_name": "http",
-      "norm_label": "jsonserializeroptions"
-    },
-    {
       "id": "feat_member_module",
       "label": "Module Implemented: Member Management & Status Administration (US-09, US-10, BR-01..03, BR-05, BR-07, BR-08)",
       "file_type": "concept",
@@ -18134,6 +18057,17 @@
       "file_type": "concept",
       "source_file": "Library.Tests/",
       "community": 0
+    },
+    {
+      "label": "JsonSerializerOptions",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "jsonserializeroptions",
+      "community": 17,
+      "community_name": "http",
+      "norm_label": "jsonserializeroptions"
     }
   ],
   "edges": [
@@ -57623,61 +57557,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "docs_architecture_member_management_and_status_administration",
-      "target": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "target": "docs_architecture_member_management_and_status_administration_api_endpoints_api_v1_members",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "target": "docs_architecture_member_management_and_status_administration_database_entities_relationships",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L25",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "target": "docs_architecture_member_management_and_status_administration_key_invariants_concurrency",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/architecture/member-management-and-status-administration.md",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "docs_architecture_member_management_and_status_administration_member_management_and_status_administration",
-      "target": "docs_architecture_member_management_and_status_administration_verification",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "docs/architecture/staff-auth-and-accounts.md",
       "confidence_score": 1.0,
       "source": "docs_architecture_staff_auth_and_accounts",
@@ -59372,6 +59251,14 @@
       "target": "us_08"
     },
     {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Api/Controllers/MembersController.cs",
+      "source": "mod_be_members",
+      "target": "feat_member_module",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "owns_or_reads",
       "confidence": "EXTRACTED",
       "source_file": "Architecture-University-Library-Management-System.pdf",
@@ -59892,6 +59779,14 @@
       "target": "corr_mem_id"
     },
     {
+      "relation": "manages",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Infrastructure/Services/MemberService.cs",
+      "source": "tbl_members",
+      "target": "feat_member_module",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "governs",
       "confidence": "EXTRACTED",
       "source_file": "Mini-SRS-University-Library-Management-System-with-Cover.pdf",
@@ -59930,6 +59825,14 @@
       "confidence_score": 1.0,
       "source": "tbl_members",
       "target": "tbl_reservations"
+    },
+    {
+      "relation": "appends",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Infrastructure/Services/MemberService.cs",
+      "source": "tbl_memhist",
+      "target": "feat_member_module",
+      "confidence_score": 1.0
     },
     {
       "relation": "governs",
@@ -60356,6 +60259,14 @@
       "target": "feat_last_mgr_lock"
     },
     {
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Tests/Integration/AuthAndStaffIntegrationTests.cs",
+      "source": "feat_auth_module",
+      "target": "feat_tests_161",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "enforces",
       "confidence": "EXTRACTED",
       "source_file": "Library.Api/Extensions/PresentationServiceCollectionExtensions.cs",
@@ -60370,6 +60281,14 @@
       "confidence_score": 1.0,
       "source": "feat_config_module",
       "target": "feat_idtype_guard"
+    },
+    {
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Tests/Integration/ConfigurationIntegrationTests.cs",
+      "source": "feat_config_module",
+      "target": "feat_tests_161",
+      "confidence_score": 1.0
     },
     {
       "relation": "protects",
@@ -60388,6 +60307,14 @@
       "target": "feat_ra_contiguous_tx"
     },
     {
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Tests/Integration/CatalogAndResourceIntegrationTests.cs",
+      "source": "feat_catalog_module",
+      "target": "feat_tests_161",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "enforces",
       "confidence": "EXTRACTED",
       "source_file": "Library.Infrastructure/Services/CopyService.cs",
@@ -60399,8 +60326,40 @@
       "relation": "enforces",
       "confidence": "EXTRACTED",
       "source_file": "Library.Infrastructure/Services/ResourceService.cs",
+      "confidence_score": 1.0,
       "source": "feat_copy_module",
-      "target": "feat_resource_delete_guard",
+      "target": "feat_resource_delete_guard"
+    },
+    {
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Tests/Integration/CopyManagementIntegrationTests.cs",
+      "source": "feat_copy_module",
+      "target": "feat_tests_161",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "enforces",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Infrastructure/Services/MemberService.cs",
+      "source": "feat_member_module",
+      "target": "feat_member_id_guard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "enforces",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Infrastructure/Services/MemberService.cs",
+      "source": "feat_member_module",
+      "target": "feat_member_status_lock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "source_file": "Library.Tests/Integration/MemberManagementIntegrationTests.cs",
+      "source": "feat_member_module",
+      "target": "feat_tests_161",
       "confidence_score": 1.0
     },
     {
