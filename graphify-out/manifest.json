@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797809253.3226485,
-    "ast_hash": "20eac06677e7b66f13e24f1ca6852194",
+    "mtime": 1797860091.1244657,
+    "ast_hash": "b965dfb7e5c86d4741c36f50ecfbf7ce",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797809398.2676055,
-    "ast_hash": "c81c0ac0fd33f5f1a6508ba3f72cbd43",
+    "mtime": 1797860280.3932018,
+    "ast_hash": "5e65990d233c2259fe48c848da7344fc",
     "semantic_hash": ""
   },
   "README.md": {
@@ -665,8 +665,8 @@
     "semantic_hash": ""
   },
   "Library.Application/Validators/ConfigurationValidators.cs": {
-    "mtime": 1797809235.2456539,
-    "ast_hash": "75592acb8e0f12085d0c0252712685d9",
+    "mtime": 1797859293.6043532,
+    "ast_hash": "315d524a96407e0e20e9879fdcefc208",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/LibrarySettingsService.cs": {
@@ -690,18 +690,98 @@
     "semantic_hash": ""
   },
   "Library.Tests/Integration/ConfigurationIntegrationTests.cs": {
-    "mtime": 1797809298.1166353,
-    "ast_hash": "e61012c52b6d1ba4c6cbd5c2454ff694",
+    "mtime": 1797859293.6423533,
+    "ast_hash": "38783389ca2c6600c9421d10242caf47",
     "semantic_hash": ""
   },
   "Library.Tests/Unit/ConfigurationValidatorsUnitTests.cs": {
-    "mtime": 1797809298.1046352,
-    "ast_hash": "a4acd136b8f12671249c988891ebc90a",
+    "mtime": 1797859293.6243534,
+    "ast_hash": "21acc55cea8672407ca75a85c2a747e0",
     "semantic_hash": ""
   },
   "docs/architecture/configuration-and-lookup-management.md": {
-    "mtime": 1797809398.2456057,
-    "ast_hash": "b28bc7902fa7f0341e5028bcb0815aa9",
+    "mtime": 1797859293.6683533,
+    "ast_hash": "f880bb72cb6ecc68ef97d09bbfddf90f",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/AuthorsController.cs": {
+    "mtime": 1797860106.1234837,
+    "ast_hash": "f32a4860aeb33f1b92d428b4ab01e871",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/CatalogController.cs": {
+    "mtime": 1797860106.0994835,
+    "ast_hash": "ff88b32932d7a541f90218ed6a33792c",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/ResourcesController.cs": {
+    "mtime": 1797860106.1454837,
+    "ast_hash": "3f158f2e26e5af47371ca95442550a46",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Authors/AuthorDtos.cs": {
+    "mtime": 1797860061.0509567,
+    "ast_hash": "670a3c889926ecd4c9fb097cfd9e618e",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Public/PublicCatalogDtos.cs": {
+    "mtime": 1797860061.0014458,
+    "ast_hash": "3559646e776f5011777ffedb2af71901",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Resources/ResourceDtos.cs": {
+    "mtime": 1797860061.0954459,
+    "ast_hash": "6aeebbdc1f089799ed13f93abdda9748",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IAuthorService.cs": {
+    "mtime": 1797860061.177446,
+    "ast_hash": "813993c464aacc9c88aa66daf8d86d3c",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IPublicCatalogService.cs": {
+    "mtime": 1797860061.1394458,
+    "ast_hash": "86b2ce299f116c965b32efd537038bb5",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IResourceService.cs": {
+    "mtime": 1797860061.209446,
+    "ast_hash": "fe610b3e66de2db85b819a0857ea969c",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/CatalogValidators.cs": {
+    "mtime": 1797860061.246446,
+    "ast_hash": "4acdcfc01594e96d8118bc8254ebcbd1",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/AuthorService.cs": {
+    "mtime": 1797860090.9234655,
+    "ast_hash": "6ffd7da992da798d46d4c13a04af1fbc",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/PublicCatalogService.cs": {
+    "mtime": 1797860090.8624654,
+    "ast_hash": "570ce35bfc70c75a544d1093455b5c24",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/ResourceService.cs": {
+    "mtime": 1797860165.589614,
+    "ast_hash": "5a082776b0df96ae766037bccbb61c4d",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/CatalogAndResourceIntegrationTests.cs": {
+    "mtime": 1797860138.6055226,
+    "ast_hash": "dfbff07e37fe830492f327cd49a4acc8",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/CatalogValidatorsUnitTests.cs": {
+    "mtime": 1797860138.5805225,
+    "ast_hash": "42621c6a4caa37bbfa49fff14a9e9906",
+    "semantic_hash": ""
+  },
+  "docs/architecture/resource-author-and-public-catalog.md": {
+    "mtime": 1797860280.3202016,
+    "ast_hash": "e41f103136942428a6b3c8266f8b85c6",
     "semantic_hash": ""
   }
 }

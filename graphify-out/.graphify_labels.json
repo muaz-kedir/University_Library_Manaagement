@@ -74,5 +74,15 @@
   "72": "README.md",
   "73": "Configuration and Lookup Data Management",
   "74": "MemberCategory",
-  "75": "Library.Application/DependencyInjection.cs"
+  "75": "Library.Application/DependencyInjection.cs",
+  "76": ".Login",
+  "77": "ApiControllerBase",
+  "78": "Project: Library.Api",
+  "79": "Job: ReservationExpiryJob (Hourly)",
+  "80": "CatalogValidatorsUnitTests",
+  "81": "Doc: Logical Schema & Corrections Addendum",
+  "82": "JwtTokenService",
+  "83": "Public Catalog, Resources, and Authors Management",
+  "84": "AuthAndStaffUnitTests",
+  "85": "ResourceValidationRules"
 }

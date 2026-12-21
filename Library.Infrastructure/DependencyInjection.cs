@@ -28,6 +28,9 @@ public static class DependencyInjection
         services.AddScoped<IResourceTypeService, ResourceTypeService>();
         services.AddScoped<ISubjectCategoryService, SubjectCategoryService>();
         services.AddScoped<IMemberCategoryService, MemberCategoryService>();
+        services.AddScoped<IPublicCatalogService, PublicCatalogService>();
+        services.AddScoped<IAuthorService, AuthorService>();
+        services.AddScoped<IResourceService, ResourceService>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))
