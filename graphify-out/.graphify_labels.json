@@ -80,12 +80,8 @@
   "78": "Project: Library.Api",
   "79": "Job: ReservationExpiryJob (Hourly)",
   "80": "CatalogValidatorsUnitTests",
-  "81": "Doc: Logical Schema & Corrections Addendum",
   "82": "JwtTokenService",
   "83": "Public Catalog, Resources, and Authors Management",
   "84": "AuthAndStaffUnitTests",
-  "85": "ResourceValidationRules",
-  "86": "Physical Copy Management, Resource Archiving, and Permanent Deletion",
-  "87": "SystemClock",
-  "88": "IActionResult"
+  "85": "ResourceValidationRules"
 }

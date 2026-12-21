@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<IAuthorService, AuthorService>();
         services.AddScoped<IResourceService, ResourceService>();
         services.AddScoped<ICopyService, CopyService>();
+        services.AddScoped<IMemberService, MemberService>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))
