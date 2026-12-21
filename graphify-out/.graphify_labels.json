@@ -68,5 +68,11 @@
   "66": "AuthorizeOperationFilter",
   "67": ".SendAsync",
   "68": "ArchitectureDependencyTests",
-  "69": "JwtTokenService.cs"
+  "69": "JwtTokenService.cs",
+  "70": "AuthorizationPolicies.cs",
+  "71": "CorsOptions.cs",
+  "72": "README.md",
+  "73": "Configuration and Lookup Data Management",
+  "74": "MemberCategory",
+  "75": "Library.Application/DependencyInjection.cs"
 }

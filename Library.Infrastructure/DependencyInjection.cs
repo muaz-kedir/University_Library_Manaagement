@@ -24,6 +24,10 @@ public static class DependencyInjection
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IStaffManagementService, StaffManagementService>();
+        services.AddScoped<ILibrarySettingsService, LibrarySettingsService>();
+        services.AddScoped<IResourceTypeService, ResourceTypeService>();
+        services.AddScoped<ISubjectCategoryService, SubjectCategoryService>();
+        services.AddScoped<IMemberCategoryService, MemberCategoryService>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))

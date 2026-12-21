@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797808451.8158886,
-    "ast_hash": "dbb69f56a83465c19a76207a0cb0ea96",
+    "mtime": 1797809253.3226485,
+    "ast_hash": "20eac06677e7b66f13e24f1ca6852194",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797808702.0098119,
-    "ast_hash": "29435995011316937d9ec72041c0d5f3",
+    "mtime": 1797809398.2676055,
+    "ast_hash": "c81c0ac0fd33f5f1a6508ba3f72cbd43",
     "semantic_hash": ""
   },
   "README.md": {
@@ -602,6 +602,106 @@
   "docs/architecture/staff-auth-and-accounts.md": {
     "mtime": 1797808510.4538686,
     "ast_hash": "7de9b6179aa91b5f65aac5849ce8b963",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/MemberCategoriesController.cs": {
+    "mtime": 1797809268.494644,
+    "ast_hash": "c074f8894b9c286ae698320a86889de0",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/ResourceTypesController.cs": {
+    "mtime": 1797809268.480644,
+    "ast_hash": "5ebf07dbca3d59ce9f3d5c2ae5048337",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/SettingsController.cs": {
+    "mtime": 1797809268.474644,
+    "ast_hash": "b8414197a6867dc47a6ef19ccdcee481",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/SubjectCategoriesController.cs": {
+    "mtime": 1797809268.486644,
+    "ast_hash": "e9ec4193eb3e11a5a5d29d126a4eab8e",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Configuration/LibrarySettingsDtos.cs": {
+    "mtime": 1797809235.1316538,
+    "ast_hash": "e0a0d9ed17b49d000c04c458d4ef2452",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Configuration/MemberCategoryDtos.cs": {
+    "mtime": 1797809235.2106538,
+    "ast_hash": "406f472ecb1cc3037a1e95943b967c11",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Configuration/ResourceTypeDtos.cs": {
+    "mtime": 1797809235.1536539,
+    "ast_hash": "37a1927af308edeb5d524d39992636cd",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Configuration/SubjectCategoryDtos.cs": {
+    "mtime": 1797809235.188654,
+    "ast_hash": "1b87d696e6783186b976c22f9d65212a",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/ILibrarySettingsService.cs": {
+    "mtime": 1797809235.2196538,
+    "ast_hash": "0c8e21487e59e04f965801a29a359edc",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IMemberCategoryService.cs": {
+    "mtime": 1797809235.2396538,
+    "ast_hash": "1c67f015f8d1f7090c0001033a15b122",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IResourceTypeService.cs": {
+    "mtime": 1797809235.225654,
+    "ast_hash": "02472af1070b0b2661e64303eaf71c9a",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/ISubjectCategoryService.cs": {
+    "mtime": 1797809235.234654,
+    "ast_hash": "0ef68c928f780b2af5d424b92f4d98c8",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/ConfigurationValidators.cs": {
+    "mtime": 1797809235.2456539,
+    "ast_hash": "75592acb8e0f12085d0c0252712685d9",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/LibrarySettingsService.cs": {
+    "mtime": 1797809253.2966485,
+    "ast_hash": "ba69e8085fc068bcdef5997dfdd20010",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/MemberCategoryService.cs": {
+    "mtime": 1797809253.3146486,
+    "ast_hash": "aa0e61dedeca96b5f09029b7ad0a87e8",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/ResourceTypeService.cs": {
+    "mtime": 1797809253.3036485,
+    "ast_hash": "f654aa91894a1c5d0d665ce49d83fde6",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/SubjectCategoryService.cs": {
+    "mtime": 1797809253.3096485,
+    "ast_hash": "e90554ba7b3cd489505135cd61b1f536",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/ConfigurationIntegrationTests.cs": {
+    "mtime": 1797809298.1166353,
+    "ast_hash": "e61012c52b6d1ba4c6cbd5c2454ff694",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/ConfigurationValidatorsUnitTests.cs": {
+    "mtime": 1797809298.1046352,
+    "ast_hash": "a4acd136b8f12671249c988891ebc90a",
+    "semantic_hash": ""
+  },
+  "docs/architecture/configuration-and-lookup-management.md": {
+    "mtime": 1797809398.2456057,
+    "ast_hash": "b28bc7902fa7f0341e5028bcb0815aa9",
     "semantic_hash": ""
   }
 }

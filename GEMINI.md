@@ -293,9 +293,9 @@ All PKs are `INT IDENTITY` unless noted (`LibrarySettings.SettingId = 1`). All t
 
 ## 8. Implemented Backend Foundation & Current Status
 
-> **Current git baseline**: `45b969c` (PostgreSQL 18-table DB) → `add98cf` (4-project layered MVC split) → `3bac88c` (Backend Foundation) → `e2cc5e9` (Memory sync) → **Prompt 3 implemented (Staff Authentication & Account Management, ready for commit/push)**.
+> **Current git baseline**: `45b969c` (PostgreSQL 18-table DB) → `add98cf` (4-project layered MVC split) → `3bac88c` (Backend Foundation) → `e2cc5e9` (Memory sync) → `62cf507` (Prompt 3: Staff Auth & Account Management) → **Prompt 4 implemented (Configuration & Lookup Data Management, ready for commit/push)**.
 
-- **Database (Verified Live on PostgreSQL 16, `localhost:5434`)**: 18 tables (`public` schema), 18 PKs, 28 FKs (`2` `CASCADE` + `26` `NO ACTION`), 8 partial unique indexes, 41 CHECK constraints (incl. `CK_ResourceAuthors_AuthorOrder 0..255`), migration `20261220213406_InitialCreate` (zero model drift — **no migration needed for Prompt 3**), idempotent `DatabaseSeeder` (`Roles=2`, `ResourceTypes=4`, `SubjectCategories=8`, `MemberCategories=6`, `LibrarySettings=1`, `StaffUsers=0`).
+- **Database (Verified Live on PostgreSQL 16, `localhost:5434`)**: 18 tables (`public` schema), 18 PKs, 28 FKs (`2` `CASCADE` + `26` `NO ACTION`), 8 partial unique indexes, 41 CHECK constraints (incl. `CK_ResourceAuthors_AuthorOrder 0..255`), migration `20261220213406_InitialCreate` (zero model drift — **no migration needed for Prompts 3 or 4**), idempotent `DatabaseSeeder` (`Roles=2`, `ResourceTypes=4`, `SubjectCategories=8`, `MemberCategories=6`, `LibrarySettings=1`, `StaffUsers=0`).
 - **Dependency Injection**: `AddApplication()`, `AddInfrastructure(configuration)`, `AddPresentation(configuration, environment)` wired in `Library.Api/Program.cs` (with `RouteOptions.LowercaseUrls = true` and Serilog `preserveStaticLogger: true`).
 - **Exception Handling & Correlation**: `CorrelationIdMiddleware` (`X-Correlation-Id` → Serilog `LogContext`) + `GlobalExceptionHandler` (`IExceptionHandler`, explicit `application/problem+json`, maps `400`/`401`/`403`/`404`/`409`/`500` + PostgreSQL `23505`/`23503`/`23514`/`23502` without leaking SQL, passwords, or stack traces).
 - **Validation**: `FluentValidation 11.11.0` auto-registered in `AddApplication()`, executed globally by `FluentValidationFilter`; model-binding errors normalized to `400 ValidationProblemDetails`.
@@ -307,10 +307,15 @@ All PKs are `INT IDENTITY` unless noted (`LibrarySettings.SettingId = 1`). All t
   - `GET /api/v1/auth/me` (`StaffOnly`) — returns safe `StaffResponseDto` from DB.
   - `POST /api/v1/staff`, `GET /api/v1/staff`, `GET /api/v1/staff/{id}`, `PUT /api/v1/staff/{id}`, `PUT /api/v1/staff/{id}/role`, `PUT /api/v1/staff/{id}/activate`, `PUT /api/v1/staff/{id}/deactivate` (all `ManagerOnly`, `403` for Assistants).
   - **Last-active-Manager protection**: PostgreSQL transaction + `SELECT "RoleId" FROM public."Roles" WHERE "RoleName" = 'Manager' FOR UPDATE` row lock serializes concurrent deactivation/demotion requests (`409 Conflict` when count would drop to 0).
+- **Configuration & Lookup Data Management (`US-03`, `US-04`, `BR-04`, `BR-18`, `BR-36`)**:
+  - `GET /api/v1/settings` (`StaffOnly`), `PUT /api/v1/settings` (`ManagerOnly`, sets `UpdatedBy` from JWT `NameIdentifier` & `UpdatedAt = _clock.UtcNow`).
+  - `GET /api/v1/resource-types` (`?activeOnly`), `GET /api/v1/resource-types/{id}` (`StaffOnly`); `POST`, `PUT {id}`, `PUT {id}/activate`, `PUT {id}/deactivate` (`ManagerOnly`; no `DELETE`).
+  - `GET /api/v1/subject-categories` (`?activeOnly`), `GET /api/v1/subject-categories/{id}` (`StaffOnly`); `POST`, `PUT {id}`, `PUT {id}/activate`, `PUT {id}/deactivate` (`ManagerOnly`; no `DELETE`).
+  - `GET /api/v1/member-categories`, `GET /api/v1/member-categories/{id}` (`StaffOnly`); `POST`, `PUT {id}` (`ManagerOnly`; no `IsActive`/deactivate/delete). Rejects contradictory `RenewalAllowed`/`MaxRenewals` in FluentValidation and blocks changing `IdType` when members already belong to the category (`409 Conflict`).
 - **CORS**: Named policy `UlmsFrontend` driven by `Cors:AllowedOrigins` (dev: `http://localhost:5173`, `https://localhost:5173`); denies unknown origins; no `AllowAnyOrigin` + credentials.
 - **Health Checks**: `GET /health` (liveness), `GET /health/live` (process), `GET /health/ready` (`AddDbContextCheck<LibraryDbContext>` against PostgreSQL).
-- **Core Abstractions**: `IClock` (`SystemClock` in `Africa/Addis_Ababa`), `IEmailSender` (contract only), `IPasswordHasher` (`BCryptPasswordHasher`), `IJwtTokenService`, `IAuthenticationService`, `IStaffManagementService`, `PagedResult<T>`, `ApiControllerBase` (`/api/v1/[controller]`).
-- **Tests (`52 / 52 Passed`, `0` warnings, `0` errors)**: 16 PostgreSQL schema/concurrency tests + 6 API foundation tests + 7 Auth/Staff/RBAC/concurrency integration tests + 11 foundation unit tests + 8 auth/staff unit tests + 4 architecture boundary unit tests.
+- **Core Abstractions**: `IClock` (`SystemClock` in `Africa/Addis_Ababa`), `IEmailSender` (contract only), `IPasswordHasher` (`BCryptPasswordHasher`), `IJwtTokenService`, `IAuthenticationService`, `IStaffManagementService`, `ILibrarySettingsService`, `IResourceTypeService`, `ISubjectCategoryService`, `IMemberCategoryService`, `PagedResult<T>`, `ApiControllerBase` (`/api/v1/[controller]`).
+- **Tests (`82 / 82 Passed`, `0` warnings, `0` errors)**: 16 PostgreSQL schema/concurrency tests + 6 API foundation tests + 7 Auth/Staff/RBAC/concurrency integration tests + 6 Configuration & Lookup PostgreSQL integration tests + 11 foundation unit tests + 8 auth/staff unit tests + 24 configuration validator unit tests + 4 architecture boundary unit tests.
 - **Cleanliness**: Zero SQL Server or Prisma dependencies anywhere in the solution; `.env.example` provided; 3 baseline PDFs gitignored locally.
 
 ---
