@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797860091.1244657,
-    "ast_hash": "b965dfb7e5c86d4741c36f50ecfbf7ce",
+    "mtime": 1797860623.5449283,
+    "ast_hash": "544f17d04f11f7828a3da4687d9e44d0",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797860280.3932018,
-    "ast_hash": "5e65990d233c2259fe48c848da7344fc",
+    "mtime": 1797860765.4202905,
+    "ast_hash": "b0171f0ab9615d180978340bd4137331",
     "semantic_hash": ""
   },
   "README.md": {
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "Library.Api/Controllers/ResourcesController.cs": {
-    "mtime": 1797860106.1454837,
-    "ast_hash": "3f158f2e26e5af47371ca95442550a46",
+    "mtime": 1797860632.9809473,
+    "ast_hash": "083e6c3ce75a3bb6e1e6651f270d2646",
     "semantic_hash": ""
   },
   "Library.Application/DTOs/Authors/AuthorDtos.cs": {
@@ -745,8 +745,8 @@
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/IResourceService.cs": {
-    "mtime": 1797860061.209446,
-    "ast_hash": "fe610b3e66de2db85b819a0857ea969c",
+    "mtime": 1797860605.939893,
+    "ast_hash": "f7f68fd0c1fb2ac1769e258d5bcc9a05",
     "semantic_hash": ""
   },
   "Library.Application/Validators/CatalogValidators.cs": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/ResourceService.cs": {
-    "mtime": 1797860165.589614,
-    "ast_hash": "5a082776b0df96ae766037bccbb61c4d",
+    "mtime": 1797860623.4979281,
+    "ast_hash": "715531ceb4ccd37afbc69bae12e16356",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/CatalogAndResourceIntegrationTests.cs": {
@@ -782,6 +782,46 @@
   "docs/architecture/resource-author-and-public-catalog.md": {
     "mtime": 1797860280.3202016,
     "ast_hash": "e41f103136942428a6b3c8266f8b85c6",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/CopiesController.cs": {
+    "mtime": 1797860632.9479473,
+    "ast_hash": "c5855c14812378e30d0361abd66e1646",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Copies/CopyDtos.cs": {
+    "mtime": 1797860605.8168926,
+    "ast_hash": "27f21b8f896ac3db1f2193e69a32501e",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/ICopyService.cs": {
+    "mtime": 1797860605.8528929,
+    "ast_hash": "18a894d31f8162efe54b3e786c453085",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/CopyValidators.cs": {
+    "mtime": 1797860605.900893,
+    "ast_hash": "3aaece6a70cd6d6430134e3f38f3be8f",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/CopyService.cs": {
+    "mtime": 1797860623.445928,
+    "ast_hash": "710012f3d61d270496c3527df30107df",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/CopyManagementIntegrationTests.cs": {
+    "mtime": 1797860659.11,
+    "ast_hash": "b09ee883278b61b9257e8c239e1b7dc9",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/CopyValidatorsUnitTests.cs": {
+    "mtime": 1797860658.9959996,
+    "ast_hash": "b8b6352cd38dcb2fa8416abf88ed5e63",
+    "semantic_hash": ""
+  },
+  "docs/architecture/physical-copy-management-and-archiving.md": {
+    "mtime": 1797860765.3642905,
+    "ast_hash": "8e9febdb394ea3c89ea7868b7c8afa79",
     "semantic_hash": ""
   }
 }

@@ -287,6 +287,60 @@ public sealed class ResourceService : IResourceService
         return await GetByIdAsync(resourceId, cancellationToken);
     }
 
+    public async Task DeleteAsync(
+        int resourceId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var tx = await _db.Database.BeginTransactionAsync(cancellationToken);
+
+        // Serialize deletion checks against concurrent archive/copy/history operations on this resource.
+        await _db.Database.ExecuteSqlRawAsync(
+            """SELECT "ResourceId" FROM public."Resources" WHERE "ResourceId" = {0} FOR UPDATE""",
+            [resourceId],
+            cancellationToken);
+
+        var resource = await _db.Resources
+            .FirstOrDefaultAsync(r => r.ResourceId == resourceId, cancellationToken)
+            ?? throw new NotFoundException($"Resource {resourceId} was not found.");
+
+        // BR-33: permanent deletion is allowed only for archived resources with no history.
+        if (resource.Status != DomainConstants.ResourceStatuses.Archived)
+        {
+            throw new ConflictException("Only archived resources can be permanently deleted.");
+        }
+
+        var hasLoans = await _db.LoanItems
+            .AnyAsync(li => li.Copy.ResourceId == resourceId, cancellationToken);
+        var hasReservations = await _db.Reservations
+            .AnyAsync(res => res.ResourceId == resourceId, cancellationToken);
+        var hasResolutions = await _db.CopyResolutions
+            .AnyAsync(
+                cr => cr.Copy.ResourceId == resourceId ||
+                      (cr.ReplacementCopy != null && cr.ReplacementCopy.ResourceId == resourceId),
+                cancellationToken);
+
+        if (hasLoans || hasReservations || hasResolutions)
+        {
+            throw new ConflictException(
+                "Cannot permanently delete resource because loan, reservation, or copy resolution history exists.");
+        }
+
+        _db.Resources.Remove(resource);
+
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException pg && pg.SqlState == PostgresErrorCodes.ForeignKeyViolation)
+        {
+            throw new ConflictException(
+                "Cannot permanently delete resource because related historical records exist.");
+        }
+
+        _logger.LogInformation("Permanently deleted archived resource {ResourceId} with no history.", resourceId);
+    }
+
     public async Task<IReadOnlyList<ResourceAuthorItemDto>> GetAuthorsAsync(
         int resourceId,
         CancellationToken cancellationToken = default)
