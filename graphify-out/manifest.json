@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797860623.5449283,
-    "ast_hash": "544f17d04f11f7828a3da4687d9e44d0",
+    "mtime": 1797861812.9194922,
+    "ast_hash": "8a1c6ec556ea602bc5b61bccf62dbb7f",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797860765.4202905,
-    "ast_hash": "b0171f0ab9615d180978340bd4137331",
+    "mtime": 1797861968.4459128,
+    "ast_hash": "da26ecbcd7613188ea4491ac24e14872",
     "semantic_hash": ""
   },
   "README.md": {
@@ -822,6 +822,46 @@
   "docs/architecture/physical-copy-management-and-archiving.md": {
     "mtime": 1797860765.3642905,
     "ast_hash": "8e9febdb394ea3c89ea7868b7c8afa79",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/MembersController.cs": {
+    "mtime": 1797861823.579496,
+    "ast_hash": "983ed521edd3634ec7984c57f88db311",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Members/MemberDtos.cs": {
+    "mtime": 1797861796.3334866,
+    "ast_hash": "45168ece4d65618b1d5347f4b412c46a",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IMemberService.cs": {
+    "mtime": 1797861796.3714867,
+    "ast_hash": "e50296d6adcbf13a0fed2ba8d6f329b9",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/MemberValidators.cs": {
+    "mtime": 1797861796.4044867,
+    "ast_hash": "95bef7bf5d92bd64074bf49b0ed481fd",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/MemberService.cs": {
+    "mtime": 1797861812.8684924,
+    "ast_hash": "36412e691536244e0136238097a2f235",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/MemberManagementIntegrationTests.cs": {
+    "mtime": 1797861851.5434825,
+    "ast_hash": "249cf04df7cdcd0eec32de01cf2c5cc1",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/MemberValidatorsUnitTests.cs": {
+    "mtime": 1797861851.5034826,
+    "ast_hash": "b170284ba3e9589210dad7afe82a5a19",
+    "semantic_hash": ""
+  },
+  "docs/architecture/member-management-and-status-administration.md": {
+    "mtime": 1797861968.3384,
+    "ast_hash": "9a416c5888db6fdf4f69f63eabc2a920",
     "semantic_hash": ""
   }
 }
