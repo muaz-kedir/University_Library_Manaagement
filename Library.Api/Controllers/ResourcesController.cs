@@ -8,10 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace Library.Api.Controllers;
 
 /// <summary>
-/// Staff bibliographic resource, ordered ResourceAuthors, and archive endpoints
-/// (US-06, US-08, BR-28, Addendum 2.2). Accessible to authenticated Assistants and Managers
-/// per authoritative SRS. Permanent DELETE (Manager-only, BR-27/BR-33) and physical copy
-/// management are intentionally deferred to later prompts.
+/// Staff bibliographic resource, ordered ResourceAuthors, archive, and Manager-only permanent delete endpoints
+/// (US-06, US-08, BR-27, BR-28, BR-33, Addendum 2.2).
 /// </summary>
 [Route("api/v1/resources")]
 [Authorize(Policy = AuthorizationPolicies.StaffOnly)]
@@ -101,6 +99,25 @@ public sealed class ResourcesController : ApiControllerBase
     {
         var archived = await _resourceService.ArchiveAsync(id, cancellationToken);
         return Ok(archived);
+    }
+
+    /// <summary>
+    /// Permanently deletes an archived resource that has zero loan, reservation, or copy resolution history
+    /// (Manager only: BR-27, BR-33). Assistants receive HTTP 403.
+    /// </summary>
+    [HttpDelete("{id:int}")]
+    [Authorize(Policy = AuthorizationPolicies.ManagerOnly)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Delete(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        await _resourceService.DeleteAsync(id, cancellationToken);
+        return NoContent();
     }
 
     /// <summary>

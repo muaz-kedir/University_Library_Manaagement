@@ -30,6 +30,10 @@ public interface IResourceService
         int resourceId,
         CancellationToken cancellationToken = default);
 
+    Task DeleteAsync(
+        int resourceId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<ResourceAuthorItemDto>> GetAuthorsAsync(
         int resourceId,
         CancellationToken cancellationToken = default);
