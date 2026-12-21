@@ -85,5 +85,7 @@
   "83": "Public Catalog, Resources, and Authors Management",
   "84": "AuthAndStaffUnitTests",
   "85": "ResourceValidationRules",
-  "86": "IActionResult"
+  "86": "IActionResult",
+  "87": "IActionResult",
+  "88": "List"
 }
