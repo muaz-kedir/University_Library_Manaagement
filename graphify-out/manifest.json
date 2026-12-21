@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797864264.2378151,
-    "ast_hash": "8a1c6ec556ea602bc5b61bccf62dbb7f",
+    "mtime": 1797880437.7083561,
+    "ast_hash": "9ca5bd3ac9fa77570ca93c0bdb748fde",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
@@ -380,7 +380,7 @@
     "semantic_hash": ""
   },
   "Library.Tests/Fixtures/ApiFoundationFactory.cs": {
-    "mtime": 1797866297.093947,
+    "mtime": 1797880400.1653051,
     "ast_hash": "8ce219dd53430f6c0015165dc4d7bec1",
     "semantic_hash": ""
   },
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797880317.8872092,
-    "ast_hash": "f4bd5fea4b49dc67e3c65e97dbb191eb",
+    "mtime": 1797880587.63556,
+    "ast_hash": "97ce4e827f90877bf5c31ce6a1dee7a0",
     "semantic_hash": ""
   },
   "README.md": {
@@ -862,6 +862,46 @@
   "docs/architecture/member-management-and-status-administration.md": {
     "mtime": 1797864264.2399058,
     "ast_hash": "9a416c5888db6fdf4f69f63eabc2a920",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/LoansController.cs": {
+    "mtime": 1797880437.7623563,
+    "ast_hash": "ecaf1129ec638cc1c1c202470695b54b",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Loans/LoanDtos.cs": {
+    "mtime": 1797880416.6913276,
+    "ast_hash": "a25cc4c5ce7818acc148841eb39c3b10",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/ILoanService.cs": {
+    "mtime": 1797880416.7943277,
+    "ast_hash": "990eea96ea427298172efb58e0b1af29",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/LoanValidators.cs": {
+    "mtime": 1797880416.874328,
+    "ast_hash": "c8ed763a88676907fde6e3891651d893",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/LoanService.cs": {
+    "mtime": 1797880437.6133559,
+    "ast_hash": "fcfbebebbf279a8e8ce96e3484b1cb2c",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/BorrowingCheckoutIntegrationTests.cs": {
+    "mtime": 1797880463.9283917,
+    "ast_hash": "12cc08f6c9941ca24b7eefc97bfeb7e4",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/LoanValidatorsUnitTests.cs": {
+    "mtime": 1797880463.8063917,
+    "ast_hash": "c85df22db70bfca6a5c3c6291b6185c7",
+    "semantic_hash": ""
+  },
+  "docs/architecture/borrowing-and-checkout.md": {
+    "mtime": 1797880587.5005598,
+    "ast_hash": "81c55976e859e235a26e85e5f11549ed",
     "semantic_hash": ""
   }
 }
