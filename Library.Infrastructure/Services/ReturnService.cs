@@ -7,12 +7,17 @@ using Library.Domain.Constants;
 using Library.Domain.Entities;
 using Library.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Library.Infrastructure.Services;
 
 /// <summary>Staff-assisted item closure and return-triggered allocation (US-13, BR-17/18/20-25).</summary>
-public sealed class ReturnService(LibraryDbContext db, IClock clock,
-    IValidator<ReturnRequestDto> requestValidator, IValidator<OpenReturnQueryDto> queryValidator) : IReturnService
+public sealed class ReturnService(
+    LibraryDbContext db,
+    IClock clock,
+    IValidator<ReturnRequestDto> requestValidator,
+    IValidator<OpenReturnQueryDto> queryValidator,
+    ILogger<ReturnService> logger) : IReturnService
 {
     public async Task<PagedResult<OpenReturnItemDto>> ListOpenAsync(OpenReturnQueryDto query,
         CancellationToken cancellationToken = default)
@@ -23,21 +28,25 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
         if (query.MemberId.HasValue) items = items.Where(x => x.Loan.MemberId == query.MemberId);
         if (query.CopyId.HasValue) items = items.Where(x => x.CopyId == query.CopyId);
         if (query.LoanItemId.HasValue) items = items.Where(x => x.LoanItemId == query.LoanItemId);
-        if (query.IdType is not null) items = items.Where(x => x.Loan.Member.IdType == query.IdType);
+        if (!string.IsNullOrWhiteSpace(query.IdType))
+        {
+            var idType = query.IdType.Trim();
+            items = items.Where(x => x.Loan.Member.IdType == idType);
+        }
         if (!string.IsNullOrWhiteSpace(query.IdNumber))
         {
-            var search = query.IdNumber.Trim().ToLowerInvariant();
-            items = items.Where(x => x.Loan.Member.IdNumber.ToLower().Contains(search));
+            var pattern = ContainsPattern(query.IdNumber.Trim());
+            items = items.Where(x => EF.Functions.ILike(x.Loan.Member.IdNumber, pattern, "\\"));
         }
         if (!string.IsNullOrWhiteSpace(query.Barcode))
         {
-            var search = query.Barcode.Trim().ToLowerInvariant();
-            items = items.Where(x => x.Copy.Barcode != null && x.Copy.Barcode.ToLower().Contains(search));
+            var pattern = ContainsPattern(query.Barcode.Trim());
+            items = items.Where(x => x.Copy.Barcode != null && EF.Functions.ILike(x.Copy.Barcode, pattern, "\\"));
         }
         if (!string.IsNullOrWhiteSpace(query.ResourceTitle))
         {
-            var search = query.ResourceTitle.Trim().ToLowerInvariant();
-            items = items.Where(x => x.Copy.Resource.Title.ToLower().Contains(search));
+            var pattern = ContainsPattern(query.ResourceTitle.Trim());
+            items = items.Where(x => EF.Functions.ILike(x.Copy.Resource.Title, pattern, "\\"));
         }
 
         var count = await items.CountAsync(cancellationToken);
@@ -101,6 +110,9 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
                     [target.ResourceId, DomainConstants.ReservationStatuses.Waiting], cancellationToken);
                 if (await queue.AsNoTracking().AnyAsync(x => !lockedMembers.Contains(x.MemberId), cancellationToken))
                 {
+                    logger.LogWarning(
+                        "Reservation queue changed during return processing for loan item {LoanItemId}; rolling back attempt {Attempt}/5 to retry.",
+                        request.LoanItemId, attempt + 1);
                     await tx.RollbackAsync(cancellationToken);
                     continue;
                 }
@@ -110,9 +122,19 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
                 .SingleAsync(x => x.LoanItemId == request.LoanItemId, cancellationToken);
             if (item.Status is not (DomainConstants.LoanItemStatuses.Active or DomainConstants.LoanItemStatuses.Overdue)
                 || item.ReturnedAt.HasValue)
+            {
+                logger.LogWarning(
+                    "Rejected return for loan item {LoanItemId} by staff {StaffId}: item already closed or returned.",
+                    request.LoanItemId, staffId);
                 throw new ConflictException("Loan item has already been closed or returned.");
+            }
             if (item.Copy.Status != DomainConstants.CopyStatuses.Borrowed)
+            {
+                logger.LogWarning(
+                    "Rejected return for loan item {LoanItemId} (copy {CopyId}) by staff {StaffId}: copy status is {CopyStatus}.",
+                    request.LoanItemId, item.CopyId, staffId, item.Copy.Status);
                 throw new ConflictException("Physical copy is not in the Borrowed state.");
+            }
 
             var now = clock.UtcNow;
             var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(now, clock.LibraryTimeZone));
@@ -135,6 +157,9 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
 
             await db.SaveChangesAsync(cancellationToken);
             await tx.CommitAsync(cancellationToken);
+            logger.LogInformation(
+                "Processed return for loan {LoanId}, item {LoanItemId}, copy {CopyId}: condition {ReturnCondition}, copy status {CopyStatus}, overdue days {OverdueDays}, allocated reservation {ReservationId}, staff {StaffId}.",
+                item.LoanId, item.LoanItemId, item.CopyId, item.ReturnCondition, item.Copy.Status, item.OverdueDays.Value, allocation?.ReservationId, staffId);
             return new ReturnResultDto
             {
                 LoanId = item.LoanId, LoanItemId = item.LoanItemId, MemberId = item.Loan.MemberId,
@@ -144,6 +169,9 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
                 Allocation = allocation
             };
         }
+        logger.LogWarning(
+            "Aborted return for loan item {LoanItemId} by staff {StaffId}: reservation queue changed across all 5 retry attempts.",
+            request.LoanItemId, staffId);
         throw new ConflictException("Reservation queue changed during return processing. Please retry.");
     }
 
@@ -176,6 +204,9 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
             throw new ConflictException("Existing hold notification does not match the reservation member.");
         return new ReturnAllocationDto(next.ReservationId, next.MemberId, copy.CopyId, now, deadline);
     }
+
+    private static string ContainsPattern(string term)
+        => $"%{term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
 
     private static int OverdueDays(DateOnly today, DateOnly dueDate) => Math.Max(0, today.DayNumber - dueDate.DayNumber);
 }

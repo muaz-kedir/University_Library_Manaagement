@@ -49,6 +49,8 @@ public sealed class ReturnValidatorsUnitTests
     {
         var validator = new OpenReturnQueryValidator();
         Assert.True(validator.Validate(new OpenReturnQueryDto { MemberId = 1, CopyId = 2, LoanItemId = 3, IdType = "University" }).IsValid);
+        Assert.True(validator.Validate(new OpenReturnQueryDto { IdType = "" }).IsValid);
+        Assert.True(validator.Validate(new OpenReturnQueryDto { IdType = "   " }).IsValid);
         Assert.False(validator.Validate(new OpenReturnQueryDto { MemberId = 0, CopyId = -1, LoanItemId = 0, IdType = "Other" }).IsValid);
     }
 }

@@ -28,7 +28,7 @@ public sealed class OpenReturnQueryValidator : AbstractValidator<OpenReturnQuery
         RuleFor(x => x.CopyId).GreaterThan(0).When(x => x.CopyId.HasValue);
         RuleFor(x => x.LoanItemId).GreaterThan(0).When(x => x.LoanItemId.HasValue);
         RuleFor(x => x.IdType).Must(x => x is DomainConstants.IdTypes.University or DomainConstants.IdTypes.National)
-            .When(x => x.IdType is not null);
+            .When(x => !string.IsNullOrWhiteSpace(x.IdType));
         RuleFor(x => x.IdNumber).MaximumLength(30);
         RuleFor(x => x.Barcode).MaximumLength(50);
         RuleFor(x => x.ResourceTitle).MaximumLength(250);
