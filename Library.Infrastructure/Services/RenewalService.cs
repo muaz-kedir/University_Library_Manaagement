@@ -1,3 +1,4 @@
+using FluentValidation;
 using Library.Application.Common;
 using Library.Application.DTOs.Renewals;
 using Library.Application.Exceptions;
@@ -6,26 +7,23 @@ using Library.Domain.Constants;
 using Library.Domain.Entities;
 using Library.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Library.Infrastructure.Services;
 
 /// <summary>Staff-assisted renewal (BR-04, BR-06, BR-14, BR-15, BR-32).</summary>
-public sealed class RenewalService(LibraryDbContext db, IClock clock) : IRenewalService
+public sealed class RenewalService(
+    LibraryDbContext db,
+    IClock clock,
+    IValidator<RenewalRequestDto> requestValidator,
+    IValidator<RenewalHistoryQueryDto> queryValidator,
+    ILogger<RenewalService> logger) : IRenewalService
 {
     public async Task<RenewalResultDto> ProcessAsync(int loanId, RenewalRequestDto request, int staffId,
         CancellationToken cancellationToken = default)
     {
         ValidateLoanId(loanId);
-        // The API validates through FluentValidation; protect the application boundary as well.
-        if (request.LoanItemId <= 0)
-            throw new RequestValidationException("LoanItemId", "LoanItemId must be greater than 0.");
-        if (request.Decision is not (DomainConstants.RenewalDecisions.Approved or DomainConstants.RenewalDecisions.Rejected))
-            throw new RequestValidationException("Decision", "Decision must be Approved or Rejected.");
-        if (request.Decision == DomainConstants.RenewalDecisions.Rejected &&
-            (string.IsNullOrWhiteSpace(request.RejectionReason) || request.RejectionReason.Length > 200))
-            throw new RequestValidationException("RejectionReason", "A nonblank rejection reason of at most 200 characters is required.");
-        if (request.Decision == DomainConstants.RenewalDecisions.Approved && request.RejectionReason is not null)
-            throw new RequestValidationException("RejectionReason", "RejectionReason must be omitted for an approval request.");
+        await requestValidator.ValidateAndThrowAsync(request, cancellationToken);
         if (staffId <= 0)
             throw new UnauthorizedAppException("Invalid authentication token.");
         await using var tx = await db.Database.BeginTransactionAsync(cancellationToken);
@@ -93,6 +91,10 @@ public sealed class RenewalService(LibraryDbContext db, IClock clock) : IRenewal
         await db.SaveChangesAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
 
+        logger.LogInformation(
+            "Processed renewal {RenewalId} for loan {LoanId}, item {LoanItemId}: {Decision} by staff {StaffId}.",
+            history.RenewalId, loanId, item.LoanItemId, history.Decision, staffId);
+
         // Both decisions are successful audit operations, returned only after durable commit.
         return new RenewalResultDto
         {
@@ -119,6 +121,8 @@ public sealed class RenewalService(LibraryDbContext db, IClock clock) : IRenewal
             return "Loan item is overdue.";
         if (item.Status != DomainConstants.LoanItemStatuses.Active)
             return "Loan item is no longer Active.";
+        if (item.Copy.Status != DomainConstants.CopyStatuses.Borrowed)
+            return $"Physical copy is {item.Copy.Status}.";
 
         if (await db.LoanItems.AnyAsync(x => x.Loan.MemberId == member.MemberId &&
                 x.LoanItemId != item.LoanItemId && x.Status != DomainConstants.LoanItemStatuses.Closed &&
@@ -139,8 +143,7 @@ public sealed class RenewalService(LibraryDbContext db, IClock clock) : IRenewal
         CancellationToken cancellationToken = default)
     {
         ValidateLoanId(loanId);
-        if (query.Page < 1 || query.PageSize is < 1 or > 100)
-            throw new RequestValidationException("Page", "Page must be at least 1 and PageSize must be between 1 and 100.");
+        await queryValidator.ValidateAndThrowAsync(query, cancellationToken);
         if (!await db.Loans.AnyAsync(x => x.LoanId == loanId, cancellationToken))
             throw new NotFoundException($"Loan {loanId} was not found.");
 

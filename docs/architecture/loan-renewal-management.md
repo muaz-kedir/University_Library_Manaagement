@@ -8,11 +8,13 @@ Staff record a completed decision for a single loan item (F-11, US-12). No membe
 | --- | --- |
 | BR-04 | Read the current category duration, maximum renewals and renewal permission. Existing due dates are unchanged until a successful renewal. |
 | BR-06 | Only an Active borrower can be approved. |
-| BR-14 | Require an Active, non-overdue item with a renewal count below the category maximum and renewal permission. Add the category duration to the old due date and increment the count once. |
+| BR-14 | Require an Active, non-overdue item whose linked copy has status `Borrowed`, with a renewal count below the category maximum and renewal permission. Add the category duration to the old due date and increment the count once. |
 | BR-15 | A Waiting reservation for the same resource by another member blocks approval with `Resource has pending reservations`. Other statuses, resources and the borrower's own reservation do not block approval. |
 | BR-32 | Any other open overdue item belonging to the borrower blocks approval, including an Active item whose due date is past. Closed historical items are excluded. |
 
-`RenewalService` evaluates the member status, item state, other overdue items, category and reservations in that order for approval attempts. An explicit staff rejection records the trimmed staff reason without trying to approve. If multiple rules fail, the first failed approval rule is recorded.
+`RenewalService` evaluates the member status, item state (overdue, then `Active`), physical copy status (`Borrowed`), other overdue items, category and reservations in that order for approval attempts. An incompatible copy status (e.g., `Damaged`, `Lost`, `Archived`, `Available`, `Reserved`) is durably rejected with `Physical copy is {Status}.` without altering the item or copy. An explicit staff rejection records the trimmed staff reason without trying to approve. If multiple rules fail, the first failed approval rule is recorded.
+
+> **Team-lead ambiguity note:** Neither the Mini-SRS (`US-12`) nor the Revised Logical Schema (§3.14) explicitly prohibits recording an explicit staff `Decision = "Rejected"` against a `Closed` historical loan item (nor specifies a `409 Conflict` error for it). Current behavior is intentionally preserved so desk rejections remain auditable; revisit if the product owner wants closed items locked against new explicit rejection entries.
 
 ## HTTP contracts
 
@@ -77,6 +79,8 @@ Task 10 must follow member → copy → loan item locking (ascending IDs when mu
 
 ## Tests
 
-`RenewalValidatorsUnitTests` checks identifiers, decision values, reason requirements/length and pagination. `LoanRenewalIntegrationTests` uses the existing PostgreSQL fixture to create an isolated test database, real JWT logins and a deterministic circulation clock. It covers successful item-level renewal, category rules, persisted rejection, overdue and closed items, reservation status/resource/borrower distinctions, explicit rejection, history paging, invalid requests, staff identity, simultaneous approvals and rollback after a forced history insertion failure. The fixture never targets a shared database for destructive operations.
+`RenewalValidatorsUnitTests` checks identifiers, decision values, reason requirements/length and pagination. `LoanRenewalIntegrationTests` uses the existing PostgreSQL fixture to create an isolated test database, real JWT logins and a deterministic circulation clock. It covers successful item-level renewal (with a `Borrowed` copy), incompatible copy statuses (`Damaged`, `Lost`, `Archived`, `Available`, `Reserved`), category rules, persisted rejection, overdue and closed items, reservation status/resource/borrower distinctions, explicit rejection, history paging, invalid requests, staff identity, simultaneous approvals and rollback after a forced history insertion failure. The fixture never targets a shared database for destructive operations.
+
+`RenewalService` reuses the registered `IValidator<RenewalRequestDto>` and `IValidator<RenewalHistoryQueryDto>` validators (mapped to `400 ValidationProblemDetails` by `GlobalExceptionHandler`) and emits structured log entries via `ILogger<RenewalService>` containing non-sensitive IDs and decision outcomes only.
 
 Execution requires the .NET 8 SDK, an explicitly configured test PostgreSQL connection and the repository's normal dependencies. Test source coverage is not evidence of passing tests; see the implementation completion report for actual results.

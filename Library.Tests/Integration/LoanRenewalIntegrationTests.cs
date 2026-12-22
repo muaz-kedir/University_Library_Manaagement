@@ -179,6 +179,41 @@ public sealed class LoanRenewalIntegrationTests : IAsyncLifetime
         Assert.Equal(_assistant, history.ProcessedBy);
     }
 
+    [Theory]
+    [InlineData("Damaged")]
+    [InlineData("Lost")]
+    [InlineData("Archived")]
+    [InlineData("Available")]
+    [InlineData("Reserved")]
+    public async Task IncompatibleCopyStatusIsDurablyRejectedWithoutItemOrCopyChange(string copyStatus)
+    {
+        await using (var db = _database.CreateDbContext())
+        {
+            var item = (await db.LoanItems.Include(x => x.Copy).SingleAsync(x => x.LoanItemId == _item));
+            item.Copy.Status = copyStatus;
+            await db.SaveChangesAsync();
+        }
+        using var client = Client();
+        var result = await RenewAsync(client);
+        Assert.Equal("Rejected", result.Renewal.Decision);
+        Assert.Equal($"Physical copy is {copyStatus}.", result.Renewal.RejectionReason);
+        Assert.Equal(Due, result.DueDate);
+        Assert.Equal(0, result.RenewalCount);
+        Assert.Equal("Active", result.Status);
+        await using var check = _database.CreateDbContext();
+        var after = await check.LoanItems.Include(x => x.Copy).SingleAsync(x => x.LoanItemId == _item);
+        Assert.Equal(Due, after.DueDate);
+        Assert.Equal(0, after.RenewalCount);
+        Assert.Equal("Active", after.Status);
+        Assert.Equal(copyStatus, after.Copy.Status);
+        var history = await check.RenewalRequests.SingleAsync();
+        Assert.Equal("Rejected", history.Decision);
+        Assert.Equal($"Physical copy is {copyStatus}.", history.RejectionReason);
+        Assert.Equal(Due, history.OldDueDate);
+        Assert.Null(history.NewDueDate);
+        Assert.Equal(_assistant, history.ProcessedBy);
+    }
+
     private static void Close(LoanItem item)
     {
         item.Status = "Closed";
