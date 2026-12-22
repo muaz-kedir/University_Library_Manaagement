@@ -28,8 +28,23 @@ Implements Prompt 6 (`US-07`, `US-08`, `BR-09`, `BR-10`, `BR-11`, `BR-21`, `BR-2
 4. **Resource archival (`US-08` AC1–AC2, `BR-28`)**: Verified and preserved from Prompt 5. Blocked with exact active loan and unresolved reservation counts (`409 Conflict`).
 5. **Manager-only permanent deletion (`US-08` AC3, `BR-27`, `BR-33`, Addendum p. 18)**: Runs inside one PostgreSQL transaction with `SELECT "ResourceId" FROM public."Resources" WHERE "ResourceId" = {0} FOR UPDATE`. Requires `ManagerOnly` (`403` for Assistants), `Status == 'Archived'`, zero `LoanItems` (open or closed), zero `Reservations` (any status), and zero `CopyResolutions` (`CopyId` or `ReplacementCopyId`). On success (`204 No Content`), unreferenced copies and `ResourceAuthors` rows cascade cleanly while `Authors`, `ResourceTypes`, and `SubjectCategories` remain intact.
 
+## Damaged/Lost Copy Resolution (Task 11)
+
+The existing `CopyResolutions` entity, foreign keys, checks, and unique replacement-copy index are reused; this task adds no table or migration. The `ManagerOnly` API records the authenticated active Manager from the JWT identity and also checks the current staff role/account status before writing.
+
+| Route | Method | Policy | Description |
+|---|---|---|---|
+| `/api/v1/copy-resolutions/pending` | `GET` | `ManagerOnly` | Lists Damaged/Lost copies with their resource and latest loan return details; does not expose member data |
+| `/api/v1/copy-resolutions/copies/{copyId}/history` | `GET` | `ManagerOnly` | Returns preserved decisions newest first, including actor and replacement details |
+| `/api/v1/copy-resolutions/copies/{copyId}/repair` | `POST` | `ManagerOnly` | Repairs Damaged copy to Available |
+| `/api/v1/copy-resolutions/copies/{copyId}/replace` | `POST` | `ManagerOnly` | Archives Lost copy and creates a new Available copy for its resource |
+| `/api/v1/copy-resolutions/copies/{copyId}/write-off` | `POST` | `ManagerOnly` | Archives Damaged or Lost copy |
+
+Each decision runs in one transaction. PostgreSQL row locks serialize operations on the Manager account and target copy; a second concurrent resolution observes the new status and returns `409 Conflict`. Replacement creation, original-copy archival, and resolution history insertion share that transaction. Existing open loans or allocated reservations block resolution. Reasons are required and limited to 300 characters; replacement barcode and notes follow the copy field limits.
+
 ## Verification
 
 - **Build**: `dotnet build UniversityLibrary.sln --no-restore` (`0 Warning(s), 0 Error(s)`)
 - **Migrations**: `No changes have been made to the model since the last migration.` (`18` tables unchanged)
 - **Tests**: **`135 / 135` passed** (`20` new unit tests + `3` new PostgreSQL 16 integration tests alongside all `112` Prompt 1–5 tests)
+- **Task 11**: An integration test was added to `CopyManagementIntegrationTests`; it was not run in this task.
