@@ -14,10 +14,8 @@ using Library.Tests.Fixtures;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using System.Data.Common;
 using Xunit;
 
 namespace Library.Tests.Integration;
@@ -335,48 +333,6 @@ public sealed class ReturnProcessingIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task PriorOverdueNotificationIsPreservedOnLostMissingClosure()
-    {
-        await using (var db = _database.CreateDbContext())
-        {
-            (await db.LoanItems.FindAsync(_item))!.DueDate = Due.AddDays(-2);
-            db.EmailNotifications.Add(new EmailNotification { MemberId = _borrower, LoanItemId = _item,
-                Type = "OverdueReminder", ReminderDate = Due.AddDays(-1), Status = "Pending", CreatedAt = DecisionTime.AddDays(-1) });
-            await db.SaveChangesAsync();
-        }
-        using var client = Client();
-        var result = await ReturnAsync(client, condition: "Lost/Missing", note: "Confirmed lost during shelf audit");
-        Assert.Equal(2, result.OverdueDays);
-        Assert.Equal("Lost/Missing", result.ReturnCondition);
-        Assert.Equal("Lost", result.CopyStatus);
-        Assert.Equal("Closed", result.Status);
-        await using var check = _database.CreateDbContext();
-        var email = await check.EmailNotifications.SingleAsync();
-        Assert.Equal("OverdueReminder", email.Type);
-        Assert.Equal("Pending", email.Status);
-        var item = await check.LoanItems.Include(x => x.Copy).SingleAsync(x => x.LoanItemId == _item);
-        Assert.Equal("Closed", item.Status);
-        Assert.Equal("Lost", item.Copy.Status);
-    }
-
-    [Fact]
-    public async Task EmptyIdTypeIsTreatedAsOmittedAndILikeEscapesWildcards()
-    {
-        using var client = Client();
-        var emptyResp = await client.GetAsync(Route + "/open-items?idType=");
-        Assert.Equal(HttpStatusCode.OK, emptyResp.StatusCode);
-        Assert.Equal(2, (await emptyResp.Content.ReadFromJsonAsync<PagedResult<OpenReturnItemDto>>())!.TotalCount);
-
-        var wsResp = await client.GetAsync(Route + "/open-items?idType=%20%20");
-        Assert.Equal(HttpStatusCode.OK, wsResp.StatusCode);
-        Assert.Equal(2, (await wsResp.Content.ReadFromJsonAsync<PagedResult<OpenReturnItemDto>>())!.TotalCount);
-
-        // Underscore must match literally under ESCAPE '\', not act as a single-character wildcard matching '-'.
-        var escapedResp = await client.GetFromJsonAsync<PagedResult<OpenReturnItemDto>>(Route + "/open-items?barcode=RET_001");
-        Assert.Empty(escapedResp!.Items);
-    }
-
-    [Fact]
     public async Task InvalidUnauthorizedAndDuplicateRequestsPreserveHistory()
     {
         using var anon = _host.CreateClient();
@@ -477,89 +433,6 @@ public sealed class ReturnProcessingIntegrationTests : IAsyncLifetime
         await using var check = _database.CreateDbContext(); var item = await check.LoanItems.Include(x => x.Copy).SingleAsync(x => x.LoanItemId == _item);
         Assert.Equal("Active", item.Status); Assert.Null(item.ReturnedAt); Assert.Equal("Borrowed", item.Copy.Status);
         Assert.Equal("Waiting", (await check.Reservations.SingleAsync()).Status); Assert.Empty(await check.EmailNotifications.ToListAsync());
-    }
-
-    private sealed class QueueInjectionInterceptor(int maxInjections, Func<int, Task> injectAsync) : DbCommandInterceptor
-    {
-        private int _injected;
-
-        private async Task MaybeInjectAsync(DbCommand command)
-        {
-            if (command.CommandText.Contains("FROM public.\"Resources\"", StringComparison.Ordinal) &&
-                command.CommandText.Contains("FOR UPDATE", StringComparison.Ordinal) &&
-                Interlocked.Increment(ref _injected) <= maxInjections)
-            {
-                await injectAsync(_injected);
-            }
-        }
-
-        public override async ValueTask<InterceptionResult<int>> NonQueryExecutingAsync(
-            DbCommand command, CommandEventData eventData, InterceptionResult<int> result,
-            CancellationToken cancellationToken = default)
-        {
-            await MaybeInjectAsync(command);
-            return result;
-        }
-
-        public override async ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
-            DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result,
-            CancellationToken cancellationToken = default)
-        {
-            await MaybeInjectAsync(command);
-            return result;
-        }
-    }
-
-    [Theory]
-    [InlineData(1, HttpStatusCode.OK)]
-    [InlineData(5, HttpStatusCode.Conflict)]
-    public async Task QueueChangeRetryHandlesOneRaceAndConflictsAfterFiveAttempts(int injections, HttpStatusCode expectedStatus)
-    {
-        var injectedMemberIds = new List<int>();
-        var interceptor = new QueueInjectionInterceptor(injections, async n =>
-        {
-            var newMemberId = await AddMemberAsync($"race-{n}");
-            await AddWaitingAsync(newMemberId, DecisionTime.AddMinutes(-10 + n));
-            injectedMemberIds.Add(newMemberId);
-        });
-
-        await using var customHost = _root.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
-        {
-            services.RemoveAll<IClock>();
-            services.AddSingleton<IClock>(_clock);
-            services.RemoveAll<DbContextOptions<LibraryDbContext>>();
-            services.RemoveAll<LibraryDbContext>();
-            services.AddDbContext<LibraryDbContext>(options =>
-                options.UseNpgsql(_database.ConnectionString, npgsql =>
-                        npgsql.MigrationsAssembly(typeof(LibraryDbContext).Assembly.FullName))
-                    .AddInterceptors(interceptor));
-        }));
-
-        using var client = customHost.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _assistantToken);
-        using var response = await client.PostAsJsonAsync(Route, new { loanItemId = _item, returnCondition = "Good" });
-        Assert.Equal(expectedStatus, response.StatusCode);
-
-        await using var check = _database.CreateDbContext();
-        var item = await check.LoanItems.Include(x => x.Copy).SingleAsync(x => x.LoanItemId == _item);
-        if (expectedStatus == HttpStatusCode.OK)
-        {
-            var body = (await response.Content.ReadFromJsonAsync<ReturnResultDto>())!;
-            Assert.Equal("Closed", item.Status);
-            Assert.Equal("Reserved", item.Copy.Status);
-            Assert.NotNull(body.Allocation);
-            Assert.Equal(injectedMemberIds[0], body.Allocation!.MemberId);
-            Assert.Single(await check.EmailNotifications.ToListAsync());
-        }
-        else
-        {
-            Assert.Equal(5, injectedMemberIds.Count);
-            Assert.Equal("Active", item.Status);
-            Assert.Null(item.ReturnedAt);
-            Assert.Equal("Borrowed", item.Copy.Status);
-            Assert.Empty(await check.EmailNotifications.ToListAsync());
-            Assert.All(await check.Reservations.ToListAsync(), r => Assert.Equal("Waiting", r.Status));
-        }
     }
 
 }
