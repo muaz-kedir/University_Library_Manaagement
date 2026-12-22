@@ -6,6 +6,7 @@ using Library.Application.Common;
 using Library.Application.DTOs.Auth;
 using Library.Application.DTOs.Authors;
 using Library.Application.DTOs.Copies;
+using Library.Application.DTOs.CopyResolutions;
 using Library.Application.DTOs.Resources;
 using Library.Domain.Constants;
 using Library.Domain.Entities;
@@ -409,5 +410,133 @@ public sealed class CopyManagementIntegrationTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Conflict, (await manager.DeleteAsync($"/api/v1/resources/{loanRes.ResourceId}")).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await manager.DeleteAsync($"/api/v1/resources/{resvRes.ResourceId}")).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await manager.DeleteAsync($"/api/v1/resources/{resolutionRes.ResourceId}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task CopyResolution_EnforcesManagerDecisionsAndPreservesHistory()
+    {
+        using var assistant = CreateAuthClient(_assistantToken);
+        using var manager = CreateAuthClient(_managerToken);
+        using var anonymous = _factory.CreateClient();
+
+        var resource = await CreateResourceAsync(assistant, "Resolution Test Resource");
+        var damaged = (await (await assistant.PostAsJsonAsync(
+                $"/api/v1/resources/{resource.ResourceId}/copies",
+                new CreateCopyRequestDto { Barcode = "RES-DAMAGED" }))
+            .Content.ReadFromJsonAsync<CopyResponseDto>(JsonOptions))!;
+        var lost = (await (await assistant.PostAsJsonAsync(
+                $"/api/v1/resources/{resource.ResourceId}/copies",
+                new CreateCopyRequestDto { Barcode = "RES-LOST" }))
+            .Content.ReadFromJsonAsync<CopyResponseDto>(JsonOptions))!;
+        var writeOff = (await (await assistant.PostAsJsonAsync(
+                $"/api/v1/resources/{resource.ResourceId}/copies",
+                new CreateCopyRequestDto()))
+            .Content.ReadFromJsonAsync<CopyResponseDto>(JsonOptions))!;
+        var concurrent = (await (await assistant.PostAsJsonAsync(
+                $"/api/v1/resources/{resource.ResourceId}/copies",
+                new CreateCopyRequestDto()))
+            .Content.ReadFromJsonAsync<CopyResponseDto>(JsonOptions))!;
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+            (await db.Copies.SingleAsync(copy => copy.CopyId == damaged.CopyId)).Status =
+                DomainConstants.CopyStatuses.Damaged;
+            (await db.Copies.SingleAsync(copy => copy.CopyId == lost.CopyId)).Status =
+                DomainConstants.CopyStatuses.Lost;
+            (await db.Copies.SingleAsync(copy => copy.CopyId == writeOff.CopyId)).Status =
+                DomainConstants.CopyStatuses.Damaged;
+            (await db.Copies.SingleAsync(copy => copy.CopyId == concurrent.CopyId)).Status =
+                DomainConstants.CopyStatuses.Damaged;
+            await db.SaveChangesAsync();
+        }
+
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await anonymous.GetAsync("/api/v1/copy-resolutions/pending")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await assistant.GetAsync("/api/v1/copy-resolutions/pending")).StatusCode);
+
+        var pending = await manager.GetFromJsonAsync<List<PendingCopyResolutionDto>>(
+            "/api/v1/copy-resolutions/pending", JsonOptions);
+        Assert.NotNull(pending);
+        Assert.Contains(pending, copy => copy.CopyId == damaged.CopyId);
+        Assert.Contains(pending, copy => copy.CopyId == lost.CopyId);
+        Assert.Contains(pending, copy => copy.CopyId == writeOff.CopyId);
+
+        var repairResponse = await manager.PostAsJsonAsync(
+            $"/api/v1/copy-resolutions/copies/{damaged.CopyId}/repair",
+            new CopyResolutionRequestDto { Reason = "Repaired binding" });
+        Assert.Equal(HttpStatusCode.Created, repairResponse.StatusCode);
+
+        var replaceResponse = await manager.PostAsJsonAsync(
+            $"/api/v1/copy-resolutions/copies/{lost.CopyId}/replace",
+            new ReplaceLostCopyRequestDto { Reason = "Replacement approved", Barcode = "RES-NEW" });
+        Assert.Equal(HttpStatusCode.Created, replaceResponse.StatusCode);
+        var replacementResult = await replaceResponse.Content.ReadFromJsonAsync<CopyResolutionResponseDto>(JsonOptions);
+        Assert.NotNull(replacementResult);
+        Assert.NotNull(replacementResult.ReplacementCopy);
+        Assert.NotEqual(lost.CopyId, replacementResult.ReplacementCopy.CopyId);
+        Assert.Equal(resource.ResourceId, replacementResult.ReplacementCopy.ResourceId);
+        Assert.Equal(DomainConstants.CopyStatuses.Available, replacementResult.ReplacementCopy.Status);
+
+        var writeOffResponse = await manager.PostAsJsonAsync(
+            $"/api/v1/copy-resolutions/copies/{writeOff.CopyId}/write-off",
+            new CopyResolutionRequestDto { Reason = "Beyond economical repair" });
+        Assert.Equal(HttpStatusCode.Created, writeOffResponse.StatusCode);
+
+        var invalidRepair = await manager.PostAsJsonAsync(
+            $"/api/v1/copy-resolutions/copies/{lost.CopyId}/repair",
+            new CopyResolutionRequestDto { Reason = "Wrong decision" });
+        Assert.Equal(HttpStatusCode.Conflict, invalidRepair.StatusCode);
+
+        var concurrentAttempts = await Task.WhenAll(
+            manager.PostAsJsonAsync(
+                $"/api/v1/copy-resolutions/copies/{concurrent.CopyId}/repair",
+                new CopyResolutionRequestDto { Reason = "Concurrent repair A" }),
+            manager.PostAsJsonAsync(
+                $"/api/v1/copy-resolutions/copies/{concurrent.CopyId}/repair",
+                new CopyResolutionRequestDto { Reason = "Concurrent repair B" }));
+        Assert.Single(concurrentAttempts, response => response.StatusCode == HttpStatusCode.Created);
+        Assert.Single(concurrentAttempts, response => response.StatusCode == HttpStatusCode.Conflict);
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+            Assert.Equal(DomainConstants.CopyStatuses.Available,
+                (await db.Copies.SingleAsync(copy => copy.CopyId == damaged.CopyId)).Status);
+            Assert.Equal(DomainConstants.CopyStatuses.Archived,
+                (await db.Copies.SingleAsync(copy => copy.CopyId == lost.CopyId)).Status);
+            Assert.Equal(DomainConstants.CopyStatuses.Archived,
+                (await db.Copies.SingleAsync(copy => copy.CopyId == writeOff.CopyId)).Status);
+            Assert.Equal(DomainConstants.CopyStatuses.Available,
+                (await db.Copies.SingleAsync(copy => copy.CopyId == concurrent.CopyId)).Status);
+
+            var replacedResolution = await db.CopyResolutions.SingleAsync(
+                resolution => resolution.CopyId == lost.CopyId);
+            Assert.Equal(DomainConstants.CopyStatuses.Lost, replacedResolution.CopyStatusBefore);
+            Assert.Equal(DomainConstants.ResolutionDecisions.Replace, replacedResolution.Decision);
+            Assert.Equal("Replacement approved", replacedResolution.Reason);
+            Assert.Equal(_managerStaffId, replacedResolution.ResolvedBy);
+            Assert.Equal(replacementResult.ReplacementCopy!.CopyId, replacedResolution.ReplacementCopyId);
+
+            var history = await manager.GetFromJsonAsync<List<CopyResolutionResponseDto>>(
+                $"/api/v1/copy-resolutions/copies/{lost.CopyId}/history", JsonOptions);
+            Assert.NotNull(history);
+            Assert.Single(history);
+            Assert.Equal("Replacement approved", history[0].Reason);
+            Assert.Equal(_managerStaffId, history[0].ResolvedBy);
+            Assert.NotNull(history[0].ReplacementCopy);
+        }
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+            (await db.StaffUsers.SingleAsync(staff => staff.StaffId == _managerStaffId)).AccountStatus =
+                DomainConstants.AccountStatuses.Inactive;
+            await db.SaveChangesAsync();
+        }
+
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await manager.GetAsync("/api/v1/copy-resolutions/pending")).StatusCode);
     }
 }
