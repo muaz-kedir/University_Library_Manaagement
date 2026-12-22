@@ -14,6 +14,16 @@ namespace Library.Tests.Fixtures;
 /// </summary>
 public sealed class ApiFoundationFactory : WebApplicationFactory<Program>
 {
+    static ApiFoundationFactory()
+    {
+        // Prevent parallel WebApplicationFactory hosts from exhausting Linux's default 128 inotify limit.
+        // Strictly scoped to the test process; production hosting configuration is unaffected.
+        if (Environment.GetEnvironmentVariable("DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE") is null)
+        {
+            Environment.SetEnvironmentVariable("DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE", "false");
+        }
+    }
+
     private readonly string _environmentName;
     private readonly IDictionary<string, string?> _overrides;
 
