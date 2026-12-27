@@ -1,6 +1,7 @@
 using Library.Application.Interfaces;
 using Library.Infrastructure.Data;
 using Library.Infrastructure.Services;
+using Library.Infrastructure.BackgroundJobs;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -37,6 +38,9 @@ public static class DependencyInjection
         services.AddScoped<ILoanService, LoanService>();
         services.AddScoped<IRenewalService, RenewalService>();
         services.AddScoped<IReturnService, ReturnService>();
+        services.AddScoped<IReservationService, ReservationService>();
+        services.AddScoped<IReservationAllocationService, ReservationAllocationService>();
+        services.AddHostedService<ReservationExpiryJob>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))

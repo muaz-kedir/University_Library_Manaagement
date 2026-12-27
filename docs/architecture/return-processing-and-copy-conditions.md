@@ -45,7 +45,7 @@ Only Waiting reservations for the same resource are considered; order by Created
 ## Teammate integration boundaries
 
 - **Task 11:** Manager-only damaged/lost resolution remains external. Closed item, note, condition and copy status provide pending-resolution data.
-- **Task 12:** Only the return-triggered allocation helper inside ReturnService is implemented. Future queue writers must coordinate the same resource lock and member-first deterministic ordering (including potential notification recipients), then copy/item/resource/queue locks as appropriate. The protocol cannot guarantee correctness with future code that bypasses these locks. No reservation creation, cancellation, collection or expiry APIs are added.
+- **Task 12:** Reservation creation, cancellation, collection, queue listing, and expiry are implemented in `docs/architecture/reservation-management.md`. Queue writers coordinate through the Resource row and member-first deterministic locking.
 - **Task 13:** Persist HoldAvailable as Pending, attempt count zero, no sent timestamp, with reservation/member references. Closing an item excludes it from future open-overdue selection. Existing overdue notifications are retained, not falsely marked Sent; Task 13 must recheck item state before generating or dispatching stale reminders. SMTP delivery, retries and jobs are out of scope.
 
 ## Automated verification

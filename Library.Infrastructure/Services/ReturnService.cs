@@ -12,7 +12,8 @@ namespace Library.Infrastructure.Services;
 
 /// <summary>Staff-assisted item closure and return-triggered allocation (US-13, BR-17/18/20-25).</summary>
 public sealed class ReturnService(LibraryDbContext db, IClock clock,
-    IValidator<ReturnRequestDto> requestValidator, IValidator<OpenReturnQueryDto> queryValidator) : IReturnService
+    IValidator<ReturnRequestDto> requestValidator, IValidator<OpenReturnQueryDto> queryValidator,
+    IReservationAllocationService allocationService) : IReturnService
 {
     public async Task<PagedResult<OpenReturnItemDto>> ListOpenAsync(OpenReturnQueryDto query,
         CancellationToken cancellationToken = default)
@@ -126,7 +127,7 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
             ReturnAllocationDto? allocation = null;
             if (good)
             {
-                allocation = await AllocateNextAsync(queue, item.Copy, now, cancellationToken);
+                allocation = await allocationService.AllocateNextAsync(target.ResourceId, item.Copy, now, cancellationToken);
                 item.Copy.Status = allocation is null ? DomainConstants.CopyStatuses.Available : DomainConstants.CopyStatuses.Reserved;
             }
             else
@@ -145,36 +146,6 @@ public sealed class ReturnService(LibraryDbContext db, IClock clock,
             };
         }
         throw new ConflictException("Reservation queue changed during return processing. Please retry.");
-    }
-
-    private async Task<ReturnAllocationDto?> AllocateNextAsync(IQueryable<Reservation> queue, Copy copy,
-        DateTime now, CancellationToken cancellationToken)
-    {
-        // Queue and all candidate members are locked by the caller; only current Active members qualify.
-        var next = await queue.Where(x => x.Member.Status == DomainConstants.MemberStatuses.Active)
-            .OrderBy(x => x.CreatedAt).ThenBy(x => x.ReservationId).FirstOrDefaultAsync(cancellationToken);
-        if (next is null) return null;
-        var period = await db.LibrarySettings.AsNoTracking().Where(x => x.SettingId == DomainConstants.SingletonSettingId)
-            .Select(x => (int?)x.CollectionPeriodHours).SingleOrDefaultAsync(cancellationToken)
-            ?? throw new ConflictException("Library collection period is not configured.");
-        var deadline = now.AddHours(period);
-        next.Status = DomainConstants.ReservationStatuses.Allocated;
-        next.AllocatedCopyId = copy.CopyId;
-        next.AllocatedAt = now;
-        next.CollectionDeadline = deadline;
-
-        var existing = await db.EmailNotifications.AsNoTracking().SingleOrDefaultAsync(x =>
-            x.ReservationId == next.ReservationId && x.Type == DomainConstants.EmailTypes.HoldAvailable, cancellationToken);
-        if (existing is null)
-            db.EmailNotifications.Add(new EmailNotification
-            {
-                MemberId = next.MemberId, ReservationId = next.ReservationId,
-                Type = DomainConstants.EmailTypes.HoldAvailable, Status = DomainConstants.EmailStatuses.Pending,
-                AttemptCount = 0, CreatedAt = now
-            });
-        else if (existing.MemberId != next.MemberId)
-            throw new ConflictException("Existing hold notification does not match the reservation member.");
-        return new ReturnAllocationDto(next.ReservationId, next.MemberId, copy.CopyId, now, deadline);
     }
 
     private static int OverdueDays(DateOnly today, DateOnly dueDate) => Math.Max(0, today.DayNumber - dueDate.DayNumber);
