@@ -15,6 +15,8 @@ public interface ILoanService
         int checkedOutByStaffId,
         CancellationToken cancellationToken = default);
 
+    Task<LoanReceiptDto> CollectReservationAsync(int reservationId, int checkedOutByStaffId, CancellationToken cancellationToken = default);
+
     Task<LoanReceiptDto> GetByIdAsync(
         int loanId,
         CancellationToken cancellationToken = default);

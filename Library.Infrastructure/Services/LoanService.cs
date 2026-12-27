@@ -219,6 +219,63 @@ public sealed class LoanService : ILoanService
         return await GetByIdAsync(loan.LoanId, cancellationToken);
     }
 
+    public async Task<LoanReceiptDto> CollectReservationAsync(int reservationId, int checkedOutByStaffId,
+        CancellationToken cancellationToken = default)
+    {
+        if (reservationId <= 0) throw new RequestValidationException("ReservationId", "ReservationId must be greater than 0.");
+        if (checkedOutByStaffId <= 0) throw new UnauthorizedAppException("Invalid authentication token.");
+        var target = await _db.Reservations.AsNoTracking().Where(x => x.ReservationId == reservationId)
+            .Select(x => new { x.MemberId, x.ResourceId, x.AllocatedCopyId }).SingleOrDefaultAsync(cancellationToken)
+            ?? throw new NotFoundException($"Reservation {reservationId} was not found.");
+        if (!target.AllocatedCopyId.HasValue) throw new ConflictException("Reservation has no allocated copy.");
+
+        await using var tx = await _db.Database.BeginTransactionAsync(cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("""SELECT "MemberId" FROM public."Members" WHERE "MemberId" = {0} FOR UPDATE""", [target.MemberId], cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("""SELECT "CopyId" FROM public."Copies" WHERE "CopyId" = {0} FOR UPDATE""", [target.AllocatedCopyId.Value], cancellationToken);
+        var loanItemIds = await _db.LoanItems.AsNoTracking()
+            .Where(x => x.Loan.MemberId == target.MemberId && x.Status != DomainConstants.LoanItemStatuses.Closed)
+            .OrderBy(x => x.LoanItemId).Select(x => x.LoanItemId).ToListAsync(cancellationToken);
+        foreach (var loanItemId in loanItemIds)
+            await _db.Database.ExecuteSqlRawAsync("""SELECT "LoanItemId" FROM public."LoanItems" WHERE "LoanItemId" = {0} FOR UPDATE""", [loanItemId], cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("""SELECT "ResourceId" FROM public."Resources" WHERE "ResourceId" = {0} FOR UPDATE""", [target.ResourceId], cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("""SELECT "ReservationId" FROM public."Reservations" WHERE "ReservationId" = {0} FOR UPDATE""", [reservationId], cancellationToken);
+
+        var reservation = await _db.Reservations.SingleAsync(x => x.ReservationId == reservationId, cancellationToken);
+        if (reservation.Status != DomainConstants.ReservationStatuses.Allocated || reservation.CollectionDeadline is null)
+            throw new ConflictException("Only an Allocated reservation can be collected.");
+        var now = _clock.UtcNow;
+        if (reservation.CollectionDeadline <= now) throw new ConflictException("The reservation collection deadline has passed.");
+        var member = await _db.Members.Include(x => x.MemberCategory).SingleAsync(x => x.MemberId == target.MemberId, cancellationToken);
+        if (member.Status != DomainConstants.MemberStatuses.Active)
+            throw new ConflictException("Only Active members may collect reservations.");
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(now, _clock.LibraryTimeZone));
+        var openLoans = await _db.LoanItems.CountAsync(x => x.Loan.MemberId == member.MemberId && x.Status != DomainConstants.LoanItemStatuses.Closed, cancellationToken);
+        if (openLoans >= member.MemberCategory.MaxLoans)
+            throw new ConflictException($"Limit of {member.MemberCategory.MaxLoans} loans exceeded.");
+        if (await _db.LoanItems.AnyAsync(x => x.Loan.MemberId == member.MemberId && x.Status != DomainConstants.LoanItemStatuses.Closed &&
+                (x.Status == DomainConstants.LoanItemStatuses.Overdue || x.DueDate < today), cancellationToken))
+            throw new ConflictException("Member has overdue loan(s) and cannot collect a reservation.");
+        var copy = await _db.Copies.SingleAsync(x => x.CopyId == target.AllocatedCopyId.Value, cancellationToken);
+        var resource = await _db.Resources.AsNoTracking().SingleAsync(x => x.ResourceId == target.ResourceId, cancellationToken);
+        if (resource.Status != DomainConstants.ResourceStatuses.Active || copy.Status != DomainConstants.CopyStatuses.Reserved)
+            throw new ConflictException("Allocated copy is not eligible for collection.");
+
+        var loan = new Loan { MemberId = member.MemberId, CheckedOutBy = checkedOutByStaffId, CheckoutAt = now };
+        _db.Loans.Add(loan);
+        await _db.SaveChangesAsync(cancellationToken);
+        var item = new LoanItem { LoanId = loan.LoanId, CopyId = copy.CopyId,
+            DueDate = today.AddDays(member.MemberCategory.LoanDurationDays), RenewalCount = 0,
+            Status = DomainConstants.LoanItemStatuses.Active };
+        _db.LoanItems.Add(item);
+        copy.Status = DomainConstants.CopyStatuses.Borrowed;
+        reservation.Status = DomainConstants.ReservationStatuses.Collected;
+        reservation.LoanItem = item;
+        reservation.ClosedAt = now;
+        await _db.SaveChangesAsync(cancellationToken);
+        await tx.CommitAsync(cancellationToken);
+        return await GetByIdAsync(loan.LoanId, cancellationToken);
+    }
+
     public async Task<LoanReceiptDto> GetByIdAsync(
         int loanId,
         CancellationToken cancellationToken = default)
