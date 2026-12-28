@@ -502,3 +502,9 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.06282271944922548 - nodes in this community are weakly interconnected._
 - **Should `BorrowingCheckoutIntegrationTests` be split into smaller, more focused modules?**
   _Cohesion score 0.05693693693693694 - nodes in this community are weakly interconnected._
+
+## Task 13 - Email Notifications and Jobs
+- OverdueProcessingService persists daily day-one/every-three-day overdue reminders with PostgreSQL uniqueness protection.
+- NotificationDeliveryService sends persisted notification records with a three-attempt cap and target revalidation.
+- OverdueProcessingJob, ReservationExpiryJob, and NotificationDispatchJob run in the API host; Task 12 remains owner of reservation expiry/allocation.
+- Details: docs/architecture/email-notifications.md. Graphify CLI was unavailable; structural graph output was not regenerated.
