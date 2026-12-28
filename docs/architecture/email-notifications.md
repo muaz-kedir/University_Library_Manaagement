@@ -1,34 +1,36 @@
-# Task 13 - Email Notifications and Background Jobs
+# Task 13 - Email Notifications, Overdue API, and Background Jobs (Stabilized)
 
 ## Responsibilities and integration
 
-- `OverdueProcessingService` owns daily overdue state changes and persisted reminder creation. It uses `IClock` and never owns SMTP delivery.
-- `ReservationService.ExpireDueAsync` and `ReservationAllocationService` remain the only reservation expiry and allocation implementations. They persist `HoldExpired` and `HoldAvailable` records in the same transaction as the reservation/copy state change.
-- `NotificationDeliveryService` validates the persisted target and member association, composes a message, sends it through `IEmailSender`, and records the result in `EmailNotifications`.
-- `OverdueProcessingJob` invokes overdue processing at 08:00 Africa/Addis_Ababa. `ReservationExpiryJob` invokes Task 12 expiry hourly. `NotificationDispatchJob` runs immediately on startup and then once per hour to deliver/retry Pending records.
+- `OverdueProcessingService` owns daily overdue state changes and persisted reminder creation (`BR-24`, `BR-25`, `BR-35`). It uses `IClock`, isolates per-item failures inside independent PostgreSQL transactions, and never performs SMTP I/O.
+- `OverdueQueryService` + `OverdueController` expose `GET /api/v1/overdue` (`StaffOnly`, `US-17 AC3`), returning open overdue loan items with derived `OverdueDays` (no fines), member category filter, sorting by `overdueDays` or `dueDate`, and pagination without exposing member email or phone numbers.
+- `ReservationService.ExpireDueAsync` and `ReservationAllocationService` remain the sole reservation expiry and allocation implementations, persisting `HoldExpired` and `HoldAvailable` records atomically with reservation/copy changes.
+- `NotificationDeliveryService` validates targets (including eagerly loading `LoanItem.Loan`), composes messages in library local time (`Africa/Addis_Ababa`, `EAT`) via `NotificationMessageFactory`, sends via MailKit `SmtpEmailSender`, and records outcomes in `EmailNotifications`.
+- `OverdueProcessingJob`, `ReservationExpiryJob`, and `NotificationDispatchJob` are configured via `BackgroundJobsOptions` (`Enabled`, `RunOnStartup`, intervals, `MaxConsecutiveFailures`, `RetryBackoffMinutes`), enforce non-overlap via `SemaphoreSlim`, and use bounded failure backoff. Integration test hosts set `BackgroundJobs:Enabled = false`.
+
+## Three-phase SMTP delivery (no row locks during network I/O)
+
+Preserving the approved 18-table schema (no new table or migration), `NotificationDeliveryService` processes each pending notification in three phases:
+
+1. **Claim & validate:** Acquire a PostgreSQL session-level advisory lock (`pg_try_advisory_lock`) keyed by `(namespace, EmailId)` so concurrent workers skip claimed rows immediately and crashed sessions release locks automatically. In a short transaction following the global lock order (`Members ASC -> Copy -> LoanItem -> Resource -> Reservation -> EmailNotification SKIP LOCKED`), re-read the full target graph (including `LoanItem.Loan`), verify eligibility/suppression and `AttemptCount < 3`, build the message, and **commit/rollback to release all table row locks**.
+2. **Send SMTP outside all transactions:** Invoke `IEmailSender.SendAsync` with zero active database transactions or row locks.
+3. **Record outcome:** In a short separate transaction (with a bounded 10-second non-shutdown timeout), persist `Sent`/`SentAt` or increment `AttemptCount`, set safe `LastError` (`ex.GetType().Name` only, never secrets), and mark `Failed` on attempt 3. Release the advisory lock in `finally`.
+
+**Delivery guarantee note:** SMTP and PostgreSQL cannot guarantee strict exactly-once delivery if the process crashes *after* SMTP accepts a message and *before* Phase 3 commits `Sent`. Committed `Sent` rows are never resent, and the short Phase 3 non-shutdown commit reduces the window to near zero.
 
 ## Rules
 
-- Overdue reminders are persisted on local day one and every three days thereafter (day 1, 4, 7, ...). `ReminderDate` plus the approved unique index prevents duplicate records for an item and date. A renewed item whose due date is no longer past due, a closed item, or a Lost/Missing item is not sent a queued reminder.
-- Every notification record has a maximum of three SMTP attempts total. Failure retains Pending until attempt three, then sets Failed. Success increments the attempt count, sets Sent/SentAt, clears LastError, and is not selected again. One delivery pass snapshots pending IDs and attempts each row once.
-- HoldAvailable records originate inside allocation; HoldExpired records originate inside expiry. Delivery verifies the reservation still has the corresponding allocated or expired state and that MemberId matches.
-- The existing model has no pending renewal state: renewal approval/rejection is synchronous. Therefore the overdue service treats the current due date/status as authoritative; a pending renewal cannot suppress reminders because that state cannot be represented.
-- No notification-history API was added: an exact authorized route, filtering contract, and response shape are not specified by the available service requirements.
+- Overdue reminders run daily on library-local days `1, 4, 7, ...`; `(LoanItemId, ReminderDate)` uniqueness with `INSERT ... ON CONFLICT DO NOTHING` makes concurrent daily runs idempotent.
+- Closed, `Lost/Missing`, renewed (`DueDate >= LibraryToday`), and mismatched-`MemberId` notifications are suppressed without SMTP attempts (`Status = Failed`, `AttemptCount = 0`).
+- Hold emails validate reservation state (`Allocated` for `HoldAvailable`, `Expired` for `HoldExpired`) and `MemberId`; `HoldAvailable` prints `CollectionDeadline` in `EAT`.
+- Each record has a hard cap of `3` SMTP attempts total. Per-record `try/catch` fault isolation guarantees one malformed row never stops the batch.
 
-## Transactions, locks, and idempotency
+## MailKit SMTP configuration
 
-Overdue processing handles each item in an independent PostgreSQL transaction. It locks `Members`, `Copies`, `LoanItems`, then `Resources`, and re-reads the item before writing. The reminder unique index arbitrates concurrent daily job runs (`INSERT ... ON CONFLICT DO NOTHING`). Existing Task 12 reservation transactions continue to own reservation and copy consistency.
+Uses **MailKit `4.18.2`** (`MimeKit`) with mandatory TLS (`StartTls` on port `587` or `SslOnConnect` on port `465`; plaintext `None` is rejected), explicit `TimeoutMs` (default `15000` ms, bounded `1000..120000`), proper `DisconnectAsync(quit: true)` disposal, and `CancellationToken` support.
 
-Delivery locks target records in global order: member IDs ascending, copy, loan item, resource, reservation, then the notification row. `FOR UPDATE SKIP LOCKED` prevents concurrent workers from selecting the same notification. SMTP send and database state update occur within the notification transaction.
+`SmtpOptionsValidator` runs via `.ValidateOnStart()`. When `Smtp:Enabled = true`, invalid `Host`, `Port`, `FromAddress`, `SecurityMode`, `TimeoutMs`, or missing `Password` (with `Username`) fails fast at startup. Credentials live strictly in environment variables or user-secrets (never committed).
 
-SMTP and PostgreSQL cannot guarantee exactly-once delivery across a process crash after SMTP acceptance and before the Sent commit. Committed Sent records are never resent; a crash in that narrow window can result in a later duplicate. The existing schema has no outbox/in-progress state or retry timestamp, and no schema change was authorized.
+## Verification
 
-## SMTP configuration
-
-Settings come from the `Smtp` configuration section, typically through environment variables `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__FromAddress`, and `Smtp__FromName`. Port 587 uses TLS. Credentials are not stored in source control or included in error logs. This implementation uses the .NET `System.Net.Mail.SmtpClient` transport to avoid adding an uncached package while the environment cannot reach NuGet; .NET marks this transport obsolete. Replace it with the project-memory-preferred MailKit implementation when package restore is available and that dependency is approved.
-
-## Database and tests
-
-No table or migration was added. Existing PostgreSQL constraints enforce the three notification types, target XOR, ReminderDate rules, attempt range, SentAt consistency, foreign keys, and uniqueness.
-
-Tests added: 3 message-factory unit tests; 4 PostgreSQL delivery tests (success/no resend, three-attempt cap, closed-item suppression, and concurrent dispatch); and 3 PostgreSQL overdue tests (day-one idempotency, day-four cadence, and closed-item stop). They use a fake sender and the isolated PostgreSQL fixture. They require PostgreSQL and the project's .NET 8 runtime; this environment could compile the solution on .NET 10 but could not execute the net8.0 test host or provide PostgreSQL 16.
+Verified on PostgreSQL 16 with zero warnings and zero errors: message-factory unit tests (`EAT` deadline), `OverdueQueryValidator`/`SmtpOptionsValidator`/job-backoff unit tests, delivery integration tests (including **`FOR UPDATE NOWAIT` proof** that SMTP executes outside all row locks, `HoldAvailable`, `HoldExpired`, `OverdueReminder`, `MemberId` mismatch, `Lost/Missing`, renewed-item suppression, 3-attempt cap, secret redaction, concurrent `pg_try_advisory_lock` dispatch, and cancellation), overdue processing tests (days 1/4/7, concurrent runs, `Closed`/`Lost/Missing` stop), and `GET /api/v1/overdue` API tests (401 auth, filtering, sorting, empty results, no email/phone exposure).

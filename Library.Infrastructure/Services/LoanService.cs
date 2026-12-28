@@ -60,28 +60,7 @@ public sealed class LoanService : ILoanService
             [request.MemberId],
             cancellationToken);
 
-        var member = await _db.Members
-            .Include(m => m.MemberCategory)
-            .FirstOrDefaultAsync(m => m.MemberId == request.MemberId, cancellationToken)
-            ?? throw new NotFoundException($"Member {request.MemberId} was not found.");
-
-        if (member.Status != DomainConstants.MemberStatuses.Active)
-        {
-            throw new ConflictException($"Member {member.MemberId} is {member.Status} and cannot borrow.");
-        }
-
-        // BR-32: block borrowing if the member has any Overdue loan (or any past-due open loan not yet flagged by job).
-        var hasOverdue = await _db.LoanItems
-            .AnyAsync(
-                li => li.Loan.MemberId == member.MemberId &&
-                      (li.Status == DomainConstants.LoanItemStatuses.Overdue ||
-                       (li.Status != DomainConstants.LoanItemStatuses.Closed && li.DueDate < today)),
-                cancellationToken);
-
-        if (hasOverdue)
-        {
-            throw new ConflictException($"Member {member.MemberId} has overdue loan(s) and cannot borrow until returned.");
-        }
+        var member = await LoadAndValidateEligibleMemberAsync(request.MemberId, today, cancellationToken);
 
         // Resolve barcodes to CopyIds inside the transaction.
         var allCopyIds = new List<int>(requestedIds);
@@ -113,17 +92,7 @@ public sealed class LoanService : ILoanService
         allCopyIds.Sort();
 
         // BR-12: open loans + selected copies <= category MaxLoans.
-        var openLoansCount = await _db.LoanItems
-            .CountAsync(
-                li => li.Loan.MemberId == member.MemberId &&
-                      li.Status != DomainConstants.LoanItemStatuses.Closed,
-                cancellationToken);
-
-        if (openLoansCount + allCopyIds.Count > member.MemberCategory.MaxLoans)
-        {
-            throw new ConflictException(
-                $"Limit of {member.MemberCategory.MaxLoans} loans exceeded (open: {openLoansCount}, requested: {allCopyIds.Count}).");
-        }
+        await EnsureWithinLoanLimitAsync(member, allCopyIds.Count, cancellationToken);
 
         // Lock 2: Acquire row locks on all requested Copies in ascending CopyId order.
         foreach (var copyId in allCopyIds)
@@ -245,35 +214,98 @@ public sealed class LoanService : ILoanService
             throw new ConflictException("Only an Allocated reservation can be collected.");
         var now = _clock.UtcNow;
         if (reservation.CollectionDeadline <= now) throw new ConflictException("The reservation collection deadline has passed.");
-        var member = await _db.Members.Include(x => x.MemberCategory).SingleAsync(x => x.MemberId == target.MemberId, cancellationToken);
-        if (member.Status != DomainConstants.MemberStatuses.Active)
-            throw new ConflictException("Only Active members may collect reservations.");
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(now, _clock.LibraryTimeZone));
-        var openLoans = await _db.LoanItems.CountAsync(x => x.Loan.MemberId == member.MemberId && x.Status != DomainConstants.LoanItemStatuses.Closed, cancellationToken);
-        if (openLoans >= member.MemberCategory.MaxLoans)
-            throw new ConflictException($"Limit of {member.MemberCategory.MaxLoans} loans exceeded.");
-        if (await _db.LoanItems.AnyAsync(x => x.Loan.MemberId == member.MemberId && x.Status != DomainConstants.LoanItemStatuses.Closed &&
-                (x.Status == DomainConstants.LoanItemStatuses.Overdue || x.DueDate < today), cancellationToken))
-            throw new ConflictException("Member has overdue loan(s) and cannot collect a reservation.");
+        var member = await LoadAndValidateEligibleMemberAsync(target.MemberId, today, cancellationToken);
+        await EnsureWithinLoanLimitAsync(member, 1, cancellationToken);
+
         var copy = await _db.Copies.SingleAsync(x => x.CopyId == target.AllocatedCopyId.Value, cancellationToken);
         var resource = await _db.Resources.AsNoTracking().SingleAsync(x => x.ResourceId == target.ResourceId, cancellationToken);
+        if (copy.ResourceId != reservation.ResourceId)
+            throw new ConflictException($"Allocated copy {copy.CopyId} does not belong to resource {reservation.ResourceId}.");
         if (resource.Status != DomainConstants.ResourceStatuses.Active || copy.Status != DomainConstants.CopyStatuses.Reserved)
             throw new ConflictException("Allocated copy is not eligible for collection.");
 
+        var hasOpenLoan = await _db.LoanItems.AsNoTracking()
+            .AnyAsync(li => li.CopyId == copy.CopyId && li.Status != DomainConstants.LoanItemStatuses.Closed, cancellationToken);
+        if (hasOpenLoan)
+            throw new ConflictException($"Copy {copy.CopyId} is already checked out.");
+
+        var dueDate = today.AddDays(member.MemberCategory.LoanDurationDays);
         var loan = new Loan { MemberId = member.MemberId, CheckedOutBy = checkedOutByStaffId, CheckoutAt = now };
         _db.Loans.Add(loan);
-        await _db.SaveChangesAsync(cancellationToken);
-        var item = new LoanItem { LoanId = loan.LoanId, CopyId = copy.CopyId,
-            DueDate = today.AddDays(member.MemberCategory.LoanDurationDays), RenewalCount = 0,
-            Status = DomainConstants.LoanItemStatuses.Active };
-        _db.LoanItems.Add(item);
-        copy.Status = DomainConstants.CopyStatuses.Borrowed;
-        reservation.Status = DomainConstants.ReservationStatuses.Collected;
-        reservation.LoanItem = item;
-        reservation.ClosedAt = now;
-        await _db.SaveChangesAsync(cancellationToken);
-        await tx.CommitAsync(cancellationToken);
+
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+            var item = new LoanItem
+            {
+                LoanId = loan.LoanId,
+                CopyId = copy.CopyId,
+                DueDate = dueDate,
+                RenewalCount = 0,
+                Status = DomainConstants.LoanItemStatuses.Active
+            };
+            _db.LoanItems.Add(item);
+            copy.Status = DomainConstants.CopyStatuses.Borrowed;
+            reservation.Status = DomainConstants.ReservationStatuses.Collected;
+            reservation.LoanItem = item;
+            reservation.ClosedAt = now;
+            await _db.SaveChangesAsync(cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException pg && pg.SqlState == PostgresErrorCodes.UniqueViolation)
+        {
+            throw new ConflictException("The reserved copy is already checked out or linked to another loan item.");
+        }
+
+        _logger.LogInformation(
+            "Collected ReservationId {ReservationId} as LoanId {LoanId} (CopyId {CopyId}) for MemberId {MemberId} by StaffId {StaffId}, DueDate {DueDate}.",
+            reservationId, loan.LoanId, copy.CopyId, member.MemberId, checkedOutByStaffId, dueDate);
+
         return await GetByIdAsync(loan.LoanId, cancellationToken);
+    }
+
+    private async Task<Member> LoadAndValidateEligibleMemberAsync(int memberId, DateOnly today, CancellationToken cancellationToken)
+    {
+        var member = await _db.Members
+            .Include(m => m.MemberCategory)
+            .FirstOrDefaultAsync(m => m.MemberId == memberId, cancellationToken)
+            ?? throw new NotFoundException($"Member {memberId} was not found.");
+
+        if (member.Status != DomainConstants.MemberStatuses.Active)
+        {
+            throw new ConflictException($"Member {member.MemberId} is {member.Status} and cannot borrow.");
+        }
+
+        // BR-32: block borrowing/collection if the member has any Overdue loan (or any past-due open loan not yet flagged by job).
+        var hasOverdue = await _db.LoanItems
+            .AnyAsync(
+                li => li.Loan.MemberId == member.MemberId &&
+                      (li.Status == DomainConstants.LoanItemStatuses.Overdue ||
+                       (li.Status != DomainConstants.LoanItemStatuses.Closed && li.DueDate < today)),
+                cancellationToken);
+
+        if (hasOverdue)
+        {
+            throw new ConflictException($"Member {member.MemberId} has overdue loan(s) and cannot borrow until returned.");
+        }
+
+        return member;
+    }
+
+    private async Task EnsureWithinLoanLimitAsync(Member member, int requestedCount, CancellationToken cancellationToken)
+    {
+        var openLoansCount = await _db.LoanItems
+            .CountAsync(
+                li => li.Loan.MemberId == member.MemberId &&
+                      li.Status != DomainConstants.LoanItemStatuses.Closed,
+                cancellationToken);
+
+        if (openLoansCount + requestedCount > member.MemberCategory.MaxLoans)
+        {
+            throw new ConflictException(
+                $"Limit of {member.MemberCategory.MaxLoans} loans exceeded (open: {openLoansCount}, requested: {requestedCount}).");
+        }
     }
 
     public async Task<LoanReceiptDto> GetByIdAsync(

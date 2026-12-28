@@ -1,16 +1,17 @@
 using Library.Application.Interfaces;
+using Library.Infrastructure.BackgroundJobs;
 using Library.Infrastructure.Data;
 using Library.Infrastructure.Services;
-using Library.Infrastructure.BackgroundJobs;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace Library.Infrastructure;
 
 /// <summary>
 /// Registers PostgreSQL persistence (EF Core 8 + Npgsql), database health checks,
-/// JWT token generation, authentication, staff management, and core infrastructure services.
+/// JWT token generation, authentication, staff management, MailKit SMTP, background jobs, and core services.
 /// </summary>
 public static class DependencyInjection
 {
@@ -20,7 +21,11 @@ public static class DependencyInjection
     {
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
-        services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
+        services.AddSingleton<IValidateOptions<SmtpOptions>, SmtpOptionsValidator>();
+        services.AddOptions<SmtpOptions>()
+            .Bind(configuration.GetSection(SmtpOptions.SectionName))
+            .ValidateOnStart();
+        services.Configure<BackgroundJobsOptions>(configuration.GetSection(BackgroundJobsOptions.SectionName));
         services.AddSingleton<IEmailSender, SmtpEmailSender>();
 
         services.Configure<JwtTokenSettings>(configuration.GetSection(JwtTokenSettings.SectionName));
@@ -44,6 +49,7 @@ public static class DependencyInjection
         services.AddScoped<IReservationAllocationService, ReservationAllocationService>();
         services.AddScoped<INotificationService, NotificationDeliveryService>();
         services.AddScoped<IOverdueProcessingService, OverdueProcessingService>();
+        services.AddScoped<IOverdueQueryService, OverdueQueryService>();
         services.AddHostedService<ReservationExpiryJob>();
         services.AddHostedService<OverdueProcessingJob>();
         services.AddHostedService<NotificationDispatchJob>();

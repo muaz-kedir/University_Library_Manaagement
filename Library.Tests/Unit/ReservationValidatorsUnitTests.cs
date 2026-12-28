@@ -18,8 +18,11 @@ public sealed class ReservationValidatorsUnitTests
     [InlineData("Desk cancelled", true)]
     [InlineData("", false)]
     [InlineData("   ", false)]
-    public void ValidatesCancellationReason(string reason, bool valid)
-        => Assert.Equal(valid, new CancelReservationRequestValidator().Validate(new CancelReservationRequestDto { Reason = reason }).IsValid);
+    [InlineData(" leading space", false)]
+    [InlineData("trailing space ", false)]
+    [InlineData(null, false)]
+    public void ValidatesCancellationReason(string? reason, bool valid)
+        => Assert.Equal(valid, new CancelReservationRequestValidator().Validate(new CancelReservationRequestDto { Reason = reason! }).IsValid);
 
     [Fact]
     public void CancellationReasonMatchesSchemaLimit()
@@ -35,4 +38,17 @@ public sealed class ReservationValidatorsUnitTests
     [InlineData(1, 101, false)]
     public void ValidatesPagination(int page, int pageSize, bool valid)
         => Assert.Equal(valid, new ReservationListQueryValidator().Validate(new ReservationListQueryDto { Page = page, PageSize = pageSize }).IsValid);
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData("", true)]
+    [InlineData("   ", true)]
+    [InlineData("Waiting", true)]
+    [InlineData("Allocated", true)]
+    [InlineData("Collected", true)]
+    [InlineData("Expired", true)]
+    [InlineData("Cancelled", true)]
+    [InlineData("Unknown", false)]
+    public void ValidatesStatusFilter(string? status, bool valid)
+        => Assert.Equal(valid, new ReservationListQueryValidator().Validate(new ReservationListQueryDto { Status = status }).IsValid);
 }
