@@ -11,7 +11,8 @@ public sealed record EmailMessage(
 
 /// <summary>
 /// Abstraction for outbound email notifications (OverdueReminder, HoldAvailable, HoldExpired).
-/// Concrete MailKit/SMTP delivery and retry workflows are implemented in later phases.
+/// Concrete SMTP delivery is implemented in Infrastructure. Notification persistence and retries
+/// are coordinated by the notification service so no SMTP secrets enter application code.
 /// </summary>
 public interface IEmailSender
 {

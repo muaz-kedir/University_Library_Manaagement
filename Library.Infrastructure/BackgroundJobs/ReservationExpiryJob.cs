@@ -11,7 +11,7 @@ public sealed class ReservationExpiryJob(IServiceScopeFactory scopeFactory, ILog
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromHours(1));
-        while (await timer.WaitForNextTickAsync(stoppingToken))
+        do
         {
             try
             {
@@ -21,6 +21,6 @@ public sealed class ReservationExpiryJob(IServiceScopeFactory scopeFactory, ILog
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { return; }
             catch (Exception ex) { logger.LogError(ex, "Reservation expiry job failed."); }
-        }
+        } while (await timer.WaitForNextTickAsync(stoppingToken));
     }
 }

@@ -20,6 +20,8 @@ public static class DependencyInjection
     {
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+        services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
+        services.AddSingleton<IEmailSender, SmtpEmailSender>();
 
         services.Configure<JwtTokenSettings>(configuration.GetSection(JwtTokenSettings.SectionName));
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
@@ -40,7 +42,11 @@ public static class DependencyInjection
         services.AddScoped<IReturnService, ReturnService>();
         services.AddScoped<IReservationService, ReservationService>();
         services.AddScoped<IReservationAllocationService, ReservationAllocationService>();
+        services.AddScoped<INotificationService, NotificationDeliveryService>();
+        services.AddScoped<IOverdueProcessingService, OverdueProcessingService>();
         services.AddHostedService<ReservationExpiryJob>();
+        services.AddHostedService<OverdueProcessingJob>();
+        services.AddHostedService<NotificationDispatchJob>();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(connectionString))
