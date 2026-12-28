@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "Library.Api/appsettings.json": {
-    "mtime": 1797806869.56533,
-    "ast_hash": "ccfdd49593ed5d6ef0e090724490f7a9",
+    "mtime": 1798492446.7131505,
+    "ast_hash": "c41b94083c7f763d2ee5dd4ff18e7188",
     "semantic_hash": ""
   },
   "Library.Application/Common/PagedResult.cs": {
@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/IEmailSender.cs": {
-    "mtime": 1797806834.3793342,
-    "ast_hash": "fbf1526af651dda9fe97f9add738124a",
+    "mtime": 1798492203.4462652,
+    "ast_hash": "1cf0ad4ef4faa463a52848b38a813c43",
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/IPasswordHasher.cs": {
@@ -360,13 +360,13 @@
     "semantic_hash": ""
   },
   "Library.Infrastructure/DependencyInjection.cs": {
-    "mtime": 1797880437.7083561,
-    "ast_hash": "9ca5bd3ac9fa77570ca93c0bdb748fde",
+    "mtime": 1798492446.5781524,
+    "ast_hash": "db2b0f3da50d2e36180a9e61d3668bfa",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Library.Infrastructure.csproj": {
-    "mtime": 1797808473.2378805,
-    "ast_hash": "d40b8070bc7b2fc122918c74edbd3e8b",
+    "mtime": 1798492614.816647,
+    "ast_hash": "e5a75a801eb23756821495d2233af8f6",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/BCryptPasswordHasher.cs": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "Library.Tests/Fixtures/ApiFoundationFactory.cs": {
-    "mtime": 1797880400.1653051,
-    "ast_hash": "8ce219dd53430f6c0015165dc4d7bec1",
+    "mtime": 1798492446.8311486,
+    "ast_hash": "a589ddb29c05f982527e3994c3e7bb35",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/ApiFoundationIntegrationTests.cs": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1797880587.63556,
-    "ast_hash": "97ce4e827f90877bf5c31ce6a1dee7a0",
+    "mtime": 1798493057.9471474,
+    "ast_hash": "3db13cc307e31056f665d456d71cb93c",
     "semantic_hash": ""
   },
   "README.md": {
@@ -810,8 +810,8 @@
     "semantic_hash": ""
   },
   "Library.Tests/Integration/CopyManagementIntegrationTests.cs": {
-    "mtime": 1797864264.2390466,
-    "ast_hash": "b09ee883278b61b9257e8c239e1b7dc9",
+    "mtime": 1797973372.835654,
+    "ast_hash": "cf795ad59b65f99b2115eb081a710c88",
     "semantic_hash": ""
   },
   "Library.Tests/Unit/CopyValidatorsUnitTests.cs": {
@@ -820,8 +820,8 @@
     "semantic_hash": ""
   },
   "docs/architecture/physical-copy-management-and-archiving.md": {
-    "mtime": 1797864264.2400434,
-    "ast_hash": "8e9febdb394ea3c89ea7868b7c8afa79",
+    "mtime": 1797973372.8365998,
+    "ast_hash": "0d500cf82eb011e1d5bf6bce1d86e998",
     "semantic_hash": ""
   },
   "Library.Api/Controllers/MembersController.cs": {
@@ -865,43 +865,303 @@
     "semantic_hash": ""
   },
   "Library.Api/Controllers/LoansController.cs": {
-    "mtime": 1797880437.7623563,
+    "mtime": 1797969531.8391044,
     "ast_hash": "ecaf1129ec638cc1c1c202470695b54b",
     "semantic_hash": ""
   },
   "Library.Application/DTOs/Loans/LoanDtos.cs": {
-    "mtime": 1797880416.6913276,
+    "mtime": 1797969531.8393755,
     "ast_hash": "a25cc4c5ce7818acc148841eb39c3b10",
     "semantic_hash": ""
   },
   "Library.Application/Interfaces/ILoanService.cs": {
-    "mtime": 1797880416.7943277,
-    "ast_hash": "990eea96ea427298172efb58e0b1af29",
+    "mtime": 1798388058.4098358,
+    "ast_hash": "6db0b9e6d0251e788902af70abd265b7",
     "semantic_hash": ""
   },
   "Library.Application/Validators/LoanValidators.cs": {
-    "mtime": 1797880416.874328,
+    "mtime": 1797969531.8404198,
     "ast_hash": "c8ed763a88676907fde6e3891651d893",
     "semantic_hash": ""
   },
   "Library.Infrastructure/Services/LoanService.cs": {
-    "mtime": 1797880437.6133559,
-    "ast_hash": "fcfbebebbf279a8e8ce96e3484b1cb2c",
+    "mtime": 1798492333.3968327,
+    "ast_hash": "eb4c5b107a9018372469a7dc20005f37",
     "semantic_hash": ""
   },
   "Library.Tests/Integration/BorrowingCheckoutIntegrationTests.cs": {
-    "mtime": 1797880463.9283917,
+    "mtime": 1797969531.842062,
     "ast_hash": "12cc08f6c9941ca24b7eefc97bfeb7e4",
     "semantic_hash": ""
   },
   "Library.Tests/Unit/LoanValidatorsUnitTests.cs": {
-    "mtime": 1797880463.8063917,
+    "mtime": 1797969531.8427072,
     "ast_hash": "c85df22db70bfca6a5c3c6291b6185c7",
     "semantic_hash": ""
   },
   "docs/architecture/borrowing-and-checkout.md": {
-    "mtime": 1797880587.5005598,
+    "mtime": 1797969531.8430662,
     "ast_hash": "81c55976e859e235a26e85e5f11549ed",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/CopyResolutionsController.cs": {
+    "mtime": 1797973372.8309116,
+    "ast_hash": "41e5644af6ba5e9ff1c3eee92f5fe503",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/OverdueController.cs": {
+    "mtime": 1798492446.5201533,
+    "ast_hash": "40297e3734e89e709b382a259bfae0ea",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/RenewalsController.cs": {
+    "mtime": 1797972261.5740469,
+    "ast_hash": "5ac18366174b9bd02a90ae8080ee1261",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/ReservationsController.cs": {
+    "mtime": 1798492333.1768875,
+    "ast_hash": "9f23370acbcfff4e77f2405ddc701c93",
+    "semantic_hash": ""
+  },
+  "Library.Api/Controllers/ReturnsController.cs": {
+    "mtime": 1797972261.5741727,
+    "ast_hash": "13a1a33695b0fe073e70a4722c502536",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/CopyResolutions/CopyResolutionDtos.cs": {
+    "mtime": 1797973372.8309116,
+    "ast_hash": "3d8b944c934a01f79255c660dd512890",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Overdue/OverdueDtos.cs": {
+    "mtime": 1798492446.2471576,
+    "ast_hash": "32906c87a7ff581e8ff2181dd32d4d84",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Renewals/RenewalDtos.cs": {
+    "mtime": 1797972261.5743184,
+    "ast_hash": "c66d67297a41df310ab928ec0db2bf97",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Reservations/ReservationDtos.cs": {
+    "mtime": 1798492286.343512,
+    "ast_hash": "630eebc783ba2555fa27fca51ffb5712",
+    "semantic_hash": ""
+  },
+  "Library.Application/DTOs/Returns/ReturnDtos.cs": {
+    "mtime": 1797972261.5743184,
+    "ast_hash": "912a52a6219b14af99f14cbeb2461556",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/ICopyResolutionService.cs": {
+    "mtime": 1797973372.8310819,
+    "ast_hash": "be99733cbc22bfa614f3fc8dfc170e33",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/INotificationService.cs": {
+    "mtime": 1798492203.4466815,
+    "ast_hash": "a4f423d2796473c5372ddedb4ab37445",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IOverdueProcessingService.cs": {
+    "mtime": 1798492203.4470797,
+    "ast_hash": "bf3b60bd5934f738359bc6ff78492113",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IOverdueQueryService.cs": {
+    "mtime": 1798492446.3821554,
+    "ast_hash": "03c66f05a23b78cb8e44f7e397ab4aba",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IRenewalService.cs": {
+    "mtime": 1797972261.574627,
+    "ast_hash": "2b5b9751a5bc27488dfcef3c95a13699",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IReservationAllocationService.cs": {
+    "mtime": 1798388058.410248,
+    "ast_hash": "6a8d05b86699894f1129d47747c4b3fa",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IReservationService.cs": {
+    "mtime": 1798492286.4255111,
+    "ast_hash": "5cf5ed3388f02048a5dfe30bb2b617a5",
+    "semantic_hash": ""
+  },
+  "Library.Application/Interfaces/IReturnService.cs": {
+    "mtime": 1797972261.5747228,
+    "ast_hash": "9a04d0dbb24f2e31a7e7d55e32ef21c9",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/CopyResolutionValidators.cs": {
+    "mtime": 1797973372.8325474,
+    "ast_hash": "aab1d1dc00ee755ce135dcfef9bd135d",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/OverdueValidators.cs": {
+    "mtime": 1798492446.3111565,
+    "ast_hash": "1c57c90e4c14d140af22538bd2a85e4a",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/RenewalValidators.cs": {
+    "mtime": 1797972261.5748336,
+    "ast_hash": "a83f1bc0d80cb61065cc509606707a44",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/ReservationValidators.cs": {
+    "mtime": 1798492286.5435095,
+    "ast_hash": "c3035c8e8afc7cb1b8eafd39377b5ed5",
+    "semantic_hash": ""
+  },
+  "Library.Application/Validators/ReturnValidators.cs": {
+    "mtime": 1797972261.574935,
+    "ast_hash": "f866f4903b9517e2630dba52a9ce306b",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/BackgroundJobs/BackgroundJobsOptions.cs": {
+    "mtime": 1798492416.8616087,
+    "ast_hash": "2883319478754daf846db1e2d79aa468",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/BackgroundJobs/NotificationDispatchJob.cs": {
+    "mtime": 1798492416.9156077,
+    "ast_hash": "00a47078e6412bc4f4aec61d823aff4e",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/BackgroundJobs/OverdueProcessingJob.cs": {
+    "mtime": 1798492417.0716054,
+    "ast_hash": "4b4ec15a84efa5154e83288bc5a4a2ef",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/BackgroundJobs/ReservationExpiryJob.cs": {
+    "mtime": 1798492416.9896066,
+    "ast_hash": "f73245ca5e94f0ab7bfd9be818146767",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/CopyResolutionService.cs": {
+    "mtime": 1797973372.8341153,
+    "ast_hash": "36229cad33e39cd710539816c58f92ec",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/NotificationDeliveryService.cs": {
+    "mtime": 1798492380.9971592,
+    "ast_hash": "bcdf3ed879814027bf4d1922b33a2179",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/NotificationMessageFactory.cs": {
+    "mtime": 1798492381.0541582,
+    "ast_hash": "9ded1ef14b4251463e748c98e1d0af55",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/OverdueProcessingService.cs": {
+    "mtime": 1798492381.0951576,
+    "ast_hash": "a5f41bfe9a260b07fe798c48d69eee63",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/OverdueQueryService.cs": {
+    "mtime": 1798492446.4491544,
+    "ast_hash": "d7d3c94a7e0fd030684756e9896de221",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/RenewalService.cs": {
+    "mtime": 1797972261.5753474,
+    "ast_hash": "67f59cdcec48642aea7fe18001882def",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/ReservationAllocationService.cs": {
+    "mtime": 1798492333.2398865,
+    "ast_hash": "7ce8833ad44c8554935a098000598578",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/ReservationService.cs": {
+    "mtime": 1798492333.3368852,
+    "ast_hash": "d49fc82ca81ad7ff557c804a07412ff3",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/ReturnService.cs": {
+    "mtime": 1798388058.412534,
+    "ast_hash": "a766578ffac596ffc75262f227199636",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/SmtpEmailSender.cs": {
+    "mtime": 1798492381.200156,
+    "ast_hash": "f9bb36e04a42cd1871ccf3d68d1fc1b1",
+    "semantic_hash": ""
+  },
+  "Library.Infrastructure/Services/SmtpOptions.cs": {
+    "mtime": 1798492381.140157,
+    "ast_hash": "60edf07e6003e2cd32769ab8296ee2d7",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/LoanRenewalIntegrationTests.cs": {
+    "mtime": 1797972261.575916,
+    "ast_hash": "0800b359ca14bf34596901ac0d6d90b1",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/NotificationDeliveryIntegrationTests.cs": {
+    "mtime": 1798492514.8034081,
+    "ast_hash": "204086c55bc8e23adea23c6e675ea2c7",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/OverdueProcessingIntegrationTests.cs": {
+    "mtime": 1798492514.8904073,
+    "ast_hash": "2cc482cc3fbbca6c927430da3db6fc9e",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/ReservationManagementIntegrationTests.cs": {
+    "mtime": 1798492514.717409,
+    "ast_hash": "5a2aa3c7cb7d6fd985a1781268ecfecf",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Integration/ReturnProcessingIntegrationTests.cs": {
+    "mtime": 1797972261.5762098,
+    "ast_hash": "bd1853d90e7cf6856e330c10a66f9216",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/NotificationMessageFactoryTests.cs": {
+    "mtime": 1798492514.5414107,
+    "ast_hash": "4d5d37e8f87c163f3e2448bb17264326",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/OverdueAndJobUnitTests.cs": {
+    "mtime": 1798492514.62141,
+    "ast_hash": "2be467027bd9c8cabc32aa8b420b2fdd",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/RenewalValidatorsUnitTests.cs": {
+    "mtime": 1797972261.5762098,
+    "ast_hash": "6a65d43c00a9eb73bfef8a433363045c",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/ReservationValidatorsUnitTests.cs": {
+    "mtime": 1798492514.4784112,
+    "ast_hash": "65050a1fccee431adf5141e2ab09aa71",
+    "semantic_hash": ""
+  },
+  "Library.Tests/Unit/ReturnValidatorsUnitTests.cs": {
+    "mtime": 1797972261.5763998,
+    "ast_hash": "9189c2a08f7cb55220d3e18a853f7262",
+    "semantic_hash": ""
+  },
+  "docs/architecture/email-notifications.md": {
+    "mtime": 1798493057.7811475,
+    "ast_hash": "fddbc5fd212e0650a89c7a7462f7f2f2",
+    "semantic_hash": ""
+  },
+  "docs/architecture/loan-renewal-management.md": {
+    "mtime": 1797972261.5765612,
+    "ast_hash": "d2d0856fb11d7b09cfb36e5867f19244",
+    "semantic_hash": ""
+  },
+  "docs/architecture/reservation-management.md": {
+    "mtime": 1798493057.7181478,
+    "ast_hash": "956b3d8eb33de8eacf27361cbb172de1",
+    "semantic_hash": ""
+  },
+  "docs/architecture/return-processing-and-copy-conditions.md": {
+    "mtime": 1798388058.4134233,
+    "ast_hash": "4ba11b5bab66ab08bd39e698e0b4e32e",
     "semantic_hash": ""
   }
 }

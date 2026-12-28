@@ -44,6 +44,8 @@ public sealed class ApiFoundationFactory : WebApplicationFactory<Program>
         var settings = new Dictionary<string, string?>
         {
             ["Database:SeedOnStartup"] = "false",
+            ["BackgroundJobs:Enabled"] = "false",
+            ["Smtp:Enabled"] = "false",
             ["Jwt:Issuer"] = "HaramayaULMS.Test",
             ["Jwt:Audience"] = "HaramayaULMS.Test.Staff",
             ["Jwt:SecretKey"] = "ThisIsOnlyATestSigningKeyWithMoreThan32Chars!",

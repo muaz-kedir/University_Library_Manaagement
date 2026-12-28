@@ -67,7 +67,7 @@
   "65": "RenewalRequest",
   "66": "ArchitectureDependencyTests",
   "67": "API Conventions",
-  "68": "Architecture Overview \u2014 University Library Management System",
+  "68": "Architecture Overview — University Library Management System",
   "69": "Dependency Rules",
   "70": "LibrarySettings",
   "71": "MemberCategory",
@@ -84,7 +84,7 @@
   "82": "MVC Responsibilities in ULMS",
   "83": "Project Structure",
   "84": "Request Flow",
-  "85": "ULMS Frontend (`View` Layer \u2014 Placeholder)",
+  "85": "ULMS Frontend (`View` Layer — Placeholder)",
   "86": "AuthorizationPolicies.cs",
   "87": "CorsOptions.cs",
   "88": "README.md",
@@ -117,5 +117,11 @@
   "115": "xunit.runner.visualstudio (2.8.2)",
   "116": "ProducesResponseType",
   "117": "Microsoft.NET.Sdk.Web",
-  "118": "Theory"
+  "118": "Theory",
+  "119": "ReservationExpiryJob",
+  "120": "Loan",
+  "121": "PublicCatalogService",
+  "122": "Prompt 12 - Reservation Management (Stabilized)",
+  "123": "INotificationService",
+  "124": "SystemClock"
 }

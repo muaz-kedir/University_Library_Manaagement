@@ -15,8 +15,19 @@ public sealed class ReservationsController(IReservationService reservations) : A
 {
     [HttpGet]
     [ProducesResponseType(typeof(PagedResult<ReservationDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PagedResult<ReservationDto>>> List([FromQuery] ReservationListQueryDto query, CancellationToken cancellationToken)
         => Ok(await reservations.ListAsync(query, cancellationToken));
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ReservationDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ReservationDto>> GetById(int id, CancellationToken cancellationToken)
+        => Ok(await reservations.GetByIdAsync(id, cancellationToken));
 
     [HttpPost]
     [ProducesResponseType(typeof(ReservationDto), StatusCodes.Status201Created)]
@@ -29,7 +40,7 @@ public sealed class ReservationsController(IReservationService reservations) : A
     {
         var staffId = GetStaffId();
         var result = await reservations.CreateAsync(request, staffId, cancellationToken);
-        return CreatedAtAction(nameof(List), new { memberId = result.MemberId }, result);
+        return CreatedAtAction(nameof(GetById), new { id = result.ReservationId }, result);
     }
 
     [HttpPut("{id:int}/cancel")]
@@ -43,12 +54,12 @@ public sealed class ReservationsController(IReservationService reservations) : A
         => Ok(await reservations.CancelAsync(id, request, cancellationToken));
 
     [HttpPost("{id:int}/collect")]
-    [ProducesResponseType(typeof(ReservationDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(CollectReservationResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<ReservationDto>> Collect(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<CollectReservationResultDto>> Collect(int id, CancellationToken cancellationToken)
         => Ok(await reservations.CollectAsync(id, GetStaffId(), cancellationToken));
 
     private int GetStaffId()
