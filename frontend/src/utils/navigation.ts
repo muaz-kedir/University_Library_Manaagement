@@ -82,10 +82,10 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'configuration',
     label: 'Settings & Lookups',
     path: '/admin/settings',
-    section: 'Administration',
-    allowedRoles: ['Manager'],
+    section: 'Operations',
+    allowedRoles: ['Manager', 'Assistant'],
     description: 'Resource types, subject categories, member categories, and collection window.',
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'staff',
