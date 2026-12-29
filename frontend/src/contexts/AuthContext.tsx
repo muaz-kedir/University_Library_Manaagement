@@ -15,6 +15,7 @@ import { clearSession, getExpirationMs, isSessionExpired, loadSession, saveSessi
 export interface AuthContextValue {
   user: StaffProfile | null;
   accessToken: string | null;
+  expiresAtUtc: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   sessionExpired: boolean;
@@ -157,6 +158,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       accessToken,
+      expiresAtUtc,
       isAuthenticated: Boolean(user && accessToken),
       isLoading,
       sessionExpired,
@@ -165,7 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearSessionExpiredNotice,
       hasRole,
     }),
-    [user, accessToken, isLoading, sessionExpired, login, logout, clearSessionExpiredNotice, hasRole],
+    [user, accessToken, expiresAtUtc, isLoading, sessionExpired, login, logout, clearSessionExpiredNotice, hasRole],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
