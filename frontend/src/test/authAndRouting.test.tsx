@@ -85,6 +85,7 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
     expect(await screen.findByRole('heading', { name: 'Welcome, Selamawit Bekele' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Reports & Statistics/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Staff Accounts/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Catalog & Copies/i })).not.toHaveTextContent('Soon');
     expect(sessionStorage.getItem('ulms.staff.session')).toContain('test-jwt-token');
   });
 

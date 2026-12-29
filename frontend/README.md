@@ -80,4 +80,10 @@ The JWT session (`accessToken` + `expiresAtUtc`) is held in React state and pers
 | **Library Assistant** (`Assistant`) | Dashboard, Catalog & Copies, Members, Circulation, Reservations | Operations routes only; `/admin/*` redirects to `/forbidden` (`403`) |
 | **Library Manager** (`Manager`) | All Operations + Damaged & Lost, Reports & Statistics, Settings & Lookups, Staff Accounts | Full Operations + Administration access |
 
-> Only Login, Loading, Unauthorized/Forbidden (`403`), Not Found (`404`), Dashboard, and role-aware placeholder routes are implemented in Prompt 15. Domain modules will be added in subsequent prompts.
+> Login, Loading, Unauthorized/Forbidden (`403`), Not Found (`404`), Dashboard, and role-aware placeholder routes were implemented in Prompt 15. Resource, author, public-catalog, and physical-copy workflows are now integrated as described below; other domain routes remain placeholders.
+
+## Resource Catalog and Physical Copies
+
+The Task 19/20 staff workspace uses the existing `/api/v1/resources`, `/api/v1/authors`, and `/api/v1/copies` APIs. Resource and author writes, author associations, copy registration, and copy metadata updates are available to both `Assistant` and `Manager`. Resource archival is `StaffOnly`; permanent resource deletion is shown only to `Manager` and remains enforced by the API. Copy status is intentionally read-only here because the backend changes it through circulation or Manager resolution workflows.
+
+The anonymous `/public-catalog` route uses the existing public catalog search and detail endpoints. Those endpoints accept resource-type and subject-category IDs but do not expose public lookup options; the page documents this limitation and provides optional ID filters rather than inventing public lookup data. Binary cover upload is also not exposed by the current API; staff can only submit the schema-backed `CoverImagePath` value. No mock catalog data is used.

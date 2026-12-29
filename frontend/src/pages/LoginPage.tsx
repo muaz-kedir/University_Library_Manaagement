@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../types/auth';
@@ -221,6 +221,9 @@ export function LoginPage() {
               {isSubmitting ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
+          <p className="login-public-link">
+            Looking for library resources? <Link to="/public-catalog">Browse the public catalog</Link>
+          </p>
         </div>
       </main>
     </div>

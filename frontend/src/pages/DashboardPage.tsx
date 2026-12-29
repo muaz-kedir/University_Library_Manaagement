@@ -23,7 +23,7 @@ export function DashboardPage() {
           <div>
             <h2 style={{ margin: 0, fontSize: '1.1rem' }}>Staff Workspace Foundation</h2>
             <p style={{ margin: '0.25rem 0 0', color: 'var(--color-ink-secondary)', fontSize: '0.9rem' }}>
-              Authentication, session handling, and role-aware navigation are active. Domain modules will be enabled in subsequent prompts.
+              Authentication, session handling, and role-aware navigation are active. Catalog and copy workflows are available to staff.
             </p>
           </div>
           <span className={`pill ${isManager ? 'pill-info' : 'pill-success'}`}>
@@ -41,7 +41,7 @@ export function DashboardPage() {
             <article key={item.key} className="module-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                 <h3>{item.label}</h3>
-                <span className="pill pill-neutral">Planned</span>
+                <span className={`pill ${item.implemented ? 'pill-success' : 'pill-neutral'}`}>{item.implemented ? 'Available' : 'Planned'}</span>
               </div>
               <p>{item.description}</p>
             </article>
