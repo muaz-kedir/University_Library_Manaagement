@@ -38,8 +38,8 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/members',
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
-    description: 'Member registration, contact updates, and suspension workflow.',
-    implemented: false,
+    description: 'Member registration, contact updates, category assignment, and status history.',
+    implemented: true,
   },
   {
     key: 'circulation',
@@ -47,8 +47,8 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/circulation',
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
-    description: 'Multi-copy borrowing, renewals, returns, and overdue follow-up.',
-    implemented: false,
+    description: 'Multi-copy borrowing, renewals, returns, copy condition, and overdue follow-up.',
+    implemented: true,
   },
   {
     key: 'reservations',

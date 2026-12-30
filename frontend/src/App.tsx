@@ -1,7 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './layouts/AppLayout';
+import { CirculationPage } from './pages/CirculationPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ForbiddenPage } from './pages/ForbiddenPage';
+import { LoanDetailPage } from './pages/LoanDetailPage';
 import { LoginPage } from './pages/LoginPage';
 import { AuthorsPage } from './features/catalog/AuthorsPage';
 import { PublicCatalogPage } from './features/catalog/PublicCatalogPage';
