@@ -1,6 +1,6 @@
 # ULMS Frontend (`React + TypeScript + Vite`)
 
-Staff-facing frontend foundation for the **Haramaya University Library Management System (ULMS)** implementing **Prompt 15 — React Frontend Foundation & Authentication**.
+Staff-facing frontend for the **Haramaya University Library Management System (ULMS)**.
 
 ## Technology Stack
 
@@ -22,7 +22,8 @@ frontend/
     contexts/     # AuthContext (session bootstrap, login, logout, expiry timer)
     hooks/        # useAuth()
     layouts/      # AppLayout (responsive #174A38 sidebar, top bar, role-aware nav)
-    pages/        # LoginPage, DashboardPage, ModulePlaceholderPage, ForbiddenPage, NotFoundPage
+    pages/        # LoginPage, DashboardPage, ForbiddenPage, NotFoundPage
+      features/   # Catalog/copies, staff, settings, members, circulation, reservations, resolutions, reports
     routes/       # ProtectedRoute (auth + role guards)
     services/     # authService (POST /auth/login, GET /auth/me)
     styles/       # Design tokens and responsive layout styles
@@ -80,10 +81,16 @@ The JWT session (`accessToken` + `expiresAtUtc`) is held in React state and pers
 | **Library Assistant** (`Assistant`) | Dashboard, Catalog & Copies, Members, Circulation, Reservations | Operations routes only; `/admin/*` redirects to `/forbidden` (`403`) |
 | **Library Manager** (`Manager`) | All Operations + Damaged & Lost, Reports & Statistics, Settings & Lookups, Staff Accounts | Full Operations + Administration access |
 
-> Login, Loading, Unauthorized/Forbidden (`403`), Not Found (`404`), Dashboard, and role-aware placeholder routes were implemented in Prompt 15. Resource, author, public-catalog, and physical-copy workflows are now integrated as described below; other domain routes remain placeholders.
+> Login, Loading, Unauthorized/Forbidden (`403`), Not Found (`404`), Dashboard, and role-aware module routes use the existing authentication and navigation shell.
 
 ## Resource Catalog and Physical Copies
 
 The Task 19/20 staff workspace uses the existing `/api/v1/resources`, `/api/v1/authors`, and `/api/v1/copies` APIs. Resource and author writes, author associations, copy registration, and copy metadata updates are available to both `Assistant` and `Manager`. Resource archival is `StaffOnly`; permanent resource deletion is shown only to `Manager` and remains enforced by the API. Copy status is intentionally read-only here because the backend changes it through circulation or Manager resolution workflows.
 
 The anonymous `/public-catalog` route uses the existing public catalog search and detail endpoints. Those endpoints accept resource-type and subject-category IDs but do not expose public lookup options; the page documents this limitation and provides optional ID filters rather than inventing public lookup data. Binary cover upload is also not exposed by the current API; staff can only submit the schema-backed `CoverImagePath` value. No mock catalog data is used.
+
+## Staff Operations and Administration
+
+The staff workspace also integrates the existing `/api/v1` APIs for staff accounts, settings/lookups, members/status history, loans/renewals/returns/overdue items, reservations, and Manager copy resolutions. Manager-only pages remain nested under the existing route guard; the backend remains authoritative for eligibility, FIFO, overdue, and copy-state rules. See the page service files under `src/features/*` for the endpoints consumed.
+
+Detailed oversight report endpoints are not present in the current backend. Reports & Statistics therefore displays only live counts returned by the existing dashboard APIs and explicitly identifies detailed reports/date ranges/exports as a backend dependency; it does not fabricate report data.

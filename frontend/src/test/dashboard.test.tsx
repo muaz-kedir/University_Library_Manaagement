@@ -211,7 +211,7 @@ describe('ULMS Task 17 — Staff Dashboard & Role-Aware Overview', () => {
     expect(screen.getAllByText('Unavailable')).toHaveLength(6);
   });
 
-  it('distinguishes clickable available modules from coming-soon modules without duplicate labels', async () => {
+  it('links dashboard cards to implemented modules without coming-soon labels', async () => {
     seedAuthenticatedSession('Assistant');
     mockBackendCounts();
 
@@ -231,8 +231,9 @@ describe('ULMS Task 17 — Staff Dashboard & Role-Aware Overview', () => {
     expect(catalogLink).toHaveAttribute('href', '/catalog');
     expect(within(catalogLink).queryByText('Coming soon')).not.toBeInTheDocument();
 
-    expect(within(modulesSection).queryByRole('link', { name: /Members/i })).not.toBeInTheDocument();
-    expect(within(modulesSection).getAllByText('Coming soon')).toHaveLength(3);
+    expect(within(modulesSection).getByRole('link', { name: /Members/i })).toHaveAttribute('href', '/members');
+    expect(within(modulesSection).getByRole('link', { name: /Circulation/i })).toHaveAttribute('href', '/circulation');
+    expect(within(modulesSection).queryByText('Coming soon')).not.toBeInTheDocument();
 
     const overviewSection = screen.getByLabelText('Library overview');
     expect(within(overviewSection).getByRole('link', { name: /Active Resources/i })).toHaveAttribute('href', '/catalog');
