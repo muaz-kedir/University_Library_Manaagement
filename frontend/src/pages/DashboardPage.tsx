@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getAuthorizedNavItems } from '../utils/navigation';
 
@@ -40,8 +41,10 @@ export function DashboardPage() {
           {modules.map((item) => (
             <article key={item.key} className="module-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                <h3>{item.label}</h3>
-                <span className="pill pill-neutral">Planned</span>
+                <h3>{item.implemented ? <Link to={item.path}>{item.label}</Link> : item.label}</h3>
+                <span className={`pill ${item.implemented ? 'pill-success' : 'pill-neutral'}`}>
+                  {item.implemented ? 'Active' : 'Planned'}
+                </span>
               </div>
               <p>{item.description}</p>
             </article>

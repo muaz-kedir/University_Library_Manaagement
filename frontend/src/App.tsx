@@ -1,8 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './layouts/AppLayout';
+import { CirculationPage } from './pages/CirculationPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ForbiddenPage } from './pages/ForbiddenPage';
+import { LoanDetailPage } from './pages/LoanDetailPage';
 import { LoginPage } from './pages/LoginPage';
+import { MemberDetailPage } from './pages/MemberDetailPage';
+import { MembersPage } from './pages/MembersPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
@@ -27,24 +31,10 @@ export function AppRoutes() {
               />
             }
           />
-          <Route
-            path="/members"
-            element={
-              <ModulePlaceholderPage
-                title="Members"
-                description="Register library members, update contact details, and manage suspensions."
-              />
-            }
-          />
-          <Route
-            path="/circulation"
-            element={
-              <ModulePlaceholderPage
-                title="Circulation"
-                description="Process multi-copy checkouts, renewals, returns, and overdue follow-up."
-              />
-            }
-          />
+          <Route path="/members" element={<MembersPage />} />
+          <Route path="/members/:memberId" element={<MemberDetailPage />} />
+          <Route path="/circulation" element={<CirculationPage />} />
+          <Route path="/circulation/loans/:loanId" element={<LoanDetailPage />} />
           <Route
             path="/reservations"
             element={
