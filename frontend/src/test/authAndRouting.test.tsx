@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { AuthProvider } from '../contexts/AuthContext';
 import { authService } from '../services/authService';
+import { dashboardService } from '../services/dashboardService';
 import { ApiError, type LoginResponse, type StaffProfile } from '../types/auth';
 import { saveSession } from '../utils/token';
 
@@ -15,7 +16,18 @@ vi.mock('../services/authService', () => ({
   },
 }));
 
+vi.mock('../services/dashboardService', () => ({
+  dashboardService: {
+    loadSnapshot: vi.fn().mockResolvedValue({
+      metrics: [],
+      loadedAtIso: '2026-12-29T19:00:00Z',
+      failedCount: 0,
+    }),
+  },
+}));
+
 const mockedAuthService = vi.mocked(authService);
+const mockedDashboardService = vi.mocked(dashboardService);
 
 function createProfile(role: 'Manager' | 'Assistant'): StaffProfile {
   return {
@@ -42,6 +54,11 @@ function renderApp(initialEntries: string[] = ['/login']) {
 describe('ULMS Frontend Auth, Routes & RBAC', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    mockedDashboardService.loadSnapshot.mockResolvedValue({
+      metrics: [],
+      loadedAtIso: '2026-12-29T19:00:00Z',
+      failedCount: 0,
+    });
     sessionStorage.clear();
   });
 
