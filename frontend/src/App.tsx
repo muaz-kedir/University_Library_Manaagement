@@ -1,4 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { ConfigurationPage } from './features/configuration/ConfigurationPage';
+import { LookupFormPage } from './features/configuration/LookupFormPage';
+import { MemberCategoryFormPage } from './features/configuration/MemberCategoryFormPage';
 import { AppLayout } from './layouts/AppLayout';
 import { CirculationPage } from './pages/CirculationPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -55,9 +58,34 @@ export function AppRoutes() {
               />
             }
           />
+          <Route path="/admin/settings" element={<ConfigurationPage />} />
 
           {/* Manager-only administrative routes */}
           <Route element={<ProtectedRoute allowedRoles={['Manager']} />}>
+            <Route
+              path="/admin/settings/resource-types/new"
+              element={<LookupFormPage kind="resource-type" mode="create" />}
+            />
+            <Route
+              path="/admin/settings/resource-types/:id/edit"
+              element={<LookupFormPage kind="resource-type" mode="edit" />}
+            />
+            <Route
+              path="/admin/settings/subject-categories/new"
+              element={<LookupFormPage kind="subject-category" mode="create" />}
+            />
+            <Route
+              path="/admin/settings/subject-categories/:id/edit"
+              element={<LookupFormPage kind="subject-category" mode="edit" />}
+            />
+            <Route
+              path="/admin/settings/member-categories/new"
+              element={<MemberCategoryFormPage mode="create" />}
+            />
+            <Route
+              path="/admin/settings/member-categories/:id/edit"
+              element={<MemberCategoryFormPage mode="edit" />}
+            />
             <Route
               path="/admin/resolutions"
               element={
@@ -74,16 +102,6 @@ export function AppRoutes() {
                 <ModulePlaceholderPage
                   title="Reports & Statistics"
                   description="Access the six Manager-only oversight reports across library operations."
-                  managerOnly
-                />
-              }
-            />
-            <Route
-              path="/admin/settings"
-              element={
-                <ModulePlaceholderPage
-                  title="Settings & Lookups"
-                  description="Configure resource types, subject categories, member categories, and collection period."
                   managerOnly
                 />
               }
