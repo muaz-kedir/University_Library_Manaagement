@@ -12,7 +12,6 @@ export interface NavItem {
 
 /**
  * Role-aware navigation matching backend RBAC policies (StaffOnly vs ManagerOnly).
- * Dashboard, Members, and Circulation are active; remaining domain modules land in later tasks.
  */
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -31,7 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
     description: 'Bibliographic resources, authors, and individual physical copies.',
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'members',
