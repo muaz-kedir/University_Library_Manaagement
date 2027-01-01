@@ -57,7 +57,7 @@ export const NAV_ITEMS: NavItem[] = [
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
     description: 'FIFO reservation queues, hold collection, and cancellations.',
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'resolutions',
@@ -66,7 +66,7 @@ export const NAV_ITEMS: NavItem[] = [
     section: 'Administration',
     allowedRoles: ['Manager'],
     description: 'Manager-authorized repair, replacement, and write-off decisions.',
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'reports',
@@ -75,7 +75,7 @@ export const NAV_ITEMS: NavItem[] = [
     section: 'Administration',
     allowedRoles: ['Manager'],
     description: 'Six oversight reports covering inventory, members, circulation, holds, overdue, and resolutions.',
-    implemented: false,
+    implemented: true,
   },
   {
     key: 'configuration',
@@ -93,7 +93,7 @@ export const NAV_ITEMS: NavItem[] = [
     section: 'Administration',
     allowedRoles: ['Manager'],
     description: 'Staff provisioning, role assignments, and account activation.',
-    implemented: false,
+    implemented: true,
   },
 ];
 

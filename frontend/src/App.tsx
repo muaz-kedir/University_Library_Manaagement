@@ -12,7 +12,13 @@ import { AuthorsPage } from './features/catalog/AuthorsPage';
 import { PublicCatalogPage } from './features/catalog/PublicCatalogPage';
 import { StaffCatalogPage } from './features/catalog/StaffCatalogPage';
 import { CopyManagementPage } from './features/copies/CopyManagementPage';
-import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
+import { StaffAccountsPage } from './features/staff/StaffAccountsPage';
+import { SettingsPage } from './features/settings/SettingsPage';
+import { MembersPage } from './features/members/MembersPage';
+import { CirculationPage } from './features/circulation/CirculationPage';
+import { ReservationsPage } from './features/reservations/ReservationsPage';
+import { ResolutionsPage } from './features/resolutions/ResolutionsPage';
+import { ReportsPage } from './features/reports/ReportsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 

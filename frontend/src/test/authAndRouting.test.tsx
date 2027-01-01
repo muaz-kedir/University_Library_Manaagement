@@ -100,9 +100,9 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByRole('heading', { name: 'Welcome, Selamawit Bekele' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Reports & Statistics/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Staff Accounts/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Catalog & Copies/i })).not.toHaveTextContent('Soon');
+    expect(screen.getAllByRole('link', { name: /Reports & Statistics/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /Staff Accounts/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /Catalog & Copies/i }).every((link) => !link.textContent?.includes('Soon'))).toBe(true);
     expect(sessionStorage.getItem('ulms.staff.session')).toContain('test-jwt-token');
   });
 
@@ -140,7 +140,7 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
     expect(screen.queryByRole('link', { name: /Staff Accounts/i })).not.toBeInTheDocument();
   });
 
-  it('allows Manager to access Manager-only placeholder routes', async () => {
+  it('allows Manager to access the reports module and explains the missing detailed report API', async () => {
     saveSession({
       accessToken: 'manager-token',
       expiresAtUtc: new Date(Date.now() + 60 * 60_000).toISOString(),
@@ -149,7 +149,7 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
 
     renderApp(['/admin/reports']);
     expect(await screen.findByRole('heading', { name: 'Reports & Statistics' })).toBeInTheDocument();
-    expect(screen.getByText('Library Manager only')).toBeInTheDocument();
+    expect(screen.getByText(/Detailed reports are not yet available/i)).toBeInTheDocument();
   });
 
   it('detects expired stored session and prompts re-authentication', async () => {
