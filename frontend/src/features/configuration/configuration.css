@@ -1,0 +1,623 @@
+/* Scoped styles for Task 18 — Configuration and Lookup Management */
+
+.page-content:has(> .config-page) {
+  max-width: 1380px;
+  padding: 1.35rem 1.75rem;
+  gap: 1.15rem;
+}
+
+.config-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.config-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.config-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.config-header h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--color-ink-primary);
+}
+
+.config-header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-secondary);
+}
+
+.config-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.config-breadcrumb a {
+  color: var(--color-brand-primary);
+  font-weight: 500;
+}
+
+.config-breadcrumb-current {
+  color: var(--color-ink-primary);
+  font-weight: 600;
+}
+
+/* Segmented pill tabs */
+.config-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.config-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.config-tab:hover {
+  background: var(--color-bg);
+  color: var(--color-ink-primary);
+}
+
+.config-tab[aria-selected='true'] {
+  background: var(--color-brand-primary);
+  color: #ffffff;
+}
+
+/* Panel toolbar */
+.config-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.config-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.config-toolbar-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-ink-primary);
+}
+
+.config-filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.config-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.config-filter-btn:hover {
+  color: var(--color-ink-primary);
+}
+
+.config-filter-btn[aria-pressed='true'] {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-primary);
+}
+
+/* Two-column Figma layout (primary form + contextual info card) */
+.config-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.config-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--color-ink-primary);
+}
+
+.config-card-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-secondary);
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.15rem;
+}
+
+.config-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.config-field-span-2 {
+  grid-column: span 2;
+}
+
+.config-field-select {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.config-field-select:focus {
+  outline: none;
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.config-field-select[aria-invalid='true'] {
+  border-color: var(--color-danger-text);
+}
+
+.config-required {
+  color: var(--color-danger-text);
+  margin-left: 0.18rem;
+}
+
+.config-field-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.config-field-hint {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.config-readonly-value {
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-ink-secondary);
+  font-weight: 500;
+}
+
+.config-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: 0.25rem;
+}
+
+/* Collection period stepper */
+.config-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.config-stepper-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.config-stepper-btn:hover:not(:disabled) {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.config-stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.config-stepper-input {
+  width: 112px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.config-stepper-unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+
+.config-settings-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-tint);
+  border: 1px solid rgba(23, 74, 56, 0.16);
+  margin-top: 1rem;
+}
+
+.config-settings-big {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-brand-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.config-settings-unit {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+
+.config-meta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.82rem;
+}
+
+.config-meta-label {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.config-meta-value {
+  color: var(--color-ink-primary);
+  font-weight: 600;
+}
+
+/* Contextual side info card */
+.config-info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.config-info-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-ink-primary);
+}
+
+.config-info-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+
+.config-info-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--color-ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.config-info-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.config-info-fact {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+}
+
+.config-info-fact span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.config-info-fact strong {
+  font-size: 0.92rem;
+  color: var(--color-ink-primary);
+}
+
+/* Data table */
+.config-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.config-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 520px;
+}
+
+.config-table th {
+  text-align: left;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-secondary);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.config-table td {
+  padding: 0.62rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink-primary);
+  vertical-align: middle;
+}
+
+.config-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.config-table tbody tr:hover {
+  background: #fafcfb;
+}
+
+.config-table-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.config-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.config-th-actions {
+  text-align: right !important;
+}
+
+.config-btn-sm {
+  min-height: 32px;
+  padding: 0.28rem 0.68rem;
+  font-size: 0.8rem;
+}
+
+.config-btn-danger-outline {
+  background: var(--color-surface);
+  border-color: rgba(162, 45, 61, 0.35);
+  color: var(--color-danger-text);
+}
+
+.config-btn-danger-outline:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-text);
+}
+
+/* Alerts & states */
+.config-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.alert-success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: rgba(23, 96, 68, 0.22);
+}
+
+.config-empty {
+  text-align: center;
+  padding: 2.25rem 1.25rem;
+  color: var(--color-ink-secondary);
+}
+
+.config-empty h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--color-ink-primary);
+}
+
+.config-empty p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.config-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0.25rem;
+  color: var(--color-ink-secondary);
+  font-size: 0.9rem;
+}
+
+.config-spinner-sm {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--color-brand-tint);
+  border-top-color: var(--color-brand-primary);
+  border-radius: 50%;
+  animation: ulms-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Confirmation dialog */
+.config-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 39, 32, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 60;
+}
+
+.config-modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: 0 18px 40px rgba(23, 39, 32, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.config-modal h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-ink-primary);
+}
+
+.config-modal p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
+}
+
+.config-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.config-btn-danger {
+  background: var(--color-danger-text);
+  color: #ffffff;
+}
+
+.config-btn-danger:hover:not(:disabled) {
+  background: #872331;
+}
+
+@media (max-width: 960px) {
+  .page-content:has(> .config-page) {
+    padding: 1.25rem 1rem;
+  }
+
+  .config-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .config-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .config-field-span-2 {
+    grid-column: span 1;
+  }
+
+  .config-form-actions {
+    justify-content: stretch;
+  }
+
+  .config-form-actions .btn {
+    flex: 1;
+  }
+}

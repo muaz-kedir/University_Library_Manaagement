@@ -38,7 +38,7 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/members',
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
-    description: 'Member registration, contact updates, and suspension workflow.',
+    description: 'Member registration, contact updates, category assignment, and status history.',
     implemented: true,
   },
   {
@@ -47,7 +47,7 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/circulation',
     section: 'Operations',
     allowedRoles: ['Manager', 'Assistant'],
-    description: 'Multi-copy borrowing, renewals, returns, and overdue follow-up.',
+    description: 'Multi-copy borrowing, renewals, returns, copy condition, and overdue follow-up.',
     implemented: true,
   },
   {
@@ -81,8 +81,8 @@ export const NAV_ITEMS: NavItem[] = [
     key: 'configuration',
     label: 'Settings & Lookups',
     path: '/admin/settings',
-    section: 'Administration',
-    allowedRoles: ['Manager'],
+    section: 'Operations',
+    allowedRoles: ['Manager', 'Assistant'],
     description: 'Resource types, subject categories, member categories, and collection window.',
     implemented: true,
   },
