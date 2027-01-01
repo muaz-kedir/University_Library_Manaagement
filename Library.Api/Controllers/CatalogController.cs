@@ -50,4 +50,28 @@ public sealed class CatalogController : ApiControllerBase
         var detail = await _catalogService.GetByIdAsync(id, cancellationToken);
         return Ok(detail);
     }
+
+    /// <summary>
+    /// Returns active resource types for the anonymous public catalog filter dropdown.
+    /// </summary>
+    [HttpGet("resource-types")]
+    [ProducesResponseType(typeof(IReadOnlyList<PublicFilterOptionDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<PublicFilterOptionDto>>> GetResourceTypes(
+        CancellationToken cancellationToken)
+    {
+        var options = await _catalogService.GetResourceTypesAsync(cancellationToken);
+        return Ok(options);
+    }
+
+    /// <summary>
+    /// Returns active subject categories for the anonymous public catalog filter dropdown.
+    /// </summary>
+    [HttpGet("subject-categories")]
+    [ProducesResponseType(typeof(IReadOnlyList<PublicFilterOptionDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<PublicFilterOptionDto>>> GetSubjectCategories(
+        CancellationToken cancellationToken)
+    {
+        var options = await _catalogService.GetSubjectCategoriesAsync(cancellationToken);
+        return Ok(options);
+    }
 }

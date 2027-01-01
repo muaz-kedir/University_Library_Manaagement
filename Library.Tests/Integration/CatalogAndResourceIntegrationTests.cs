@@ -159,6 +159,8 @@ public sealed class CatalogAndResourceIntegrationTests : IAsyncLifetime
         using var anon = _factory.CreateClient();
 
         Assert.Equal(HttpStatusCode.OK, (await anon.GetAsync("/api/v1/catalog")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await anon.GetAsync("/api/v1/catalog/resource-types")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await anon.GetAsync("/api/v1/catalog/subject-categories")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await anon.GetAsync("/api/v1/catalog/99999")).StatusCode);
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await anon.GetAsync("/api/v1/resources")).StatusCode);

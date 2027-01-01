@@ -1,4 +1,5 @@
 using Library.Api.Extensions;
+using Library.Api.Middleware;
 using Library.Application.Common;
 using Library.Application.DTOs.Resources;
 using Library.Application.Interfaces;
@@ -15,11 +16,17 @@ namespace Library.Api.Controllers;
 [Authorize(Policy = AuthorizationPolicies.StaffOnly)]
 public sealed class ResourcesController : ApiControllerBase
 {
-    private readonly IResourceService _resourceService;
+    private const long MaxCoverImageBytes = 2 * 1024 * 1024; // 2 MB
+    private static readonly string[] AllowedCoverExtensions = [".jpg", ".jpeg", ".png"];
+    private static readonly string[] AllowedCoverContentTypes = ["image/jpeg", "image/png"];
 
-    public ResourcesController(IResourceService resourceService)
+    private readonly IResourceService _resourceService;
+    private readonly IWebHostEnvironment _environment;
+
+    public ResourcesController(IResourceService resourceService, IWebHostEnvironment environment)
     {
         _resourceService = resourceService;
+        _environment = environment;
     }
 
     /// <summary>
@@ -50,6 +57,65 @@ public sealed class ResourcesController : ApiControllerBase
     {
         var detail = await _resourceService.GetByIdAsync(id, cancellationToken);
         return Ok(detail);
+    }
+
+    /// <summary>
+    /// Uploads a resource cover image (JPG, JPEG, or PNG, max 2 MB) from the local file manager
+    /// and returns its relative URL path to store in CoverImagePath.
+    /// </summary>
+    [HttpPost("cover-image")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(MaxCoverImageBytes + 64 * 1024)]
+    [ProducesResponseType(typeof(CoverImageUploadResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<CoverImageUploadResponse>> UploadCoverImage(
+        IFormFile? file,
+        CancellationToken cancellationToken)
+    {
+        if (file is null || file.Length == 0)
+        {
+            return BadRequestCoverImage("Please choose a JPG or PNG image file to upload.");
+        }
+
+        if (file.Length > MaxCoverImageBytes)
+        {
+            return BadRequestCoverImage("Cover image must be 2 MB or smaller.");
+        }
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (!AllowedCoverExtensions.Contains(extension, StringComparer.Ordinal))
+        {
+            return BadRequestCoverImage("Only .jpg, .jpeg, and .png cover images are allowed.");
+        }
+
+        if (!AllowedCoverContentTypes.Contains(file.ContentType, StringComparer.OrdinalIgnoreCase))
+        {
+            return BadRequestCoverImage("Cover image must have a valid JPEG or PNG content type.");
+        }
+
+        await using var stream = file.OpenReadStream();
+        var header = new byte[8];
+        var bytesRead = await stream.ReadAsync(header.AsMemory(0, header.Length), cancellationToken);
+        if (!HasValidImageSignature(header.AsSpan(0, bytesRead), extension))
+        {
+            return BadRequestCoverImage("The uploaded file is not a valid JPG or PNG image.");
+        }
+
+        stream.Position = 0;
+
+        var coversDirectory = Path.Combine(_environment.ContentRootPath, "uploads", "covers");
+        Directory.CreateDirectory(coversDirectory);
+
+        var fileName = $"{Guid.NewGuid():N}{extension}";
+        var fullPath = Path.Combine(coversDirectory, fileName);
+
+        await using (var target = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        {
+            await stream.CopyToAsync(target, cancellationToken);
+        }
+
+        return Ok(new CoverImageUploadResponse($"/uploads/covers/{fileName}"));
     }
 
     /// <summary>
@@ -185,4 +251,55 @@ public sealed class ResourcesController : ApiControllerBase
         var authors = await _resourceService.RemoveAuthorAsync(id, authorId, cancellationToken);
         return Ok(authors);
     }
+
+    private ActionResult<CoverImageUploadResponse> BadRequestCoverImage(string detail)
+    {
+        var correlationId = HttpContext.Items.TryGetValue(CorrelationIdMiddleware.HeaderName, out var cid)
+            ? cid?.ToString()
+            : HttpContext.TraceIdentifier;
+
+        var problem = new ProblemDetails
+        {
+            Status = StatusCodes.Status400BadRequest,
+            Title = "Validation Failed",
+            Detail = detail,
+            Type = "https://httpstatuses.com/400",
+            Instance = HttpContext.Request.Path
+        };
+        problem.Extensions["traceId"] = HttpContext.TraceIdentifier;
+        if (!string.IsNullOrWhiteSpace(correlationId))
+        {
+            problem.Extensions["correlationId"] = correlationId;
+        }
+
+        return BadRequest(problem);
+    }
+
+    private static bool HasValidImageSignature(ReadOnlySpan<byte> header, string extension)
+    {
+        if (extension is ".jpg" or ".jpeg")
+        {
+            return header.Length >= 3 &&
+                   header[0] == 0xFF &&
+                   header[1] == 0xD8 &&
+                   header[2] == 0xFF;
+        }
+
+        if (extension == ".png")
+        {
+            return header.Length >= 8 &&
+                   header[0] == 0x89 &&
+                   header[1] == 0x50 &&
+                   header[2] == 0x4E &&
+                   header[3] == 0x47 &&
+                   header[4] == 0x0D &&
+                   header[5] == 0x0A &&
+                   header[6] == 0x1A &&
+                   header[7] == 0x0A;
+        }
+
+        return false;
+    }
 }
+
+public sealed record CoverImageUploadResponse(string CoverImagePath);

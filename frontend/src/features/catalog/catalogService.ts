@@ -5,6 +5,7 @@ import type {
   PagedResult,
   PublicCatalogDetail,
   PublicCatalogItem,
+  PublicFilterOption,
   ResourceDetail,
   ResourceRequest,
   ResourceSummary,
@@ -65,6 +66,17 @@ export const catalogService = {
     await apiClient.delete(`/resources/${resourceId}`);
   },
 
+  async uploadCoverImage(file: File): Promise<{ coverImagePath: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await apiClient.post<{ coverImagePath: string }>(
+      '/resources/cover-image',
+      formData,
+      { headers: { 'Content-Type': undefined } },
+    );
+    return response.data;
+  },
+
   async replaceResourceAuthors(resourceId: number, authorIds: number[]): Promise<void> {
     await apiClient.put(`/resources/${resourceId}/authors`, { authorIds });
   },
@@ -110,6 +122,16 @@ export const catalogService = {
 
   async getPublicResource(resourceId: number): Promise<PublicCatalogDetail> {
     const response = await apiClient.get<PublicCatalogDetail>(`/catalog/${resourceId}`);
+    return response.data;
+  },
+
+  async listPublicResourceTypes(): Promise<PublicFilterOption[]> {
+    const response = await apiClient.get<PublicFilterOption[]>('/catalog/resource-types');
+    return response.data;
+  },
+
+  async listPublicSubjectCategories(): Promise<PublicFilterOption[]> {
+    const response = await apiClient.get<PublicFilterOption[]>('/catalog/subject-categories');
     return response.data;
   },
 };

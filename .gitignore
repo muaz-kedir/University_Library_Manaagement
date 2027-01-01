@@ -19,6 +19,9 @@ appsettings.*.Local.json
 .DS_Store
 Thumbs.db
 
+## Uploaded media (local runtime files)
+Library.Api/uploads/
+
 ## Baseline specification PDFs (local only)
 Architecture-University-Library-Management-System.pdf
 Mini-SRS-University-Library-Management-System-with-Cover*.pdf

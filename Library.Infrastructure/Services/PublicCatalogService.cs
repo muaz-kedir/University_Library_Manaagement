@@ -117,4 +117,34 @@ public sealed class PublicCatalogService : IPublicCatalogService
 
         return detail ?? throw new NotFoundException("Resource not found.");
     }
+
+    public async Task<IReadOnlyList<PublicFilterOptionDto>> GetResourceTypesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await _db.ResourceTypes
+            .AsNoTracking()
+            .Where(rt => rt.IsActive)
+            .OrderBy(rt => rt.TypeName)
+            .Select(rt => new PublicFilterOptionDto
+            {
+                Id = rt.ResourceTypeId,
+                Name = rt.TypeName
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<PublicFilterOptionDto>> GetSubjectCategoriesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await _db.SubjectCategories
+            .AsNoTracking()
+            .Where(sc => sc.IsActive)
+            .OrderBy(sc => sc.SubjectName)
+            .Select(sc => new PublicFilterOptionDto
+            {
+                Id = sc.SubjectCategoryId,
+                Name = sc.SubjectName
+            })
+            .ToListAsync(cancellationToken);
+    }
 }

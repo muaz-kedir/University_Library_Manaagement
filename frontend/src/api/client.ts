@@ -39,9 +39,13 @@ export function normalizeApiError(error: unknown): ApiError {
     const fieldErrors = data?.errors ?? {};
     const firstFieldError = Object.values(fieldErrors).flat()[0];
 
+    const hasSpecificDetail =
+      Boolean(data?.detail) && data?.detail !== 'One or more validation errors occurred.';
+
     let message =
-      data?.detail ||
+      (hasSpecificDetail ? data?.detail : undefined) ||
       firstFieldError ||
+      data?.detail ||
       data?.title ||
       (status === 401
         ? 'Your session has expired or your credentials are invalid.'

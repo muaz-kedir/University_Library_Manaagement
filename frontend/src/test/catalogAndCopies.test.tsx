@@ -22,6 +22,7 @@ vi.mock('../features/catalog/catalogService', () => ({
     updateResource: vi.fn(),
     archiveResource: vi.fn(),
     deleteResource: vi.fn(),
+    uploadCoverImage: vi.fn(),
     replaceResourceAuthors: vi.fn(),
     listAuthors: vi.fn(),
     getAuthor: vi.fn(),
@@ -31,6 +32,8 @@ vi.mock('../features/catalog/catalogService', () => ({
     listSubjectCategories: vi.fn(),
     searchPublicCatalog: vi.fn(),
     getPublicResource: vi.fn(),
+    listPublicResourceTypes: vi.fn(),
+    listPublicSubjectCategories: vi.fn(),
   },
 }));
 
@@ -72,6 +75,14 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
       { subjectCategoryId: 2, subjectName: 'Computing', isActive: true },
     ]);
     mockedCatalogService.listAuthors.mockResolvedValue(emptyPage);
+    mockedCatalogService.listPublicResourceTypes.mockResolvedValue([
+      { id: 1, name: 'Book' },
+      { id: 2, name: 'Journal' },
+    ]);
+    mockedCatalogService.listPublicSubjectCategories.mockResolvedValue([
+      { id: 2, name: 'Computing' },
+      { id: 3, name: 'Soil Science' },
+    ]);
     mockedCopyService.listCopies.mockResolvedValue(emptyPage);
   });
 
@@ -85,7 +96,7 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
         resourceTypeName: 'Book',
         subjectCategoryName: 'Computing',
         publicationYear: 2022,
-        coverImagePath: null,
+        coverImagePath: '/uploads/covers/systems.png',
         availabilityStatus: 'Available',
       }],
       totalCount: 1,
@@ -98,7 +109,7 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
       resourceTypeName: 'Book',
       subjectCategoryName: 'Computing',
       publicationYear: 2022,
-      coverImagePath: null,
+      coverImagePath: '/uploads/covers/systems.png',
       availabilityStatus: 'Available',
       publisher: 'Academic Press',
       isbnIssn: null,
@@ -107,28 +118,41 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
     renderInRouter(<PublicCatalogPage />);
 
     expect(await screen.findByRole('heading', { name: 'Systems Engineering' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'View details' }));
+    expect(screen.getByRole('heading', { name: 'Discover selected resources' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'View details for Systems Engineering' }));
     expect(await screen.findByText('Academic Press')).toBeInTheDocument();
+    const coverImages = screen.getAllByAltText('Cover of Systems Engineering');
+    expect(coverImages).toHaveLength(2);
+    coverImages.forEach((img) => expect(img).toHaveAttribute('src', '/uploads/covers/systems.png'));
     expect(screen.queryByText('Shelf location')).not.toBeInTheDocument();
     expect(screen.queryByText('Barcode')).not.toBeInTheDocument();
   });
 
-  it('omits blank public classification IDs rather than sending zero filters', async () => {
+  it('filters the public catalog using dropdown options and switches to browse mode on search', async () => {
     mockedCatalogService.searchPublicCatalog.mockResolvedValue(emptyPage);
     renderInRouter(<PublicCatalogPage />);
 
     await waitFor(() => {
       expect(mockedCatalogService.searchPublicCatalog).toHaveBeenCalledTimes(1);
     });
-    await userEvent.click(screen.getByText('Filter by classification ID'));
-    await userEvent.type(screen.getByLabelText('Resource type ID'), ' ');
-    await userEvent.click(screen.getByRole('button', { name: 'Search catalog' }));
+    expect(mockedCatalogService.searchPublicCatalog).toHaveBeenLastCalledWith({
+      search: undefined,
+      resourceTypeId: undefined,
+      subjectCategoryId: undefined,
+      page: 1,
+      pageSize: 4,
+    });
+
+    await userEvent.selectOptions(await screen.findByLabelText('Resource type'), '1');
+    await userEvent.selectOptions(await screen.findByLabelText('Subject category'), '3');
+    await userEvent.type(screen.getByLabelText('Search by title or author'), 'Soil');
+    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {
       expect(mockedCatalogService.searchPublicCatalog).toHaveBeenLastCalledWith({
-        search: undefined,
-        resourceTypeId: undefined,
-        subjectCategoryId: undefined,
+        search: 'Soil',
+        resourceTypeId: 1,
+        subjectCategoryId: 3,
         page: 1,
         pageSize: 10,
       });
@@ -145,6 +169,36 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
     expect(mockedCatalogService.createResource).not.toHaveBeenCalled();
   });
 
+  it('uploads a local JPG/PNG cover image from the file picker and allows removing it', async () => {
+    mockedCatalogService.uploadCoverImage.mockResolvedValue({
+      coverImagePath: '/uploads/covers/abc123.png',
+    });
+
+    renderInRouter(<StaffCatalogPage />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Add resource' }));
+
+    const fileInput = screen.getByLabelText('Cover image') as HTMLInputElement;
+    expect(fileInput).toHaveAttribute('type', 'file');
+    expect(fileInput).toHaveAttribute('accept', '.jpg,.jpeg,.png,image/jpeg,image/png');
+
+    const badFile = new File(['hello'], 'notes.txt', { type: 'text/plain' });
+    fireEvent.change(fileInput, { target: { files: [badFile] } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Only .jpg, .jpeg, and .png image files are allowed.');
+    expect(mockedCatalogService.uploadCoverImage).not.toHaveBeenCalled();
+
+    const validImage = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'cover.png', { type: 'image/png' });
+    fireEvent.change(fileInput, { target: { files: [validImage] } });
+
+    await waitFor(() => {
+      expect(mockedCatalogService.uploadCoverImage).toHaveBeenCalledWith(validImage);
+    });
+    expect(await screen.findByText('Uploaded: cover.png')).toBeInTheDocument();
+    expect(screen.getByAltText('Selected resource cover preview')).toHaveAttribute('src', '/uploads/covers/abc123.png');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Remove photo' }));
+    expect(screen.queryByAltText('Selected resource cover preview')).not.toBeInTheDocument();
+  });
+
   it('keeps already-assigned inactive classifications selectable while editing a resource', async () => {
     const summary = {
       resourceId: 31,
@@ -154,6 +208,8 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
       subjectCategoryId: 19,
       subjectCategoryName: 'Legacy subject',
       publicationYear: 2020,
+      publisher: 'Ethiopian Highlands Press',
+      isbnIssn: '978-99944-92-31-2',
       shelfLocation: 'B-10',
       coverImagePath: null,
       status: 'Active',
@@ -169,14 +225,16 @@ describe('Task 19 and Task 20 catalog interfaces', () => {
     });
     mockedCatalogService.getResource.mockResolvedValue({
       ...summary,
-      publisher: null,
-      isbnIssn: null,
       archivedAt: null,
       createdAt: '2026-12-01T10:00:00Z',
       updatedAt: '2026-12-01T10:00:00Z',
     });
 
     renderInRouter(<StaffCatalogPage />);
+    expect(await screen.findByRole('heading', { name: 'Resource management' })).toBeInTheDocument();
+    expect(await screen.findByText('Ethiopian Highlands Press')).toBeInTheDocument();
+    expect(screen.getByText('978-99944-92-31-2')).toBeInTheDocument();
+    expect(screen.getByText('Showing 1–1 of 1 resource')).toBeInTheDocument();
     await userEvent.click(await screen.findByRole('button', { name: 'Archived Classification Example' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Edit resource' }));
 

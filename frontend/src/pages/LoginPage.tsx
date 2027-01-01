@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { useAuth } from '../hooks/useAuth';
 import { ApiError } from '../types/auth';
+import './login-page.css';
 
 interface FormErrors {
   username?: string;
@@ -27,6 +28,72 @@ function validateCredentials(username: string, password: string): FormErrors {
   }
 
   return errors;
+}
+
+function BookOpenIcon({ size = 19 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 15.5z" />
+      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 0 2.5-2.5z" />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  );
+}
+
+function OpenBookLineArt() {
+  return (
+    <svg
+      className="auth-book-art"
+      viewBox="0 0 460 260"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <g stroke="rgba(255,255,255,0.78)" strokeWidth="1.5" strokeLinejoin="round">
+        {/* Spine vertical guide */}
+        <path d="M238 66 V242" strokeOpacity="0.65" />
+        {/* Outer left cover corner */}
+        <path d="M28 46 V196 L238 244 L448 196 V46" strokeOpacity="0.7" />
+        {/* Stacked curving open pages */}
+        <path d="M46 28 Q144 26 238 72 Q332 26 430 28 V176 Q332 184 238 232 Q144 184 46 176 Z" />
+        <path d="M46 48 Q144 48 238 92 Q332 48 430 48" />
+        <path d="M46 68 Q144 70 238 112 Q332 70 430 68" />
+        <path d="M46 88 Q144 92 238 132 Q332 92 430 88" />
+        <path d="M46 108 Q144 114 238 152 Q332 114 430 108" />
+        <path d="M46 128 Q144 136 238 172 Q332 136 430 128" />
+        <path d="M46 148 Q144 158 238 192 Q332 158 430 148" />
+        <path d="M46 168 Q144 178 238 212 Q332 178 430 168" />
+      </g>
+    </svg>
+  );
 }
 
 export function LoginPage() {
@@ -84,32 +151,47 @@ export function LoginPage() {
   };
 
   return (
-    <div className="auth-shell">
-      <section className="auth-brand-panel" aria-label="System overview">
-        <div>
-          <span className="auth-brand-icon" aria-hidden="true">
-            HU
+    <div className="auth-page">
+      <section className="auth-panel-brand" aria-label="System overview">
+        <div className="auth-brand-row">
+          <span className="auth-brand-badge">
+            <BookOpenIcon size={19} />
           </span>
-          <div className="auth-eyebrow" style={{ marginTop: '2.5rem' }}>
-            <span className="auth-eyebrow-rule" aria-hidden="true" />
-            <span>Haramaya University Central Library</span>
+          <div>
+            <div className="auth-brand-name">Haramaya University</div>
+            <div className="auth-brand-unit">University Library</div>
           </div>
-          <h2 className="auth-brand-title">University Library Management System</h2>
-          <p className="auth-brand-subtitle">
-            Unified circulation, cataloging, member administration, reservations, and oversight reporting for authorized library staff.
+        </div>
+
+        <div className="auth-brand-copy">
+          <p className="auth-brand-eyebrow">
+            <span className="auth-brand-dash" aria-hidden="true" />
+            <span>Library Staff Platform</span>
+          </p>
+          <h2 className="auth-brand-heading">
+            University Library
+            <br />
+            Management System
+          </h2>
+          <p className="auth-brand-desc">
+            Manage the collection, circulation, and member records.
           </p>
         </div>
 
-        <div className="auth-brand-footer">
-          Staff-only authentication. Registered library members are served at the circulation desk and do not sign in.
-        </div>
+        <p className="auth-brand-location">Haramaya, Ethiopia</p>
+
+        <OpenBookLineArt />
       </section>
 
-      <main className="auth-form-panel">
-        <div className="auth-card">
-          <div>
+      <main className="auth-panel-form">
+        <div className="auth-signin-card">
+          <span className="auth-lock-badge">
+            <LockIcon />
+          </span>
+
+          <div className="auth-signin-heading">
             <h1>Staff Sign In</h1>
-            <p className="auth-card-subtitle">Enter your assigned library staff credentials to continue.</p>
+            <p>Access is restricted to authorized library staff.</p>
           </div>
 
           {sessionExpired && (
@@ -124,13 +206,14 @@ export function LoginPage() {
             </div>
           )}
 
-          <form className="auth-form" onSubmit={handleSubmit} noValidate>
-            <div className="field">
+          <form className="auth-signin-form" onSubmit={handleSubmit} noValidate>
+            <div className="auth-field">
               <label htmlFor="username">Username</label>
               <input
                 id="username"
                 name="username"
                 type="text"
+                className="auth-input"
                 autoComplete="username"
                 value={username}
                 onChange={(event) => {
@@ -140,7 +223,7 @@ export function LoginPage() {
                 aria-invalid={Boolean(fieldErrors.username)}
                 aria-describedby={fieldErrors.username ? 'username-error' : undefined}
                 disabled={isSubmitting}
-                placeholder="e.g., manager.admin"
+                placeholder="Enter your username"
               />
               {fieldErrors.username && (
                 <span id="username-error" className="field-error" role="alert">
@@ -149,13 +232,14 @@ export function LoginPage() {
               )}
             </div>
 
-            <div className="field">
+            <div className="auth-field">
               <label htmlFor="password">Password</label>
-              <div className="password-input-wrapper">
+              <div className="auth-password-wrap">
                 <input
                   id="password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
+                  className="auth-input auth-password-input"
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => {
@@ -165,11 +249,11 @@ export function LoginPage() {
                   aria-invalid={Boolean(fieldErrors.password)}
                   aria-describedby={fieldErrors.password ? 'password-error' : undefined}
                   disabled={isSubmitting}
-                  className="password-input"
+                  placeholder="Enter your password"
                 />
                 <button
                   type="button"
-                  className="password-toggle-btn"
+                  className="auth-password-toggle"
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
@@ -177,12 +261,12 @@ export function LoginPage() {
                 >
                   {showPassword ? (
                     <svg
-                      width="20"
-                      height="20"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="1.9"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -194,12 +278,12 @@ export function LoginPage() {
                     </svg>
                   ) : (
                     <svg
-                      width="20"
-                      height="20"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="1.9"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -217,13 +301,10 @@ export function LoginPage() {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-              {isSubmitting ? 'Signing in…' : 'Sign in'}
+            <button type="submit" className="auth-submit-btn" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in…' : 'Sign In'}
             </button>
           </form>
-          <p className="login-public-link">
-            Looking for library resources? <Link to="/public-catalog">Browse the public catalog</Link>
-          </p>
         </div>
       </main>
     </div>

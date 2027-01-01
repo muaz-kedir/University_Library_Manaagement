@@ -62,6 +62,11 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
     sessionStorage.clear();
   });
 
+  it('serves the public catalog landing page at root without requiring login', async () => {
+    renderApp(['/']);
+    expect(await screen.findByRole('heading', { name: 'Explore the library collection.' })).toBeInTheDocument();
+  });
+
   it('redirects unauthenticated users from protected routes to login', async () => {
     renderApp(['/dashboard']);
     expect(await screen.findByRole('heading', { name: 'Staff Sign In' })).toBeInTheDocument();
@@ -71,14 +76,14 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
     const user = userEvent.setup();
     renderApp(['/login']);
 
-    await user.click(await screen.findByRole('button', { name: 'Sign in' }));
+    await user.click(await screen.findByRole('button', { name: 'Sign In' }));
     expect(await screen.findByText('Username is required.')).toBeInTheDocument();
     expect(screen.getByText('Password is required.')).toBeInTheDocument();
     expect(mockedAuthService.login).not.toHaveBeenCalled();
 
     await user.type(screen.getByLabelText('Username'), 'a'.repeat(51));
     await user.type(screen.getByLabelText('Password'), 'secret123');
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign In' }));
     expect(await screen.findByText('Username must not exceed 50 characters.')).toBeInTheDocument();
   });
 
@@ -97,7 +102,7 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
 
     await user.type(await screen.findByLabelText('Username'), 'manager.admin');
     await user.type(screen.getByLabelText('Password'), 'Strong#Pass123');
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign In' }));
 
     expect(await screen.findByRole('heading', { name: 'Welcome, Selamawit Bekele' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Reports & Statistics/i }).length).toBeGreaterThan(0);
@@ -116,7 +121,7 @@ describe('ULMS Frontend Auth, Routes & RBAC', () => {
 
     await user.type(await screen.findByLabelText('Username'), 'assistant.desk');
     await user.type(screen.getByLabelText('Password'), 'wrong');
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign In' }));
 
     expect(await screen.findByText('Invalid username or password.')).toBeInTheDocument();
     expect(sessionStorage.getItem('ulms.staff.session')).toBeNull();

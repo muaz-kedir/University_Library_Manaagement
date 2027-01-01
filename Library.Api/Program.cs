@@ -5,6 +5,8 @@ using Library.Infrastructure;
 using Library.Infrastructure.Data;
 using Library.Infrastructure.Data.Seed;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.FileProviders;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -45,11 +47,11 @@ try
     }
 
     app.UseMiddleware<CorrelationIdMiddleware>();
-    app.UseExceptionHandler();
     app.UseSerilogRequestLogging(options =>
     {
         options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
     });
+    app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
     {
@@ -60,6 +62,22 @@ try
             options.RoutePrefix = "swagger";
         });
     }
+
+    var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "uploads");
+    Directory.CreateDirectory(uploadsPath);
+    var coverContentTypes = new FileExtensionContentTypeProvider(new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        [".jpg"] = "image/jpeg",
+        [".jpeg"] = "image/jpeg",
+        [".png"] = "image/png"
+    });
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(uploadsPath),
+        RequestPath = "/uploads",
+        ContentTypeProvider = coverContentTypes,
+        ServeUnknownFileTypes = false
+    });
 
     app.UseCors(CorsOptions.PolicyName);
     app.UseAuthentication();

@@ -23,6 +23,8 @@ export interface ResourceSummary {
   subjectCategoryId: number;
   subjectCategoryName: string;
   publicationYear: number;
+  publisher: string | null;
+  isbnIssn: string | null;
   shelfLocation: string | null;
   coverImagePath: string | null;
   status: string;
@@ -92,4 +94,9 @@ export interface PublicCatalogItem {
 export interface PublicCatalogDetail extends PublicCatalogItem {
   publisher: string | null;
   isbnIssn: string | null;
+}
+
+export interface PublicFilterOption {
+  id: number;
+  name: string;
 }

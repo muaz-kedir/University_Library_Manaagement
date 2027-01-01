@@ -45,7 +45,8 @@ public sealed class ResourceService : IResourceService
             var term = query.Search.Trim().ToLowerInvariant();
             resources = resources.Where(r =>
                 r.Title.ToLower().Contains(term) ||
-                r.ResourceAuthors.Any(ra => ra.Author.FullName.ToLower().Contains(term)));
+                r.ResourceAuthors.Any(ra => ra.Author.FullName.ToLower().Contains(term)) ||
+                (r.IsbnIssn != null && r.IsbnIssn.ToLower().Contains(term)));
         }
 
         if (query.ResourceTypeId.HasValue)
@@ -80,6 +81,8 @@ public sealed class ResourceService : IResourceService
                 SubjectCategoryId = r.SubjectCategoryId,
                 SubjectCategoryName = r.SubjectCategory.SubjectName,
                 PublicationYear = r.PublicationYear,
+                Publisher = r.Publisher,
+                IsbnIssn = r.IsbnIssn,
                 ShelfLocation = r.ShelfLocation,
                 CoverImagePath = r.CoverImagePath,
                 Status = r.Status,

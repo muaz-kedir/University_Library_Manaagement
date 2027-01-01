@@ -31,6 +31,15 @@ public sealed record PublicCatalogItemDto
 }
 
 /// <summary>
+/// Minimal active classification option exposed to anonymous public catalog filter dropdowns.
+/// </summary>
+public sealed record PublicFilterOptionDto
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+}
+
+/// <summary>
 /// Public bibliographic detail view returned without authentication (US-05 AC3, BR-29, BR-30, BR-34).
 /// Never includes ShelfLocation, CopyId, Barcode, copy counts, internal status/audit fields,
 /// member data, or staff data.

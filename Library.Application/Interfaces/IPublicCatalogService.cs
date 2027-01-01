@@ -16,4 +16,10 @@ public interface IPublicCatalogService
     Task<PublicCatalogDetailDto> GetByIdAsync(
         int resourceId,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<PublicFilterOptionDto>> GetResourceTypesAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<PublicFilterOptionDto>> GetSubjectCategoriesAsync(
+        CancellationToken cancellationToken = default);
 }

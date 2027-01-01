@@ -1,0 +1,314 @@
+/* Staff Sign In — Haramaya University Library */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 44.5%) minmax(0, 55.5%);
+  background: #f8faf8;
+}
+
+/* Left Brand Panel */
+.auth-panel-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.85rem clamp(2rem, 4.5vw, 4rem) 2.5rem;
+  background: #154a36;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.auth-panel-brand > *:not(.auth-book-art) {
+  position: relative;
+  z-index: 2;
+}
+
+.auth-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.auth-brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f5eddf;
+  color: #154a36;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-brand-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+.auth-brand-unit {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.auth-brand-copy {
+  margin-block: auto;
+  padding-block: 3rem 5rem;
+  max-width: 520px;
+}
+
+.auth-brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.05rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-brand-dash {
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: #c7a157;
+  flex-shrink: 0;
+}
+
+.auth-brand-heading {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.65vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  color: #ffffff;
+}
+
+.auth-brand-desc {
+  margin: 1.15rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 44ch;
+}
+
+.auth-brand-location {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Decorative Open-Book Line Art */
+.auth-book-art {
+  position: absolute;
+  right: -8%;
+  bottom: 1.25rem;
+  width: min(76%, 470px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+/* Right Form Panel */
+.auth-panel-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: #f8faf8;
+}
+
+.auth-signin-card {
+  width: min(410px, 100%);
+  padding: 2.25rem 2.15rem 2.3rem;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(21, 74, 54, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.auth-lock-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #e6f0eb;
+  color: #154a36;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-signin-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.auth-signin-heading h1 {
+  margin: 0;
+  font-size: 1.68rem;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+  color: #172720;
+}
+
+.auth-signin-heading p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5c6d64;
+}
+
+.auth-signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.auth-field label {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #172720;
+}
+
+.auth-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.88rem;
+  border: 1px solid #c9d3cd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172720;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-input::placeholder {
+  color: #7c8a82;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #154a36;
+  box-shadow: 0 0 0 3px rgba(21, 74, 54, 0.14);
+}
+
+.auth-input[aria-invalid='true'] {
+  border-color: #a22d3d;
+}
+
+.auth-input:disabled {
+  background: #f4f6f4;
+  color: #78877f;
+  cursor: not-allowed;
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-password-input {
+  padding-right: 2.75rem;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b7a72;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-password-toggle:hover:not(:disabled) {
+  color: #154a36;
+  background: #edf3f0;
+}
+
+.auth-password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 44px;
+  margin-top: 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  background: #154a36;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: #103a2a;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-panel-brand {
+    padding: 2rem 1.75rem 2.25rem;
+  }
+
+  .auth-brand-copy {
+    padding-block: 2rem 1.75rem;
+  }
+
+  .auth-book-art {
+    width: 260px;
+    right: -18px;
+    bottom: -14px;
+    opacity: 0.28;
+  }
+
+  .auth-panel-form {
+    padding: 2.25rem 1.25rem 3rem;
+  }
+}

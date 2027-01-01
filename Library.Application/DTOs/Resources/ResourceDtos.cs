@@ -37,6 +37,8 @@ public sealed record ResourceSummaryDto
     public int SubjectCategoryId { get; init; }
     public string SubjectCategoryName { get; init; } = string.Empty;
     public int PublicationYear { get; init; }
+    public string? Publisher { get; init; }
+    public string? IsbnIssn { get; init; }
     public string? ShelfLocation { get; init; }
     public string? CoverImagePath { get; init; }
     public string Status { get; init; } = string.Empty;

@@ -722,9 +722,49 @@
 
 .public-detail-dialog {
   position: relative;
-  width: min(680px, 100%);
+  width: min(740px, 100%);
   max-height: min(85vh, 760px);
   overflow: auto;
+}
+
+.public-detail-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.public-detail-cover {
+  min-width: 0;
+}
+
+.public-detail-cover-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.public-detail-cover-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-height: 220px;
+}
+
+.public-detail-body {
+  min-width: 0;
+  padding-right: 3.5rem;
+}
+
+.public-detail-body h2 {
+  margin: 0;
+}
+
+.public-detail-body > p:not(.eyebrow) {
+  color: var(--color-ink-secondary);
 }
 
 .public-detail-dialog h2 {
@@ -733,6 +773,21 @@
 
 .public-detail-dialog > p:not(.eyebrow) {
   color: var(--color-ink-secondary);
+}
+
+@media (max-width: 520px) {
+  .public-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .public-detail-cover-img,
+  .public-detail-cover-placeholder {
+    max-width: 180px;
+  }
+
+  .public-detail-body {
+    padding-right: 0;
+  }
 }
 
 .dialog-close {
@@ -839,4 +894,64 @@
     width: 32px;
     height: 32px;
   }
+}
+
+.cover-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cover-file-input {
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted, var(--color-surface));
+  color: var(--color-ink-primary);
+  cursor: pointer;
+}
+
+.cover-file-input::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cover-file-input::file-selector-button:hover {
+  background: var(--color-brand-tint);
+}
+
+.cover-preview {
+  margin-top: 0.5rem;
+}
+
+.cover-preview-img {
+  display: block;
+  width: 96px;
+  height: 128px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.detail-cover-item {
+  grid-column: span 1;
+}
+
+.public-cover-img {
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
