@@ -27,13 +27,20 @@ public sealed class NotificationDispatchJob(
         var maxFailures = Math.Max(1, settings.MaxConsecutiveFailures);
         var baseBackoff = TimeSpan.FromMinutes(Math.Max(1, settings.RetryBackoffMinutes));
 
-        if (settings.RunOnStartup)
-            await RunPassAsync(maxFailures, baseBackoff, stoppingToken);
-
-        using var timer = new PeriodicTimer(interval);
-        while (await timer.WaitForNextTickAsync(stoppingToken))
+        try
         {
-            await RunPassAsync(maxFailures, baseBackoff, stoppingToken);
+            if (settings.RunOnStartup)
+                await RunPassAsync(maxFailures, baseBackoff, stoppingToken);
+
+            using var timer = new PeriodicTimer(interval);
+            while (await timer.WaitForNextTickAsync(stoppingToken))
+            {
+                await RunPassAsync(maxFailures, baseBackoff, stoppingToken);
+            }
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Normal graceful shutdown.
         }
     }
 

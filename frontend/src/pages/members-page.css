@@ -1,0 +1,456 @@
+/* Members Management Page — Haramaya University Library */
+
+.mb-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Breadcrumb + Page Header */
+.mb-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mb-header-copy {
+  min-width: 0;
+}
+
+.mb-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  color: #5c6d64;
+}
+
+.mb-breadcrumb-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #154a36;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mb-breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.mb-breadcrumb-sep {
+  color: #8b9a92;
+  font-size: 0.82rem;
+}
+
+.mb-breadcrumb-current {
+  color: #172720;
+  font-weight: 700;
+}
+
+.mb-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #172720;
+}
+
+.mb-header p {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  color: #5c6d64;
+}
+
+.mb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid #154a36;
+  border-radius: 8px;
+  background: #154a36;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mb-btn-primary:hover:not(:disabled) {
+  background: #103a2a;
+  border-color: #103a2a;
+}
+
+.mb-btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1.45rem;
+  border: 1px solid #d9e5de;
+  border-radius: 8px;
+  background: #e9f1ec;
+  color: #2c4a3d;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mb-btn-sage:hover:not(:disabled) {
+  background: #dce8e1;
+  border-color: #c3d5cb;
+}
+
+.mb-clear-btn {
+  height: 42px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: #5c6d64;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mb-clear-btn:hover {
+  color: #154a36;
+  text-decoration: underline;
+}
+
+/* Unified Card */
+.mb-card {
+  background: #ffffff;
+  border: 1px solid #dfe5e1;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(23, 39, 32, 0.04);
+  overflow: hidden;
+}
+
+/* Search Bar inside Card */
+.mb-search-bar {
+  padding: 1.15rem 1.25rem 1.2rem;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.mb-search-label {
+  display: block;
+  margin-bottom: 0.42rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #172720;
+}
+
+.mb-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.mb-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(415px, 100%);
+}
+
+.mb-search-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: #708078;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mb-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.85rem 0 2.35rem;
+  border: 1px solid #c9d3cd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172720;
+  font-family: inherit;
+  font-size: 0.89rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mb-search-input::placeholder {
+  color: #7a8880;
+}
+
+.mb-search-input:focus {
+  outline: none;
+  border-color: #154a36;
+  box-shadow: 0 0 0 3px rgba(21, 74, 54, 0.14);
+}
+
+/* Table */
+.mb-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mb-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.mb-table thead tr {
+  background: #f9fbfa;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.mb-table th {
+  padding: 0.72rem 1.05rem;
+  color: #5c6d64;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mb-table td {
+  padding: 0.92rem 1.05rem;
+  vertical-align: middle;
+  color: #2f4038;
+  border-bottom: 1px solid #edf1ee;
+  line-height: 1.38;
+}
+
+.mb-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mb-table tbody tr:hover {
+  background: #f8fbf9;
+}
+
+.mb-name-link {
+  color: #172720;
+  font-weight: 700;
+  font-size: 0.89rem;
+  text-decoration: none;
+}
+
+.mb-name-link:hover {
+  color: #154a36;
+  text-decoration: underline;
+}
+
+.mb-id-primary {
+  font-weight: 550;
+  color: #1f3028;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mb-cell-sub {
+  margin-top: 0.14rem;
+  font-size: 0.78rem;
+  color: #6c7b73;
+  white-space: nowrap;
+}
+
+.mb-contact-email {
+  color: #263830;
+}
+
+/* Status Dot Pills */
+.mb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.mb-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mb-status.is-active {
+  background: #e2efe7;
+  color: #16593f;
+}
+
+.mb-status.is-active .mb-status-dot {
+  background: #1c6b4d;
+}
+
+.mb-status.is-suspended {
+  background: #fdf0d5;
+  color: #8a5b14;
+}
+
+.mb-status.is-suspended .mb-status-dot {
+  background: #b5791b;
+}
+
+.mb-status.is-inactive {
+  background: #ecefee;
+  color: #56655e;
+}
+
+.mb-status.is-inactive .mb-status-dot {
+  background: #6c7a73;
+}
+
+/* Inline Actions */
+.mb-actions-cell {
+  white-space: nowrap;
+}
+
+.mb-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mb-action-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #172720;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mb-action-link:hover {
+  color: #154a36;
+  text-decoration: underline;
+}
+
+.mb-action-link:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.mb-action-status {
+  min-width: 58px;
+  text-align: left;
+}
+
+/* Pagination Footer */
+.mb-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.88rem 1.25rem;
+  border-top: 1px solid #e6ece8;
+  background: #ffffff;
+}
+
+.mb-showing-text {
+  font-size: 0.83rem;
+  color: #5c6d64;
+}
+
+.mb-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.mb-page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.5rem;
+  border: 1px solid #d7dfda;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #2c3e35;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.mb-page-btn:hover:not(:disabled):not(.is-active) {
+  background: #f2f5f3;
+  border-color: #b7c6bd;
+}
+
+.mb-page-btn.is-active {
+  background: #154a36;
+  border-color: #154a36;
+  color: #ffffff;
+}
+
+.mb-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mb-page-ellipsis {
+  padding: 0 0.25rem;
+  color: #78877f;
+  font-size: 0.82rem;
+}
+
+.mb-empty-state {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.mb-empty-state h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #172720;
+}
+
+.mb-empty-state p {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  color: #5c6d64;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .mb-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mb-search-wrap {
+    width: 100%;
+  }
+
+  .mb-table-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

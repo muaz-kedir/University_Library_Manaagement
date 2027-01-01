@@ -157,19 +157,32 @@ describe('Circulation Interface (Task 22)', () => {
       hasNextPage: false,
     });
     mockedMembers.getById.mockResolvedValue(MEMBER);
+    mockedCirculation.listOpenItems.mockResolvedValueOnce({
+      items: [],
+      page: 1,
+      pageSize: 50,
+      totalCount: 0,
+      totalPages: 0,
+      hasPreviousPage: false,
+      hasNextPage: false,
+    });
     mockedCirculation.checkout.mockResolvedValueOnce(RECEIPT);
 
     const user = userEvent.setup();
     renderWithAuth('/circulation?tab=checkout');
 
-    await user.type(await screen.findByLabelText('Find Member'), 'Bikila');
+    await user.type(await screen.findByLabelText('University ID or National ID'), 'Bikila');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     await user.click(await screen.findByRole('button', { name: 'Select' }));
 
-    await user.type(screen.getByLabelText('Scan or Enter Barcode'), 'BC-1005');
+    expect(await screen.findByText('Eligible to borrow')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Select copies' }));
+
+    await user.type(await screen.findByLabelText('Scan or Enter Barcode'), 'BC-1005');
     await user.click(screen.getByRole('button', { name: 'Add Barcode' }));
     expect(screen.getByText('Barcode: BC-1005')).toBeInTheDocument();
 
+    await user.click(screen.getByRole('button', { name: 'Review & confirm' }));
     await user.click(screen.getByRole('button', { name: /Complete Checkout \(1 copy\)/i }));
 
     await waitFor(() => {

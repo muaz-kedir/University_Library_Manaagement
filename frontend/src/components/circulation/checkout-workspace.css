@@ -1,0 +1,677 @@
+/* Borrowing Workspace — Haramaya University Library */
+
+.bw-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* Breadcrumb + Page Header (used in CirculationPage) */
+.bw-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.bw-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.32rem;
+  font-size: 0.84rem;
+  color: #5c6d64;
+}
+
+.bw-breadcrumb-link {
+  color: #154a36;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bw-breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.bw-breadcrumb-sep {
+  color: #8b9a92;
+  font-size: 0.82rem;
+}
+
+.bw-breadcrumb-current {
+  color: #172720;
+  font-weight: 700;
+}
+
+.bw-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #172720;
+}
+
+.bw-header p {
+  margin: 0.28rem 0 0;
+  font-size: 0.94rem;
+  color: #5c6d64;
+}
+
+/* 4-Step Horizontal Stepper */
+.bw-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.bw-step {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #dfe5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #3a4c43;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bw-step:hover:not(:disabled):not(.is-active) {
+  background: #f5f8f6;
+  border-color: #c5d4cb;
+}
+
+.bw-step:disabled {
+  cursor: default;
+  opacity: 0.86;
+}
+
+.bw-step.is-active {
+  background: #e5efe9;
+  border-color: #cfe0d6;
+  color: #154a36;
+  font-weight: 700;
+}
+
+.bw-step.is-complete:not(.is-active) {
+  border-color: #cfe0d6;
+  color: #172720;
+}
+
+.bw-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: #edf1ee;
+  color: #56675e;
+}
+
+.bw-step.is-active .bw-step-num {
+  background: #154a36;
+  color: #ffffff;
+}
+
+.bw-step.is-complete:not(.is-active) .bw-step-num {
+  background: #d8e9df;
+  color: #154a36;
+}
+
+/* Cards */
+.bw-card {
+  background: #ffffff;
+  border: 1px solid #dfe5e1;
+  border-radius: 12px;
+  padding: 1.2rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(23, 39, 32, 0.035);
+}
+
+.bw-card-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Search Bar */
+.bw-search-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #172720;
+}
+
+.bw-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.bw-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(440px, 100%);
+}
+
+.bw-search-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: #708078;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bw-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.85rem 0 2.35rem;
+  border: 1px solid #c9d3cd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172720;
+  font-family: inherit;
+  font-size: 0.89rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bw-search-input::placeholder {
+  color: #7a8880;
+}
+
+.bw-search-input:focus {
+  outline: none;
+  border-color: #154a36;
+  box-shadow: 0 0 0 3px rgba(21, 74, 54, 0.14);
+}
+
+/* Buttons */
+.bw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.3rem;
+  border: 1px solid #154a36;
+  border-radius: 8px;
+  background: #154a36;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.bw-btn-primary:hover:not(:disabled) {
+  background: #103a2a;
+  border-color: #103a2a;
+}
+
+.bw-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bw-btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1.45rem;
+  border: 1px solid #d9e5de;
+  border-radius: 8px;
+  background: #e9f1ec;
+  color: #2c4a3d;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bw-btn-sage:hover:not(:disabled) {
+  background: #dce8e1;
+  border-color: #c3d5cb;
+}
+
+.bw-btn-sage:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bw-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #cdd6d1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f3028;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bw-btn-outline:hover:not(:disabled) {
+  background: #f3f6f4;
+  border-color: #aebdb4;
+}
+
+/* Lookup Dropdown List */
+.bw-lookup-list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 1px solid #e2e8e4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bw-lookup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid #edf1ee;
+  background: #ffffff;
+}
+
+.bw-lookup-row:last-child {
+  border-bottom: 0;
+}
+
+.bw-lookup-row:hover {
+  background: #f8fbf9;
+}
+
+.bw-lookup-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #172720;
+}
+
+.bw-lookup-sub {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: #5c6d64;
+}
+
+/* Member Summary + Eligibility Split Grid */
+.bw-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.9fr);
+  gap: 1.05rem;
+  align-items: stretch;
+}
+
+.bw-member-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid #e7ece9;
+}
+
+.bw-member-name {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #172720;
+  line-height: 1.2;
+}
+
+.bw-member-sub {
+  margin: 0.22rem 0 0;
+  font-size: 0.84rem;
+  color: #5c6d64;
+}
+
+.bw-member-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.95rem 0 0;
+}
+
+.bw-member-meta dt {
+  margin: 0 0 0.24rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6c7b73;
+}
+
+.bw-member-meta dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #172720;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eligibility Card */
+.bw-eligibility-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.bw-eligibility-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: #172720;
+}
+
+.bw-eligibility-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bw-eligibility-badge.is-eligible {
+  background: #dff0e6;
+  color: #14573e;
+}
+
+.bw-eligibility-badge.is-blocked {
+  background: #fcecef;
+  color: #a22d3d;
+}
+
+.bw-eligibility-copy {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #4f6258;
+}
+
+/* Status Dot Pills */
+.bw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.bw-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bw-pill.is-active {
+  background: #e2efe7;
+  color: #16593f;
+}
+
+.bw-pill.is-active .bw-pill-dot {
+  background: #1c6b4d;
+}
+
+.bw-pill.is-suspended {
+  background: #fdf0d5;
+  color: #8a5b14;
+}
+
+.bw-pill.is-suspended .bw-pill-dot {
+  background: #b5791b;
+}
+
+.bw-pill.is-inactive {
+  background: #ecefee;
+  color: #56655e;
+}
+
+.bw-pill.is-inactive .bw-pill-dot {
+  background: #6c7a73;
+}
+
+.bw-pill.is-borrowed {
+  background: #e6f0fa;
+  color: #21548a;
+}
+
+.bw-pill.is-borrowed .bw-pill-dot {
+  background: #2b6cb0;
+}
+
+.bw-pill.is-overdue {
+  background: #fcecef;
+  color: #a22d3d;
+}
+
+.bw-pill.is-overdue .bw-pill-dot {
+  background: #c53030;
+}
+
+/* Current Active Loans Table Card */
+.bw-loans-head {
+  padding: 1.05rem 1.35rem 0.9rem;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.bw-loans-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+  color: #172720;
+}
+
+.bw-loans-head p {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #5c6d64;
+}
+
+.bw-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bw-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.bw-table thead tr {
+  background: #f9fbfa;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.bw-table th {
+  padding: 0.68rem 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5c6d64;
+  white-space: nowrap;
+}
+
+.bw-table td {
+  padding: 0.9rem 1.25rem;
+  color: #2b3d34;
+  border-bottom: 1px solid #edf1ee;
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bw-table-title {
+  font-weight: 700;
+  color: #172720;
+}
+
+.bw-empty-loans {
+  padding: 1.65rem 1.35rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #5c6d64;
+}
+
+.bw-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.15rem;
+}
+
+.bw-footer-actions.is-between {
+  justify-content: space-between;
+}
+
+/* Step 2 Eligibility Checklist */
+.bw-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.bw-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e2e8e4;
+  border-radius: 10px;
+  background: #fafbfa;
+}
+
+.bw-rule-row strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #172720;
+}
+
+.bw-rule-row span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: #5c6d64;
+}
+
+/* Step 3 Copy Selection Grid */
+.bw-copy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+  gap: 1.05rem;
+  align-items: start;
+}
+
+.bw-copy-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.bw-basket-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bw-basket-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid #dce5e0;
+  border-radius: 8px;
+  background: #f9fbfa;
+}
+
+.bw-placeholder-card {
+  padding: 1.75rem 1.35rem;
+  text-align: center;
+  color: #5c6d64;
+  font-size: 0.9rem;
+  border: 1px dashed #cdd6d1;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.bw-placeholder-card strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #172720;
+  font-size: 0.98rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bw-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bw-summary-grid,
+  .bw-copy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bw-stepper {
+    grid-template-columns: 1fr;
+  }
+
+  .bw-member-meta {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .bw-search-wrap {
+    width: 100%;
+  }
+
+  .bw-footer-actions.is-between {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

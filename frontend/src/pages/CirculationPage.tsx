@@ -52,13 +52,27 @@ export function CirculationPage() {
 
   return (
     <>
-      <div className="page-header">
-        <h1>Circulation</h1>
-        <p>
-          Process multi-copy checkouts, manage active loans and renewals, record returns with copy
-          condition, and monitor overdue items.
-        </p>
-      </div>
+      {activeTab === 'checkout' ? (
+        <header className="bw-header">
+          <div>
+            <nav className="bw-breadcrumb" aria-label="Breadcrumb">
+              <span className="bw-breadcrumb-link">Circulation</span>
+              <span className="bw-breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
+              <span className="bw-breadcrumb-current">Borrowing</span>
+            </nav>
+            <h1>Borrowing workspace</h1>
+            <p>Look up a member and review their eligibility before lending copies.</p>
+          </div>
+        </header>
+      ) : (
+        <div className="page-header">
+          <h1>Circulation</h1>
+          <p>
+            Process multi-copy checkouts, manage active loans and renewals, record returns with copy
+            condition, and monitor overdue items.
+          </p>
+        </div>
+      )}
 
       <div className="tabs no-print" role="tablist" aria-label="Circulation sections">
         <button

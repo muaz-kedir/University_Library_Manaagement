@@ -161,8 +161,9 @@ describe('Member Management Interface (Task 21)', () => {
 
     expect(await screen.findByText('Abebe Bikila')).toBeInTheDocument();
     expect(screen.getByText('HU/0784/15')).toBeInTheDocument();
+    expect(screen.getByText('Showing 1–1 of 1 member')).toBeInTheDocument();
 
-    await user.type(screen.getByLabelText('Search Members'), 'Bikila');
+    await user.type(screen.getByLabelText('Search members'), 'Bikila');
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {
@@ -189,7 +190,7 @@ describe('Member Management Interface (Task 21)', () => {
     const user = userEvent.setup();
     renderWithAuth('/members');
 
-    await user.click(await screen.findByRole('button', { name: 'Register Member' }));
+    await user.click(await screen.findByRole('button', { name: 'Register member' }));
     const dialog = screen.getByRole('dialog');
 
     // Switching category automatically updates immutable ID Type
